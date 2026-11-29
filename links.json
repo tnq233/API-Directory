@@ -86,7 +86,8 @@
     "desc": "（试吃2.5，签到0.5左右）",
     "url": "https://thefirstsnow.top/sign-up?aff=wQZr",
     "icon": "❄️",
-    "apis": { "国内": ["https://thefirstsnow.top/v1"] }
+    "apis": { "国内": ["https://thefirstsnow.top/v1"] },
+    "fill_empty_url": "https://snowgate.thefirstsnow.top/"
   },
   {
     "category": "最新加入",
@@ -214,7 +215,8 @@
     "desc": "（试吃0.6，签到0.1-0.2）",
     "url": "https://api.hicode.me/sign-up?aff=t4zT",
     "icon": "💑",
-    "apis": { "国内": ["https://api.hicode.me/v1"] }
+    "apis": { "国内": ["https://api.hicode.me/v1"] },
+    "fill_empty_url": "https://api.hicode.me/refund/"
   },
   {
     "category": "最新加入",
@@ -327,7 +329,8 @@
     "desc": "（试吃0.5）",
     "url": "https://api.xrl.org.cn/sign-up?aff=s6uT",
     "icon": "🍰",
-    "apis": { "国内": ["https://api.xrl.org.cn/v1"] }
+    "apis": { "国内": ["https://api.xrl.org.cn/v1"] },
+    "fill_empty_url": "https://api.xrl.org.cn/refunds/empty"
   },
   {
     "category": "最新加入",
@@ -391,7 +394,8 @@
     "desc": "（试吃2）\n（❤️特特价次kiro克）",
     "url": "https://api.xn--lbr707ayot.com/sign-up?aff=H0gC",
     "icon": "🥀",
-    "apis": { "国内": ["https://api.xn--lbr707ayot.com/v1"] }
+    "apis": { "国内": ["https://api.xn--lbr707ayot.com/v1"] },
+    "fill_empty_url": "https://kbq-tools.sharkielab.com"
   },
   {
     "category": "小r优选",
@@ -399,7 +403,8 @@
     "desc": "（前日调用10次可签到）\n❤️anti逆向按次opus4.6",
     "url": "https://api.qiyiguo.uk/sign-up?aff=QVNC",
     "icon": "🥝",
-    "apis": { "国内": ["https://api.qiyiguo.uk/v1"] }
+    "apis": { "国内": ["https://api.qiyiguo.uk/v1"] },
+    "fill_empty_url": "https://kh.qiyiguo.uk/"
   },
   {
     "category": "小r优选",
@@ -423,7 +428,8 @@
     "desc": "（20以内）",
     "url": "https://zhiyunapi.cc/register?aff=mEgq",
     "icon": "☁️",
-    "apis": { "国内": ["https://zhiyunapi.cc/v1"] }
+    "apis": { "国内": ["https://zhiyunapi.cc/v1"] },
+    "fill_empty_url": "https://zhiyun.pro"
   },
   {
     "category": "小r优选",
@@ -512,7 +518,8 @@
     "desc": "（前日调用可签到）",
     "url": "https://ai.xlyun.pro/sign-up?aff=5qFS",
     "icon": "💨",
-    "apis": { "国内": ["https://ai.xlyun.pro/v1"] }
+    "apis": { "国内": ["https://ai.xlyun.pro/v1"] },
+    "fill_empty_url": "https://checkin.xlyun.pro"
   },
   {
     "category": "有门槛签到",
@@ -624,7 +631,8 @@
     "desc": "（0.1以内）",
     "url": "https://damifan.xyz/sign-up?aff=jjkp",
     "icon": "🍚",
-    "apis": { "国内": ["https://damifan.xyz/v1"] }
+    "apis": { "国内": ["https://damifan.xyz/v1"] },
+    "fill_empty_url": "https://damifan.xyz/refund"
   },
   {
     "category": "无门槛签到",
@@ -648,7 +656,8 @@
     "desc": "（0.1以内）",
     "url": "https://api.eppppp.top/sign-up?aff=mTvw",
     "icon": "🍖",
-    "apis": { "国内": ["https://api.eppppp.top/v1"] }
+    "apis": { "国内": ["https://api.eppppp.top/v1"] },
+    "fill_empty_url": "https://refund.dzzi.ai"
   },
   {
     "category": "无门槛签到",
@@ -713,7 +722,8 @@
     "desc": "（0.1以内）",
     "url": "https://shufulei.net/register?aff=Sjb4",
     "icon": "🥞",
-    "apis": { "国内": ["https://shufulei.net/v1"] }
+    "apis": { "国内": ["https://shufulei.net/v1"] },
+    "fill_empty_url": "https://refund.shufulei.net"
   },
   {
     "category": "无门槛签到",
@@ -721,7 +731,8 @@
     "desc": "（0.1以内）",
     "url": "https://juziqishui.net/register?aff=9Fn8",
     "icon": "🍊",
-    "apis": { "国内": ["https://juziqishui.net/v1"] }
+    "apis": { "国内": ["https://juziqishui.net/v1"] },
+    "fill_empty_url": "https://refund.juziqishui.net/"
   },
   {
     "category": "无门槛签到",
@@ -985,7 +996,8 @@
     "desc": "（0.1-0.2）",
     "url": "https://noir.blacknoir.cn/sign-up?aff=TKWI",
     "icon": "🌑",
-    "apis": { "国内": ["https://noir.blacknoir.cn/v1"] }
+    "apis": { "国内": ["https://noir.blacknoir.cn/v1"] },
+    "fill_empty_url": "https://credit.blacknoir.cn/"
   },
   {
     "category": "无门槛签到",
@@ -1169,7 +1181,8 @@
     "desc": "（无试吃）",
     "url": "https://api.55.al/sign-up?aff=iLvB",
     "icon": "5️⃣",
-    "apis": { "国内": ["https://api.55.al/v1"] }
+    "apis": { "国内": ["https://api.55.al/v1"] },
+    "fill_empty_url": "https://5w5.wtf/huodong"
   },
   {
     "category": "无签到",
@@ -1193,7 +1206,8 @@
     "desc": "（试吃2）",
     "url": "https://i.orangepie.org/sign-up?aff=BXVw",
     "icon": "🍊",
-    "apis": { "国内": ["https://i.orangepie.org/v1"] }
+    "apis": { "国内": ["https://i.orangepie.org/v1"] },
+    "fill_empty_url": "https://refund.orangepie.org/"
   },
   {
     "category": "无签到",
@@ -1217,7 +1231,8 @@
     "desc": "（试吃6）",
     "url": "https://api.ebutterfly.cc/sign-up?aff=GJ2K",
     "icon": "🦋",
-    "apis": { "国内": ["https://api.ebutterfly.cc/v1"] }
+    "apis": { "国内": ["https://api.ebutterfly.cc/v1"] },
+    "fill_empty_url": "https://refund.ebutterfly.cc"
   },
   {
     "category": "无签到",
@@ -1241,7 +1256,8 @@
     "desc": "（0.3左右）",
     "url": "https://changchunxu.xyz/sign-up?aff=rprs",
     "icon": "🌸",
-    "apis": { "国内": ["https://changchunxu.xyz/v1"] }
+    "apis": { "国内": ["https://changchunxu.xyz/v1"] },
+    "fill_empty_url": "https://changchunxu.xyz:9443/"
   },
   {
     "category": "无签到",
@@ -1273,7 +1289,8 @@
     "desc": "（试吃1）",
     "url": "https://api.qwecc.icu/sign-up?aff=PDix",
     "icon": "🐟",
-    "apis": { "国内": ["https://api.qwecc.icu/v1"] }
+    "apis": { "国内": ["https://api.qwecc.icu/v1"] },
+    "fill_empty_url": "https://tools.qwecc.icu/"
   },
   {
     "category": "无签到",
