@@ -7,15 +7,15 @@
     <style>
         :root {
             --text-color: #2b3d2f; --text-desc-color: #556b5c;
-            /* 核心变量：固定极低透明度的底色，以及动态的磨砂模糊度 */
-            --glass-color-rgb: 255, 255, 255;
-            --glass-alpha: 0.05; /* 日间极淡白 */
-            --glass-blur: 15px;
-            --glass-border: rgba(255, 255, 255, 0.8);
+            /* 默认高透玻璃变量 */
+            --glass-rgb: 255, 255, 255;
+            --glass-alpha: 0.15;
+            --glass-blur: 2px;
+            --glass-border: rgba(255, 255, 255, 0.6);
             
             --theme-color: #78a34e;
             --radius-main: 16px; --radius-sm: 8px;
-            --shadow: 0 6px 20px rgba(85, 107, 92, 0.08);
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
         }
         
         /* 各主题背景 */
@@ -28,16 +28,13 @@
         body.theme-yunhai { --text-color: #333; --text-desc-color: #555; --theme-color: #ff6b81; background-color: #f2e3e9; background-image: url('img/mmexport1793733959765.jpg'); }
         body.theme-custom { --text-color: #eee; --text-desc-color: #ccc; --theme-color: #ff9a9e; background-image: none; }
 
-        /* 夜间模式：只变文字颜色和极淡的黑底 */
+        /* 夜间模式变量 */
         body.dark-mode { 
-            --text-color: #fff; 
-            --text-desc-color: #ccc; 
-            --glass-color-rgb: 20, 20, 25; 
-            --glass-alpha: 0.2; 
-            --glass-border: rgba(255,255,255,0.1); 
+            --text-color: #fff; --text-desc-color: #ddd; 
+            --glass-rgb: 20, 20, 30; 
+            --glass-border: rgba(255, 255, 255, 0.15); 
         }
 
-        /* 形态 */
         body.shape-square { --radius-main: 8px; --radius-sm: 4px; }
         body.shape-pill { --radius-main: 50px; --radius-sm: 20px; }
         body.shape-pill .link-bubble { border-radius: 50px; }
@@ -65,11 +62,12 @@
             padding: 20px 15px 80px 15px; display: flex; flex-direction: column; gap: 15px;
         }
 
-        /* 绝对透光的毛玻璃质感 */
-        .card-style {
-            background: rgba(var(--glass-color-rgb), var(--glass-alpha));
-            backdrop-filter: blur(var(--glass-blur)) saturate(180%); -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
-            border: 1px solid var(--glass-border); box-shadow: var(--shadow);
+        /* 核心：极透玻璃背景 */
+        .glass-panel {
+            background: rgba(var(--glass-rgb), var(--glass-alpha));
+            backdrop-filter: blur(var(--glass-blur)) saturate(140%); -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+            border: 1px solid var(--glass-border); 
+            box-shadow: var(--shadow);
             border-radius: var(--radius-main);
             transition: background 0.3s, backdrop-filter 0.3s, border-radius 0.3s;
         }
@@ -102,8 +100,11 @@
 
         .link-list { display: flex; flex-direction: column; gap: 12px; }
         .link-bubble { overflow: hidden; animation: fadeInUp 0.4s ease forwards; position: relative; }
-        .link-bubble.warned { border: 2px solid #ff4757 !important; }
-        .link-bubble.expanded { box-shadow: 0 10px 25px rgba(0,0,0,0.15); transform: translateY(-2px); }
+        
+        .link-bubble.warned { 
+            box-shadow: inset 0 0 0 1px rgba(255, 71, 87, 0.6), var(--shadow); 
+        }
+        .link-bubble.expanded { box-shadow: 0 10px 25px rgba(0,0,0,0.15); transform: translateY(-2px); background: rgba(var(--glass-rgb), calc(var(--glass-alpha) + 0.1)); }
 
         .bubble-header { display: flex; align-items: center; padding: 15px; cursor: pointer; justify-content: space-between; transition: padding 0.3s; }
         .bubble-info { display: flex; align-items: center; gap: 12px; flex: 1; }
@@ -111,7 +112,6 @@
         
         .bubble-text { display: flex; flex-direction: column; align-items: flex-start; }
         
-        /* 站点名字，点击精确范围 */
         .site-name-link {
             font-size: 17px; font-weight: 700; color: var(--theme-color);
             text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
@@ -150,7 +150,7 @@
         .float-controls { position: fixed; bottom: 30px; right: 20px; display: flex; flex-direction: column; gap: 12px; z-index: 100; }
         .float-btn { 
             width: 50px; height: 50px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 22px; cursor: pointer; color: var(--text-color); transition: all 0.3s; 
-            background: rgba(var(--glass-color-rgb), calc(var(--glass-alpha) + 0.1));
+            background: rgba(var(--glass-rgb), calc(var(--glass-alpha) + 0.2));
             backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur));
             border: 1px solid var(--glass-border); box-shadow: var(--shadow);
         }
@@ -159,6 +159,10 @@
         .control-panel {
             position: fixed; bottom: 90px; right: 20px; width: 300px;
             padding: 20px; display: none; flex-direction: column; gap: 15px; z-index: 99; max-height: 75vh; overflow-y: auto;
+            /* 设置面板固定使用高不透明度，以免看不清 */
+            background: rgba(var(--glass-rgb), 0.95) !important;
+            backdrop-filter: blur(20px) !important; -webkit-backdrop-filter: blur(20px) !important;
+            border: 1px solid var(--glass-border); box-shadow: var(--shadow); border-radius: var(--radius-main);
         }
         .control-panel.show { display: flex; animation: fadeInDown 0.3s ease; }
         .panel-title { font-size: 15px; font-weight: bold; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; }
@@ -201,8 +205,8 @@
         .modal-box {
             width: 90%; max-width: 400px; max-height: 85vh; overflow-y: auto;
             padding: 25px; border-radius: var(--radius-main); display: flex; flex-direction: column; gap: 15px;
-            background: rgba(var(--glass-color-rgb), 0.9);
-            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            background: rgba(var(--glass-rgb), 0.95) !important;
+            backdrop-filter: blur(20px) !important; -webkit-backdrop-filter: blur(20px) !important;
             box-shadow: 0 10px 30px rgba(0,0,0,0.2); border: 1px solid var(--glass-border);
         }
         .modal-box h3 { font-size: 18px; margin-bottom: 5px; }
@@ -228,7 +232,7 @@
 <canvas id="fx-canvas"></canvas>
 
 <div class="chat-container">
-    <div class="chat-header card-style">
+    <div class="chat-header glass-panel">
         <div class="avatar" id="avatar">
             <img src="img/mmexport1793734398403.jpg" alt="头像">
         </div>
@@ -239,7 +243,7 @@
     </div>
 
     <div class="search-wrapper">
-        <input type="text" id="searchInput" class="search-input card-style" placeholder="🔍 搜索站点名称或简介...">
+        <input type="text" id="searchInput" class="search-input glass-panel" placeholder="🔍 搜索站点名称或简介...">
     </div>
 
     <div class="notice-area" id="noticeArea"></div>
@@ -252,7 +256,7 @@
     <div class="float-btn" id="openAddModal">➕</div>
     <div class="float-btn" id="openSettings">⚙️</div>
 </div>
-<div class="control-panel card-style" id="settingsPanel">
+<div class="control-panel" id="settingsPanel">
     <div class="panel-title">美化设置</div>
     
     <div style="font-size: 13px; font-weight: 600; color: var(--text-desc-color); margin-top: 5px;">主题背景</div>
@@ -274,12 +278,12 @@
         <div class="shape-btn" onclick="changeShape('pill', this)">胶囊形</div>
     </div>
 
-    <div style="font-size: 13px; font-weight: 600; color: var(--text-desc-color); margin-top: 5px;">磨砂程度</div>
+    <div style="font-size: 13px; font-weight: 600; color: var(--text-desc-color); margin-top: 5px;">玻璃清透感</div>
     <div class="setting-row">
-        <span>清晰度: <span id="opacityVal">50</span>%</span>
+        <span>背景清晰度: <span id="opacityVal">90</span>%</span>
         <button class="btn-sm" id="btnGlassMode">切换夜间</button>
     </div>
-    <input type="range" id="glassOpacity" min="10" max="95" value="50">
+    <input type="range" id="glassOpacity" min="10" max="100" value="90">
 
     <div style="font-size: 13px; font-weight: 600; color: var(--text-desc-color); margin-top: 5px;">屏幕特效</div>
     <div class="fx-grid">
@@ -294,7 +298,7 @@
 </div>
 
 <div class="modal-overlay" id="addModal">
-    <div class="modal-box card-style">
+    <div class="modal-box">
         <h3>添加自定义站点</h3>
         <div class="input-group"><label>分组</label><select id="addCategory"></select></div>
         <div class="input-group"><label>站点名称</label><input type="text" id="addName" placeholder="例如：某某 API"></div>
@@ -319,7 +323,7 @@
     let currentCategory = '';
     let fxType = localStorage.getItem('fx_type') || 'none';
     let isDarkMode = localStorage.getItem('is_dark_mode') === 'true'; 
-    let glassOpacity = parseInt(localStorage.getItem('glass_opacity')) || 50; 
+    let glassOpacity = parseInt(localStorage.getItem('glass_opacity')) || 90; 
     let searchKeyword = '';
     
     const body = document.body;
@@ -369,21 +373,24 @@
     }
     window.changeShape = function(shape, el) { localStorage.setItem('shape', shape); applyShape(); };
 
-    // 完美修复毛玻璃逻辑：只调模糊，不调底色。
+    // 真正的清透玻璃算法：底色极淡，滑块控制底片浓度和模糊度
     function applyGlass() {
-        // 只有当用户切换到夜间，才变成黑色底；其他全是极透的白底
-        if(isDarkMode) {
-            body.style.setProperty('--glass-color-rgb', '20, 20, 25');
-            body.style.setProperty('--glass-alpha', '0.15'); // 夜间保持 15% 极淡黑
+        let percent = glassOpacity / 100; // 0.1 ~ 1.0
+        
+        if (isDarkMode) {
+            body.style.setProperty('--glass-rgb', '20, 20, 30');
+            // 夜间：底片浓度从 0.05（最透） 到 0.35（较实）
+            let alpha = 0.35 - (percent * 0.3);
+            body.style.setProperty('--glass-alpha', alpha);
         } else {
-            body.style.setProperty('--glass-color-rgb', '255, 255, 255');
-            body.style.setProperty('--glass-alpha', '0.05'); // 日间保持 5% 极淡白
+            body.style.setProperty('--glass-rgb', '255, 255, 255');
+            // 日间：底片浓度从 0.05（最透） 到 0.35（较实）
+            let alpha = 0.35 - (percent * 0.3);
+            body.style.setProperty('--glass-alpha', alpha);
         }
 
-        // 用滑块控制模糊度
-        // 滑块高 95 -> 模糊小 3px （清晰透明）
-        // 滑块低 10 -> 模糊大 25px （磨砂质感）
-        let blur = 25 - ((glassOpacity - 10) / 85) * 22; 
+        // 滑块高 -> 模糊小（极清透）; 滑块低 -> 模糊大（轻微柔化）
+        let blur = 12 - (percent * 10); 
         body.style.setProperty('--glass-blur', blur + 'px');
 
         document.getElementById('glassOpacity').value = glassOpacity;
@@ -431,7 +438,7 @@
             if(noticeData.length === 0) return;
             noticeData.forEach((msg, index) => {
                 const div = document.createElement('div');
-                div.className = 'sys-message card-style';
+                div.className = 'sys-message glass-panel';
                 div.innerHTML = msg;
                 div.style.animationDelay = `${index * 0.2}s`;
                 container.appendChild(div);
@@ -460,7 +467,7 @@
         (cats || [...new Set(allData.map(item => item.category))]).forEach(cat => {
             if (cat === '⭐️ 我的收藏' && favorites.length === 0) return;
             const btn = document.createElement('div');
-            btn.className = `category-btn card-style ${cat === currentCategory ? 'active' : ''}`;
+            btn.className = `category-btn glass-panel ${cat === currentCategory ? 'active' : ''}`;
             btn.textContent = cat;
             btn.onclick = () => { currentCategory = cat; renderCategories(); renderLinks(); };
             categoryScroll.appendChild(btn);
@@ -493,7 +500,7 @@
             const shortDesc = item.desc ? (item.desc.length > 15 ? item.desc.substring(0, 15) + '...' : item.desc) : '暂无描述';
             
             const div = document.createElement('div');
-            div.className = `link-bubble card-style ${item.warn ? 'warned' : ''}`;
+            div.className = `link-bubble glass-panel ${item.warn ? 'warned' : ''}`;
             div.style.animationDelay = `${index * 0.05}s`;
             
             let apiBlock = `
