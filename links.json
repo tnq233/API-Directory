@@ -4,49 +4,56 @@
     "name": "荔枝",
     "desc": "（试吃2）",
     "url": "https://cdn.lizhiapi.sbs/sign-up?aff=zJll",
-    "icon": "🍒"
+    "icon": "🍒",
+    "apis": { "国内": ["https://cdn.lizhiapi.sbs/v1"] }
   },
   {
     "category": "最新加入",
     "name": "大胃王",
     "desc": "（签到0.1以内）",
     "url": "https://bigeater.art/sign-up?aff=Q2h7",
-    "icon": "🍔"
+    "icon": "🍔",
+    "apis": { "国内": ["https://bigeater.art/v1"] }
   },
   {
     "category": "最新加入",
     "name": "ccccc",
     "desc": "（试吃1）",
     "url": "https://dzhsmartai.com/register?aff=G7E3VE2FQW6U",
-    "icon": "🇨"
+    "icon": "🇨",
+    "apis": { "国内": ["https://dzhsmartai.com/v1"] }
   },
   {
     "category": "最新加入",
     "name": "良心",
     "desc": "（进群试吃1）\n（价美物廉，克0.04/次，4a0.025/次）",
     "url": "https://liangxinapi.top/sign-up?aff=Czoo",
-    "icon": "💖"
+    "icon": "💖",
+    "apis": { "国内": ["https://liangxinapi.top/v1"] }
   },
   {
     "category": "最新加入",
     "name": "foxapi",
     "desc": "（进群试吃5，签到0.1）\n克0.15/次和4a0.048/次",
     "url": "https://foxapi.chat/sign-up?aff=pKoNAS",
-    "icon": "🦊"
+    "icon": "🦊",
+    "apis": { "国内": ["https://foxapi.chat/v1"] }
   },
   {
     "category": "最新加入",
     "name": "双子星",
     "desc": "（试吃10，1:10，签到5次数）",
     "url": "https://www.onemodel8.com/register?invite=71005695",
-    "icon": "🌟"
+    "icon": "🌟",
+    "apis": { "国内": ["https://www.onemodel8.com/v1"] }
   },
   {
     "category": "最新加入",
     "name": "鼠尾草",
     "desc": "（试吃2后续上签到）",
     "url": "https://shuweicaoapi.top/sign-up?aff=WNkE",
-    "icon": "🌿"
+    "icon": "🌿",
+    "apis": { "国内": ["https://shuweicaoapi.top/v1"] }
   },
   {
     "category": "最新加入",
@@ -54,210 +61,240 @@
     "desc": "（试吃0.85，调用1次/充5r可签到0.1左右）",
     "url": "https://open.jihh985.cc/register?aff=C8oF",
     "icon": "🐣",
-    "warn": true
+    "warn": true,
+    "apis": { "国内": ["https://open.jihh985.cc/v1"] }
   },
   {
     "category": "最新加入",
     "name": "启明星",
     "desc": "（试吃1）",
     "url": "https://cn.qimingx.net/sign-up?aff=q9Mq",
-    "icon": "✨"
+    "icon": "✨",
+    "apis": { "国内": ["https://cn.qimingx.net/v1"] }
   },
   {
     "category": "最新加入",
     "name": "爱站",
     "desc": "（进群试吃1）",
     "url": "https://loveapi.fun/register?aff=L8F4Y92BMRN2",
-    "icon": "❤️"
+    "icon": "❤️",
+    "apis": { "国内": ["https://loveapi.fun/v1"] }
   },
   {
     "category": "最新加入",
     "name": "初雪",
     "desc": "（试吃2.5，签到0.5左右）",
     "url": "https://thefirstsnow.top/sign-up?aff=wQZr",
-    "icon": "❄️"
+    "icon": "❄️",
+    "apis": { "国内": ["https://thefirstsnow.top/v1"] }
   },
   {
     "category": "最新加入",
     "name": "ainzy",
     "desc": "（试吃0.1，充值可签到）",
     "url": "https://hk.ainzy.net/sign-up?aff=dtcb",
-    "icon": "🌐"
+    "icon": "🌐",
+    "apis": { "国内": ["https://hk.ainzy.net/v1"] }
   },
   {
     "category": "最新加入",
     "name": "51ai",
     "desc": "（试吃3）",
     "url": "https://51ai.io/register?aff=JBMCVPMHLMNX",
-    "icon": "5️⃣"
+    "icon": "5️⃣",
+    "apis": { "国内": ["https://51ai.io/v1"] }
   },
   {
     "category": "最新加入",
     "name": "萨摩耶耶",
     "desc": "（试吃1，签到0.02递增）",
     "url": "https://samoyeye.com/sign-up?aff=vZwj",
-    "icon": "🐶"
+    "icon": "🐶",
+    "apis": { "国内": ["https://samoyeye.com/v1"] }
   },
   {
     "category": "最新加入",
     "name": "果酱",
     "desc": "（试吃1）",
     "url": "https://api.jammy.one/sign-up?aff=c8V7",
-    "icon": "🍓"
+    "icon": "🍓",
+    "apis": { "国内": ["https://api.jammy.one/v1"] }
   },
   {
     "category": "最新加入",
     "name": "芝士",
     "desc": "（试吃100，比例1:10）",
     "url": "https://zh1shi.top/register?aff=EEL3TRUZFXAJ",
-    "icon": "🧀"
+    "icon": "🧀",
+    "apis": { "国内": ["https://zh1shi.top/v1"] }
   },
   {
     "category": "最新加入",
     "name": "神秘的酒馆",
     "desc": "（充值可解锁签到）",
     "url": "https://hb.dockerspeeds.asia/sign-up?aff=5JB9",
-    "icon": "🍻"
+    "icon": "🍻",
+    "apis": { "国内": ["https://hb.dockerspeeds.asia/v1"] }
   },
   {
     "category": "最新加入",
     "name": "咪咪喵喵",
     "desc": "（试吃1，前日调用10次可签到）",
     "url": "https://mimimiaomiao.cc/sign-up?aff=Iu9N",
-    "icon": "🐱"
+    "icon": "🐱",
+    "apis": { "国内": ["https://mimimiaomiao.cc/v1"] }
   },
   {
     "category": "最新加入",
     "name": "忘忧",
     "desc": "（试吃30）",
     "url": "https://wy.aiwangyou.cc/sign-up?aff=zsYk",
-    "icon": "🍷"
+    "icon": "🍷",
+    "apis": { "国内": ["https://wy.aiwangyou.cc/v1"] }
   },
   {
     "category": "最新加入",
     "name": "猫薄荷",
     "desc": "（试吃5，签到0.5-1.5）",
     "url": "https://pr.ycore.buzz/sign-up?aff=3Svd",
-    "icon": "🌿"
+    "icon": "🌿",
+    "apis": { "国内": ["https://pr.ycore.buzz/v1"] }
   },
   {
     "category": "最新加入",
     "name": "云猫",
     "desc": "（试吃4）",
     "url": "https://api.ymzcc.com/sign-up?aff=YhGD",
-    "icon": "🐈"
+    "icon": "🐈",
+    "apis": { "国内": ["https://api.ymzcc.com/v1"] }
   },
   {
     "category": "最新加入",
     "name": "薯条",
     "desc": "（签到0.18，消费1.88后签到0.2）",
     "url": "https://leepdszz.top/sign-up?aff=kIvv",
-    "icon": "🍟"
+    "icon": "🍟",
+    "apis": { "国内": ["https://leepdszz.top/v1"] }
   },
   {
     "category": "最新加入",
     "name": "稳稳",
     "desc": "（试吃2，签到0.1以内）",
     "url": "https://wenwenapi.top/sign-up?aff=gTYt",
-    "icon": "🧘"
+    "icon": "🧘",
+    "apis": { "国内": ["https://wenwenapi.top/v1"] }
   },
   {
     "category": "最新加入",
     "name": "懒鱼",
     "desc": "（试吃1）",
     "url": "https://lazyfish.vip/sign-up?aff=46PU",
-    "icon": "🐟"
+    "icon": "🐟",
+    "apis": { "国内": ["https://lazyfish.vip/v1"] }
   },
   {
     "category": "最新加入",
     "name": "maxdle",
     "desc": "（试吃0.5，每日签到0.2-0.5，幸运奖励3）",
     "url": "https://maxdle.com/register?aff=PNK6FEVVT5C5",
-    "icon": "🎲"
+    "icon": "🎲",
+    "apis": { "国内": ["https://maxdle.com/v1"] }
   },
   {
     "category": "最新加入",
     "name": "芋头饭",
     "desc": "（试吃150，1：100）",
     "url": "https://api.yutou.fun/sign-up?aff=9lfQ",
-    "icon": "🍚"
+    "icon": "🍚",
+    "apis": { "国内": ["https://api.yutou.fun/v1"] }
   },
   {
     "category": "最新加入",
     "name": "初恋",
     "desc": "（试吃0.6，签到0.1-0.2）",
     "url": "https://api.hicode.me/sign-up?aff=t4zT",
-    "icon": "💑"
+    "icon": "💑",
+    "apis": { "国内": ["https://api.hicode.me/v1"] }
   },
   {
     "category": "最新加入",
     "name": "南北绿豆",
     "desc": "（试吃0.5，签到0.2-1）",
     "url": "https://98ntl.com/sign-up?aff=N0MP",
-    "icon": "🫘"
+    "icon": "🫘",
+    "apis": { "国内": ["https://98ntl.com/v1"] }
   },
   {
     "category": "最新加入",
     "name": "漫聊",
     "desc": "（签到0.6限时）",
     "url": "https://manliao.cyou/register?aff=000752",
-    "icon": "💬"
+    "icon": "💬",
+    "apis": { "国内": ["https://manliao.cyou/v1"] }
   },
   {
     "category": "最新加入",
     "name": "axo",
     "desc": "（试吃2进群再加3）",
     "url": "https://axoai.cc/sign-up?aff=BU9k",
-    "icon": "🪓"
+    "icon": "🪓",
+    "apis": { "国内": ["https://axoai.cc/v1"] }
   },
   {
     "category": "最新加入",
     "name": "幸运熊",
     "desc": "（试吃2，签到0.1-0.4）",
     "url": "https://lucky-bear.asia/sign-up?aff=6xty",
-    "icon": "🐻"
+    "icon": "🐻",
+    "apis": { "国内": ["https://lucky-bear.asia/v1"] }
   },
   {
     "category": "最新加入",
     "name": "银杏",
     "desc": "（试吃6+进群5）\n全按量计费",
     "url": "https://open.taikoapi.com/sign-up?aff=aDpC",
-    "icon": "🍂"
+    "icon": "🍂",
+    "apis": { "国内": ["https://open.taikoapi.com/v1"] }
   },
   {
     "category": "最新加入",
     "name": "77777",
     "desc": "（试吃15/2.5刀）",
     "url": "https://77777777ai.com/register?aff=RPENQEW73P9T",
-    "icon": "🎰"
+    "icon": "🎰",
+    "apis": { "国内": ["https://77777777ai.com/v1"] }
   },
   {
     "category": "最新加入",
     "name": "万家灯火",
     "desc": "（10r可签到）",
     "url": "https://wjapi.vip/register?aff=XUT9GSDGM4LF",
-    "icon": "🏮"
+    "icon": "🏮",
+    "apis": { "国内": ["https://wjapi.vip/v1"] }
   },
   {
     "category": "最新加入",
     "name": "星猫",
     "desc": "（无试吃每日签到0.2左右）",
     "url": "https://xing.cat/register?aff=8HKEG85J7K3A",
-    "icon": "🐱"
+    "icon": "🐱",
+    "apis": { "国内": ["https://xing.cat/v1"] }
   },
   {
     "category": "最新加入",
     "name": "空霜",
     "desc": "（签到0.01-0.10）",
     "url": "https://catcold.top/register?aff=YVAMHN6AUK22",
-    "icon": "🧊"
+    "icon": "🧊",
+    "apis": { "国内": ["https://catcold.top/v1"] }
   },
   {
     "category": "最新加入",
     "name": "空霜",
     "desc": "（同家公益站，付费站充值20可以吃公益站的克分组）",
     "url": "https://api.catcold.top/sign-up?aff=I3FL",
-    "icon": "🍧"
+    "icon": "🍧",
+    "apis": { "国内": ["https://api.catcold.top/v1"] }
   },
   {
     "category": "最新加入",
@@ -265,154 +302,176 @@
     "desc": "（0.1-1左右）\n太子0.08/次，拉三人0.04/次",
     "url": "https://zooapi.gfkfqtcx.com/sign-up?aff=M1Zp",
     "icon": "🦁",
-    "warn": true
+    "warn": true,
+    "apis": { "国内": ["https://zooapi.gfkfqtcx.com/v1"] }
   },
   {
     "category": "最新加入",
     "name": "modelmq",
     "desc": "（签到0.001）",
     "url": "https://modelmq.top/sign-up?aff=NcKj",
-    "icon": "📡"
+    "icon": "📡",
+    "apis": { "国内": ["https://modelmq.top/v1"] }
   },
   {
     "category": "最新加入",
     "name": "Vc",
     "desc": "（0.65左右）\n赠金可在克的福利分组使用",
     "url": "https://sub.vcnovb.cn/register?aff=7STQSP4K75C4",
-    "icon": "💎"
+    "icon": "💎",
+    "apis": { "国内": ["https://sub.vcnovb.cn/v1"] }
   },
   {
     "category": "最新加入",
     "name": "梨叙",
     "desc": "（试吃0.5）",
     "url": "https://api.xrl.org.cn/sign-up?aff=s6uT",
-    "icon": "🍰"
+    "icon": "🍰",
+    "apis": { "国内": ["https://api.xrl.org.cn/v1"] }
   },
   {
     "category": "最新加入",
     "name": "rbubu",
     "desc": "（试吃0.2）",
     "url": "https://api.rbubu.com/sign-up?aff=T2w2",
-    "icon": "🧁"
+    "icon": "🧁",
+    "apis": { "国内": ["https://api.rbubu.com/v1"] }
   },
   {
     "category": "最新加入",
     "name": "秋刀鱼",
     "desc": "（试吃2.5）",
     "url": "https://qiudaoy.com/sign-up?aff=KPs2",
-    "icon": "🐟"
+    "icon": "🐟",
+    "apis": { "国内": ["https://qiudaoy.com/v1"] }
   },
   {
     "category": "最新加入",
     "name": "EazyData API",
     "desc": "（试吃50，后续上签到，有抽奖）",
     "url": "https://eazydata.org/sign-up?aff=Kb21",
-    "icon": "🎁"
+    "icon": "🎁",
+    "apis": { "国内": ["https://eazydata.org/v1"] }
   },
   {
     "category": "小r优选",
     "name": "一枝春",
     "desc": "（进群绑定试吃2）\n❤️3.8f",
     "url": "https://yizhichun.online/register?aff=5SZGJZRFRQJ4",
-    "icon": "🌱"
+    "icon": "🌱",
+    "apis": { "国内": ["https://yizhichun.online/v1"] }
   },
   {
     "category": "小r优选",
     "name": "小羊relay",
     "desc": "（试吃2）\n（❤️gemini-4-argon-tj）",
     "url": "https://roleai.dx.com.ai/?ref=dlJt",
-    "icon": "🐏"
+    "icon": "🐏",
+    "apis": { "国内": ["https://roleai.dx.com.ai/v1"] }
   },
   {
     "category": "小r优选",
     "name": "好朋友",
     "desc": "（试吃1.5）\n（❤️[特ver]gemini-4-argon【0.1】）",
     "url": "https://haopengyouapi.online/sign-up?aff=wrnz",
-    "icon": "🤝"
+    "icon": "🤝",
+    "apis": { "国内": ["https://haopengyouapi.online/v1"] }
   },
   {
     "category": "小r优选",
     "name": "AnAn",
     "desc": "（试吃0.5）\n（❤️薄甲太子）",
     "url": "https://api.waianan.com/sign-up?aff=v5eQ",
-    "icon": "🍩"
+    "icon": "🍩",
+    "apis": { "国内": ["https://api.waianan.com/v1"] }
   },
   {
     "category": "小r优选",
     "name": "空悲切",
     "desc": "（试吃2）\n（❤️特特价次kiro克）",
     "url": "https://api.xn--lbr707ayot.com/sign-up?aff=H0gC",
-    "icon": "🥀"
+    "icon": "🥀",
+    "apis": { "国内": ["https://api.xn--lbr707ayot.com/v1"] }
   },
   {
     "category": "小r优选",
     "name": "奇异果",
     "desc": "（前日调用10次可签到）\n❤️anti逆向按次opus4.6",
     "url": "https://api.qiyiguo.uk/sign-up?aff=QVNC",
-    "icon": "🥝"
+    "icon": "🥝",
+    "apis": { "国内": ["https://api.qiyiguo.uk/v1"] }
   },
   {
     "category": "小r优选",
     "name": "晚晚舟",
     "desc": "（邀10人/20r解锁签到）\n❤️0.05反重力",
     "url": "https://wanwanzhou.top/register?aff=BZ4KH8ANL3S6",
-    "icon": "⛵"
+    "icon": "⛵",
+    "apis": { "国内": ["https://wanwanzhou.top/v1"] }
   },
   {
     "category": "小r优选",
     "name": "NodeX",
     "desc": "（0.1左右）",
     "url": "https://nodexapi.it.com/sign-up?aff=WEYC",
-    "icon": "🕸️"
+    "icon": "🕸️",
+    "apis": { "国内": ["https://nodexapi.it.com/v1"] }
   },
   {
     "category": "小r优选",
     "name": "织云",
     "desc": "（20以内）",
     "url": "https://zhiyunapi.cc/register?aff=mEgq",
-    "icon": "☁️"
+    "icon": "☁️",
+    "apis": { "国内": ["https://zhiyunapi.cc/v1"] }
   },
   {
     "category": "小r优选",
     "name": "星期五",
     "desc": "（5r解锁签到）",
     "url": "https://api.fri5.top/sign-up?aff=Arhm",
-    "icon": "🎉"
+    "icon": "🎉",
+    "apis": { "国内": ["https://api.fri5.top/v1"] }
   },
   {
     "category": "有门槛签到",
     "name": "狐狐",
     "desc": "（0.03r+5次调用可签到）",
     "url": "https://api3.neonfox.top/sign-up?aff=GQpD",
-    "icon": "🦊"
+    "icon": "🦊",
+    "apis": { "国内": ["https://api3.neonfox.top/v1"] }
   },
   {
     "category": "有门槛签到",
     "name": "livelove",
     "desc": "（10r/邀5人解锁签到）",
     "url": "https://livelove.dev/register?aff=Y4MTT9SLTEES",
-    "icon": "💖"
+    "icon": "💖",
+    "apis": { "国内": ["https://livelove.dev/v1"] }
   },
   {
     "category": "有门槛签到",
     "name": "小雨",
     "desc": "（前日调用可签到）",
     "url": "https://mixed.strai.life/sign-up?aff=ae6E",
-    "icon": "🌧️"
+    "icon": "🌧️",
+    "apis": { "国内": ["https://mixed.strai.life/v1"] }
   },
   {
     "category": "有门槛签到",
     "name": "幸运午餐",
     "desc": "（前日调用可签到）",
     "url": "https://luckylunch.cc/register?aff=OQLU",
-    "icon": "🍱"
+    "icon": "🍱",
+    "apis": { "国内": ["https://luckylunch.cc/v1"] }
   },
   {
     "category": "有门槛签到",
     "name": "玖时",
     "desc": "（2r+3次调用可签到）",
     "url": "https://api-cf.jiushi.xin/register?aff=SZwT",
-    "icon": "⏳"
+    "icon": "⏳",
+    "apis": { "国内": ["https://api-cf.jiushi.xin/v1"] }
   },
   {
     "category": "有门槛签到",
@@ -420,161 +479,184 @@
     "desc": "（前日调用可签到）",
     "url": "https://hk.ovoapi.cn/sign-up?aff=IPj0",
     "icon": "🐣",
-    "warn": true
+    "warn": true,
+    "apis": { "国内": ["https://hk.ovoapi.cn/v1"] }
   },
   {
     "category": "有门槛签到",
     "name": "千岛",
     "desc": "（前日调用可签到）",
     "url": "https://api2.qiandao.mom/sign-up?aff=yPE8",
-    "icon": "🏝️"
+    "icon": "🏝️",
+    "apis": { "国内": ["https://api2.qiandao.mom/v1"] }
   },
   {
     "category": "有门槛签到",
     "name": "火喵喵",
     "desc": "（前日调用可签到）",
     "url": "https://ai.dianhuomao.shop/sign-up?aff=th83",
-    "icon": "🔥"
+    "icon": "🔥",
+    "apis": { "国内": ["https://ai.dianhuomao.shop/v1"] }
   },
   {
     "category": "有门槛签到",
     "name": "prime",
     "desc": "（5r可签到）",
     "url": "https://www.primerelay.online/register?aff=Y5AYED38TGT8",
-    "icon": "⭐"
+    "icon": "⭐",
+    "apis": { "国内": ["https://www.primerelay.online/v1"] }
   },
   {
     "category": "有门槛签到",
     "name": "小流云",
     "desc": "（前日调用可签到）",
     "url": "https://ai.xlyun.pro/sign-up?aff=5qFS",
-    "icon": "💨"
+    "icon": "💨",
+    "apis": { "国内": ["https://ai.xlyun.pro/v1"] }
   },
   {
     "category": "有门槛签到",
     "name": "克克",
     "desc": "（充值+调用可签到）",
     "url": "https://api.kekeaittt.com/sign-up?aff=NVqa",
-    "icon": "🍫"
+    "icon": "🍫",
+    "apis": { "国内": ["https://api.kekeaittt.com/v1"] }
   },
   {
     "category": "有门槛签到",
     "name": "宅恋",
     "desc": "（前日调用可签到）",
     "url": "https://az.zlapi.vip/register?aff=n0Hi",
-    "icon": "🏠"
+    "icon": "🏠",
+    "apis": { "国内": ["https://az.zlapi.vip/v1"] }
   },
   {
     "category": "有门槛签到",
     "name": "剑阁",
     "desc": "（调用5次可签到）",
     "url": "https://www.jiangeyun.xyz/register?aff=M9GZDM2TFZ7R",
-    "icon": "⚔️"
+    "icon": "⚔️",
+    "apis": { "国内": ["https://www.jiangeyun.xyz/v1"] }
   },
   {
     "category": "有门槛签到",
     "name": "飞光",
     "desc": "（30r解锁签到）",
     "url": "https://taleapi.asia/sign-up?aff=Wx33",
-    "icon": "🌠"
+    "icon": "🌠",
+    "apis": { "国内": ["https://taleapi.asia/v1"] }
   },
   {
     "category": "有门槛签到",
     "name": "好梦",
     "desc": "（前日调用可签到）",
     "url": "https://goodreamapi.online/register?aff=vXjm",
-    "icon": "💤"
+    "icon": "💤",
+    "apis": { "国内": ["https://goodreamapi.online/v1"] }
   },
   {
     "category": "有门槛签到",
     "name": "蓝天",
     "desc": "（plus/vip可签到）",
     "url": "https://api.wasdv.top/sign-up?aff=DNgO",
-    "icon": "🌤️"
+    "icon": "🌤️",
+    "apis": { "国内": ["https://api.wasdv.top/v1"] }
   },
   {
     "category": "有门槛签到",
     "name": "慧慧云",
     "desc": "（5r/邀5人解锁签到）",
     "url": "https://api.huihuiyun.top/register?aff=YTDVQ4YYNHRS",
-    "icon": "☁️"
+    "icon": "☁️",
+    "apis": { "国内": ["https://api.huihuiyun.top/v1"] }
   },
   {
     "category": "有门槛签到",
     "name": "玖观api",
     "desc": "（10r解锁签到）",
     "url": "https://jiuguan.cloud/sign-up?aff=U2lP",
-    "icon": "🏯"
+    "icon": "🏯",
+    "apis": { "国内": ["https://jiuguan.cloud/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "小鲸ai",
     "desc": "（0.1以内）",
     "url": "https://open.xiaojingai.com/sign-up?aff=E2hK",
-    "icon": "🐳"
+    "icon": "🐳",
+    "apis": { "国内": ["https://open.xiaojingai.com/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "link",
     "desc": "（0.1以内）",
     "url": "https://api.linkapi.ai/sign-up?aff=yt3u",
-    "icon": "🔗"
+    "icon": "🔗",
+    "apis": { "国内": ["https://api.linkapi.ai/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "青屿",
     "desc": "（0.1以内）",
     "url": "https://qingyuapi.com/sign-up?aff=DHw4",
-    "icon": "🏝️"
+    "icon": "🏝️",
+    "apis": { "国内": ["https://qingyuapi.com/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "棉云",
     "desc": "（0.01以内）",
     "url": "https://mianyunai.com/sign-up?aff=Lyn3",
-    "icon": "☁️"
+    "icon": "☁️",
+    "apis": { "国内": ["https://mianyunai.com/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "爱玩",
     "desc": "（9左右）",
     "url": "https://api.aiwanai.cc/sign-up?aff=oDrH",
-    "icon": "🎮"
+    "icon": "🎮",
+    "apis": { "国内": ["https://api.aiwanai.cc/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "大米饭",
     "desc": "（0.1以内）",
     "url": "https://damifan.xyz/sign-up?aff=jjkp",
-    "icon": "🍚"
+    "icon": "🍚",
+    "apis": { "国内": ["https://damifan.xyz/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "喵喵的AI中转",
     "desc": "（限时额度）",
     "url": "https://v2.aicode2api.cc/register?aff=YY5FZTUBGTSY",
-    "icon": "🐱"
+    "icon": "🐱",
+    "apis": { "国内": ["https://v2.aicode2api.cc/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "Laneai",
     "desc": "（0.1）",
     "url": "https://laneai.dev/i/f62b28cd",
-    "icon": "🛣️"
+    "icon": "🛣️",
+    "apis": { "国内": ["https://laneai.dev/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "大肘子",
     "desc": "（0.1以内）",
     "url": "https://api.eppppp.top/sign-up?aff=mTvw",
-    "icon": "🍖"
+    "icon": "🍖",
+    "apis": { "国内": ["https://api.eppppp.top/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "guyscode",
     "desc": "（0.1以内）",
     "url": "https://www.guyscode.com/register?aff=u917",
-    "icon": "👨‍💻"
+    "icon": "👨‍💻",
+    "apis": { "国内": ["https://www.guyscode.com/v1"] }
   },
   {
     "category": "无门槛签到",
@@ -582,573 +664,655 @@
     "desc": "（5-20）",
     "url": "https://api2.gemai.cc/sign-up?aff=VE7r",
     "icon": "🐾",
-    "warn": true
+    "warn": true,
+    "apis": { "国内": ["https://api2.gemai.cc/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "nova",
     "desc": "（0.2左右）",
     "url": "https://once-cf.novai.su/sign-up?aff=XJFo",
-    "icon": "💥"
+    "icon": "💥",
+    "apis": { "国内": ["https://once-cf.novai.su/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "taicu",
     "desc": "（0.01左右）",
     "url": "https://taicu.vip/sign-up?aff=pUXT",
-    "icon": "🥬"
+    "icon": "🥬",
+    "apis": { "国内": ["https://taicu.vip/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "freez",
     "desc": "（0.01）",
     "url": "https://www.freezapi.eu.cc/sign-up?aff=ZH5y",
-    "icon": "🧊"
+    "icon": "🧊",
+    "apis": { "国内": ["https://www.freezapi.eu.cc/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "狸猫",
     "desc": "（0.1以内）",
     "url": "https://limao-api.com/sign-up?aff=wiin",
-    "icon": "🦝"
+    "icon": "🦝",
+    "apis": { "国内": ["https://limao-api.com/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "聚梦",
     "desc": "（0.1以内）",
     "url": "https://api.jumengai.net/sign-up?aff=2m7E",
-    "icon": "💭"
+    "icon": "💭",
+    "apis": { "国内": ["https://api.jumengai.net/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "舒芙蕾",
     "desc": "（0.1以内）",
     "url": "https://shufulei.net/register?aff=Sjb4",
-    "icon": "🥞"
+    "icon": "🥞",
+    "apis": { "国内": ["https://shufulei.net/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "橘子汽水",
     "desc": "（0.1以内）",
     "url": "https://juziqishui.net/register?aff=9Fn8",
-    "icon": "🍊"
+    "icon": "🍊",
+    "apis": { "国内": ["https://juziqishui.net/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "ksir",
     "desc": "（<5可签到）",
     "url": "https://ksir.fun/sign-up?aff=BsudG1q5",
-    "icon": "🎮"
+    "icon": "🎮",
+    "apis": { "国内": ["https://ksir.fun/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "新希望",
     "desc": "（0.1以内）",
     "url": "https://www.xinxiwang.org/sqinv",
-    "icon": "🌱"
+    "icon": "🌱",
+    "apis": { "国内": ["https://www.xinxiwang.org/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "piu酱",
     "desc": "（1刀）",
     "url": "https://piu.du4s.com/sign-up?aff=fG4r",
-    "icon": "🎯"
+    "icon": "🎯",
+    "apis": { "国内": ["https://piu.du4s.com/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "棉花",
     "desc": "（0.1以内）",
     "url": "https://api.cottonapi.cloud/sign-up?aff=9LxE",
-    "icon": "☁️"
+    "icon": "☁️",
+    "apis": { "国内": ["https://api.cottonapi.cloud/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "xem",
     "desc": "（0.1）",
     "url": "https://ai.xem8k5.top/api/sso/start?aff=0J8d",
-    "icon": "🛸"
+    "icon": "🛸",
+    "apis": { "国内": ["https://ai.xem8k5.top/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "缘起",
     "desc": "（0.08-0.42）",
     "url": "https://origin.nemodesk.top/sign-up?aff=9Icn",
-    "icon": "🎋"
+    "icon": "🎋",
+    "apis": { "国内": ["https://origin.nemodesk.top/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "Rplay",
     "desc": "（0.03左右）",
     "url": "https://rplay.cc/sign-up?aff=rfW4",
-    "icon": "▶️"
+    "icon": "▶️",
+    "apis": { "国内": ["https://rplay.cc/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "燧人",
     "desc": "（0.05左右）",
     "url": "https://api.haokun.de/sign-up?aff=S96t",
-    "icon": "🔥"
+    "icon": "🔥",
+    "apis": { "国内": ["https://api.haokun.de/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "塞艺",
     "desc": "（0.10左右）",
     "url": "https://open.selart.cc/sign-up?aff=EhPq",
-    "icon": "🎨"
+    "icon": "🎨",
+    "apis": { "国内": ["https://open.selart.cc/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "mn",
     "desc": "（0.01）",
     "url": "https://www.mnapi.com/register?aff=nYkI",
-    "icon": "🇲🇳"
+    "icon": "🇲🇳",
+    "apis": { "国内": ["https://www.mnapi.com/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "清风",
     "desc": "（0.1左右）",
     "url": "https://sllt.uk/register?aff=egXJ",
-    "icon": "🍃"
+    "icon": "🍃",
+    "apis": { "国内": ["https://sllt.uk/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "思索",
     "desc": "（0.01左右）",
     "url": "https://newapi.sisuo.de/sign-up?aff=WAwa",
-    "icon": "🤔"
+    "icon": "🤔",
+    "apis": { "国内": ["https://newapi.sisuo.de/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "sp",
     "desc": "（0.1左右）",
     "url": "https://spritnest.com/register?aff=idym",
-    "icon": "👻"
+    "icon": "👻",
+    "apis": { "国内": ["https://spritnest.com/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "可萌",
     "desc": "（0.3左右）",
     "url": "https://api456.me/sign-up?aff=55i2",
-    "icon": "🥺"
+    "icon": "🥺",
+    "apis": { "国内": ["https://api456.me/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "sis",
     "desc": "（0.01左右）",
     "url": "https://sisyphusx.com/sign-up?aff=DtTG",
-    "icon": "🪨"
+    "icon": "🪨",
+    "apis": { "国内": ["https://sisyphusx.com/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "清风2",
     "desc": "（0.01）",
     "url": "https://api.celestiai.xyz/register?aff=0BPe",
-    "icon": "🌬️"
+    "icon": "🌬️",
+    "apis": { "国内": ["https://api.celestiai.xyz/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "dgb",
     "desc": "（30左右）",
     "url": "https://freeapi.dgbmc.top/sign-up?aff=Km4T",
-    "icon": "💻"
+    "icon": "💻",
+    "apis": { "国内": ["https://freeapi.dgbmc.top/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "北极星",
     "desc": "（0.1以内）",
     "url": "https://api.beibeiai.top/sign-up?aff=nmHd",
-    "icon": "🌟"
+    "icon": "🌟",
+    "apis": { "国内": ["https://api.beibeiai.top/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "super",
     "desc": "（0.1）",
     "url": "https://superapi.buzz/sign-up?aff=S3N0",
-    "icon": "🦸"
+    "icon": "🦸",
+    "apis": { "国内": ["https://superapi.buzz/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "天絮 API",
     "desc": "（0.3左右）",
     "url": "https://chat-api4.087654.xyz/sign-up?aff=SerC",
-    "icon": "🌾"
+    "icon": "🌾",
+    "apis": { "国内": ["https://chat-api4.087654.xyz/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "钱多多 API",
     "desc": "（0.01左右）",
     "url": "https://api2.aigcbest.top/sign-up?aff=vlzr",
-    "icon": "💰"
+    "icon": "💰",
+    "apis": { "国内": ["https://api2.aigcbest.top/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "茉莉冰茶",
     "desc": "（0.15左右）",
     "url": "https://www.molytea.ccwu.cc/sign-up?aff=gOxh",
-    "icon": "🍹"
+    "icon": "🍹",
+    "apis": { "国内": ["https://www.molytea.ccwu.cc/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "codzen",
     "desc": "（0.1以内）",
     "url": "https://llm-gateway.linkmnt.com/sign-up?aff=LckA",
-    "icon": "⌨️"
+    "icon": "⌨️",
+    "apis": { "国内": ["https://llm-gateway.linkmnt.com/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "年华",
     "desc": "（1左右）",
     "url": "https://us-3.nianhuaapi.com/sign-up?aff=cpYs",
-    "icon": "🕰️"
+    "icon": "🕰️",
+    "apis": { "国内": ["https://us-3.nianhuaapi.com/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "modelgate",
     "desc": "（抽奖随机0.05-5）",
     "url": "https://modelgate.app/register?aff=coo2",
-    "icon": "🎰"
+    "icon": "🎰",
+    "apis": { "国内": ["https://modelgate.app/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "微溪",
     "desc": "（0.01-0.2）",
     "url": "https://api.wxiai.com/register?aff=jeW7",
-    "icon": "💧"
+    "icon": "💧",
+    "apis": { "国内": ["https://api.wxiai.com/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "清酒",
     "desc": "（0-10）",
     "url": "https://qingjiu.nemodesk.top/register?aff=UlkH",
-    "icon": "🍶"
+    "icon": "🍶",
+    "apis": { "国内": ["https://qingjiu.nemodesk.top/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "小黑",
     "desc": "（0.1以内）",
     "url": "https://api.xiaoheiapi.com/sign-up?aff=h6jX",
-    "icon": "🐈‍⬛"
+    "icon": "🐈‍⬛",
+    "apis": { "国内": ["https://api.xiaoheiapi.com/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "超级稳定",
     "desc": "（0.1以内）",
     "url": "https://ai.gpt666claude.top/sign-up?aff=SVyh",
-    "icon": "🛡️"
+    "icon": "🛡️",
+    "apis": { "国内": ["https://ai.gpt666claude.top/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "龙族",
     "desc": "（0.1以内）",
     "url": "https://api.dragonrajai.online/sign-up?aff=mBGM",
-    "icon": "🐉"
+    "icon": "🐉",
+    "apis": { "国内": ["https://api.dragonrajai.online/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "星芽",
     "desc": "（0.15左右，限时）",
     "url": "https://xingya.site/sign-up?aff=7M3D",
-    "icon": "🌱"
+    "icon": "🌱",
+    "apis": { "国内": ["https://xingya.site/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "华尔兹",
     "desc": "（0.1以内）",
     "url": "https://www.huaerzi.online/register?aff=Vy29",
-    "icon": "💃"
+    "icon": "💃",
+    "apis": { "国内": ["https://www.huaerzi.online/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "小黯",
     "desc": "（0.1-0.2）",
     "url": "https://noir.blacknoir.cn/sign-up?aff=TKWI",
-    "icon": "🌑"
+    "icon": "🌑",
+    "apis": { "国内": ["https://noir.blacknoir.cn/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "985",
     "desc": "（0.1以内）",
     "url": "https://985ai.art/sign-up?aff=aQzT",
-    "icon": "🎓"
+    "icon": "🎓",
+    "apis": { "国内": ["https://985ai.art/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "润航算力",
     "desc": "（0.2以内）",
     "url": "https://raivip.com/register?aff=gzvJ",
-    "icon": "🚀"
+    "icon": "🚀",
+    "apis": { "国内": ["https://raivip.com/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "gg27251",
     "desc": "（20左右）",
     "url": "https://gg27251.xyz/sign-up?aff=XwZv",
-    "icon": "🔫"
+    "icon": "🔫",
+    "apis": { "国内": ["https://gg27251.xyz/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "sun",
     "desc": "（0.5左右）",
     "url": "https://sunapi.5201201314.top/sign-up?aff=NbuC",
-    "icon": "☀️"
+    "icon": "☀️",
+    "apis": { "国内": ["https://sunapi.5201201314.top/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "天才的隐藏窝",
     "desc": "（1-10）",
     "url": "https://api.sld.lol/sign-up?aff=S6b2",
-    "icon": "💡"
+    "icon": "💡",
+    "apis": { "国内": ["https://api.sld.lol/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "aether",
     "desc": "（70左右）",
     "url": "https://api.abnt.it/sign-up?aff=PMwG",
-    "icon": "🌌"
+    "icon": "🌌",
+    "apis": { "国内": ["https://api.abnt.it/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "北执",
     "desc": "（40左右）",
     "url": "https://beizhi.dedyn.io/sign-up?aff=d5VO",
-    "icon": "🧭"
+    "icon": "🧭",
+    "apis": { "国内": ["https://beizhi.dedyn.io/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "charity",
     "desc": "（100左右）",
     "url": "https://free.camila.qzz.io/sign-up?aff=pg22",
-    "icon": "🤝"
+    "icon": "🤝",
+    "apis": { "国内": ["https://free.camila.qzz.io/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "墨信",
     "desc": "（0.4左右）",
     "url": "https://www.moxin.plus/sign-up?aff=6j2V",
-    "icon": "✉️"
+    "icon": "✉️",
+    "apis": { "国内": ["https://www.moxin.plus/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "聚光",
     "desc": "（5左右）",
     "url": "https://ai.juguang.chat/sign-up?aff=U6kn",
-    "icon": "🔦"
+    "icon": "🔦",
+    "apis": { "国内": ["https://ai.juguang.chat/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "布丁熊",
     "desc": "（0.01左右）",
     "url": "https://ai.hyperx.one/sign-up?aff=OCAg",
-    "icon": "🐻"
+    "icon": "🐻",
+    "apis": { "国内": ["https://ai.hyperx.one/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "信心花舍",
     "desc": "（0.5左右）",
     "url": "https://xxhs.bgstudio.top/sign-up?aff=qQed",
-    "icon": "💐"
+    "icon": "💐",
+    "apis": { "国内": ["https://xxhs.bgstudio.top/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "7891",
     "desc": "（10-20）",
     "url": "https://7891vip.cc.cd/login?view=reg&aff=X6e2",
-    "icon": "🎲"
+    "icon": "🎲",
+    "apis": { "国内": ["https://7891vip.cc.cd/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "白柚猫",
     "desc": "（0.1以内）",
     "url": "https://api.baiyounico.xyz/sign-up?aff=Y5dw",
-    "icon": "🐈"
+    "icon": "🐈",
+    "apis": { "国内": ["https://api.baiyounico.xyz/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "卡皮巴拉",
     "desc": "（0.3左右）",
     "url": "https://kapibala.asia/sign-up?aff=JTxr",
-    "icon": "🦦"
+    "icon": "🦦",
+    "apis": { "国内": ["https://kapibala.asia/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "聚萌岛",
     "desc": "（0.2左右）",
     "url": "https://jumengai.de5.net/sign-up?aff=DIFi",
-    "icon": "🏝️"
+    "icon": "🏝️",
+    "apis": { "国内": ["https://jumengai.de5.net/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "风绘",
     "desc": "（0.3）",
     "url": "https://api.huidev.com/sign-up?aff=FHN8",
-    "icon": "🌬️"
+    "icon": "🌬️",
+    "apis": { "国内": ["https://api.huidev.com/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "超级至尊",
     "desc": "（0.0001）",
     "url": "https://cjzc.art/sign-up?aff=pEA9",
-    "icon": "👑"
+    "icon": "👑",
+    "apis": { "国内": ["https://cjzc.art/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "HyxAPI",
     "desc": "（0-10）",
     "url": "https://hyxware.com/auth?mode=register&aff=I4zB",
-    "icon": "🧬"
+    "icon": "🧬",
+    "apis": { "国内": ["https://hyxware.com/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "梧桐小苑",
     "desc": "（0.5左右）",
     "url": "https://api.wtxiaoyuan.top/register?aff=cWlz",
-    "icon": "🍂"
+    "icon": "🍂",
+    "apis": { "国内": ["https://api.wtxiaoyuan.top/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "石头",
     "desc": "（0.03左右）",
     "url": "https://stoneai.fun/sign-up?aff=g7kk",
-    "icon": "🪨"
+    "icon": "🪨",
+    "apis": { "国内": ["https://stoneai.fun/v1"] }
   },
   {
     "category": "无门槛签到",
     "name": "flowbee",
     "desc": "（签到200积分左右）",
     "url": "https://flowbee.top/sign-up?aff=KKqp",
-    "icon": "🐝"
+    "icon": "🐝",
+    "apis": { "国内": ["https://flowbee.top/v1"] }
   },
   {
     "category": "无签到",
     "name": "55",
     "desc": "（无试吃）",
     "url": "https://api.55.al/sign-up?aff=iLvB",
-    "icon": "5️⃣"
+    "icon": "5️⃣",
+    "apis": { "国内": ["https://api.55.al/v1"] }
   },
   {
     "category": "无签到",
     "name": "compute",
     "desc": "（试吃1）",
     "url": "https://computetoken.ai/sign-up?aff=KKEe",
-    "icon": "💻"
+    "icon": "💻",
+    "apis": { "国内": ["https://computetoken.ai/v1"] }
   },
   {
     "category": "无签到",
     "name": "转转",
     "desc": "（试吃6）",
     "url": "https://api.uu6.top/sign-up?aff=13I3",
-    "icon": "🔄"
+    "icon": "🔄",
+    "apis": { "国内": ["https://api.uu6.top/v1"] }
   },
   {
     "category": "无签到",
     "name": "甜橙派",
     "desc": "（试吃2）",
     "url": "https://i.orangepie.org/sign-up?aff=BXVw",
-    "icon": "🍊"
+    "icon": "🍊",
+    "apis": { "国内": ["https://i.orangepie.org/v1"] }
   },
   {
     "category": "无签到",
     "name": "蜜音ai",
     "desc": "（有试吃）",
     "url": "https://code.coolyeah.net/sign-up?aff=AMJq",
-    "icon": "🍯"
+    "icon": "🍯",
+    "apis": { "国内": ["https://code.coolyeah.net/v1"] }
   },
   {
     "category": "无签到",
     "name": "猫次元",
     "desc": "（试吃1）",
     "url": "https://222650156.xyz/sign-up?aff=nN05",
-    "icon": "🐱"
+    "icon": "🐱",
+    "apis": { "国内": ["https://222650156.xyz/v1"] }
   },
   {
     "category": "无签到",
     "name": "电子蝴蝶",
     "desc": "（试吃6）",
     "url": "https://api.ebutterfly.cc/sign-up?aff=GJ2K",
-    "icon": "🦋"
+    "icon": "🦋",
+    "apis": { "国内": ["https://api.ebutterfly.cc/v1"] }
   },
   {
     "category": "无签到",
     "name": "茉莉酒馆",
     "desc": "（无试吃）",
     "url": "https://mollytavern.com/register?aff=6E6E9JY3MXRH",
-    "icon": "🍸"
+    "icon": "🍸",
+    "apis": { "国内": ["https://mollytavern.com/v1"] }
   },
   {
     "category": "无签到",
     "name": "冻梨",
     "desc": "（0.1以内）",
     "url": "https://api.dongli.work/sign-up?aff=axTy",
-    "icon": "🍐"
+    "icon": "🍐",
+    "apis": { "国内": ["https://api.dongli.work/v1"] }
   },
   {
     "category": "无签到",
     "name": "长春叙",
     "desc": "（0.3左右）",
     "url": "https://changchunxu.xyz/sign-up?aff=rprs",
-    "icon": "🌸"
+    "icon": "🌸",
+    "apis": { "国内": ["https://changchunxu.xyz/v1"] }
   },
   {
     "category": "无签到",
     "name": "choosec",
     "desc": "（试吃6）",
     "url": "https://api.choosec.cn/sign-up?aff=0Xl6",
-    "icon": "🎯"
+    "icon": "🎯",
+    "apis": { "国内": ["https://api.choosec.cn/v1"] }
   },
   {
     "category": "无签到",
     "name": "REMU.CHAT",
     "desc": "（试吃3）",
     "url": "https://remu.chat/signup?ref=64660C5A",
-    "icon": "🎀"
+    "icon": "🎀",
+    "apis": { "国内": ["https://remu.chat/v1"] }
   },
   {
     "category": "无签到",
     "name": "万象灵算",
     "desc": "（无试吃）",
     "url": "https://wxls.ccwu.cc/sign-up?aff=8RQZ",
-    "icon": "🌌"
+    "icon": "🌌",
+    "apis": { "国内": ["https://wxls.ccwu.cc/v1"] }
   },
   {
     "category": "无签到",
     "name": "哈基鱼",
     "desc": "（试吃1）",
     "url": "https://api.qwecc.icu/sign-up?aff=PDix",
-    "icon": "🐟"
+    "icon": "🐟",
+    "apis": { "国内": ["https://api.qwecc.icu/v1"] }
   },
   {
     "category": "无签到",
     "name": "芙卡卡",
     "desc": "（试吃200）",
     "url": "https://api.fuka.win/sign-up?aff=WUcJ",
-    "icon": "💎"
+    "icon": "💎",
+    "apis": { "国内": ["https://api.fuka.win/v1"] }
   },
   {
     "category": "无签到",
     "name": "arpanet",
     "desc": "（有试吃）",
     "url": "https://arpanet.icu/sign-up?aff=cW2P",
-    "icon": "🌐"
+    "icon": "🌐",
+    "apis": { "国内": ["https://arpanet.icu/v1"] }
   },
   {
     "category": "无签到",
     "name": "qiny",
     "desc": "（有试吃）",
     "url": "https://love.qinyan.icu/register?aff=eMse",
-    "icon": "🎵"
+    "icon": "🎵",
+    "apis": { "国内": ["https://love.qinyan.icu/v1"] }
   },
   {
     "category": "无签到",
     "name": "星辰",
     "desc": "（试吃2）",
     "url": "https://api1.apistar.com.cn/sign-up?aff=b47Z",
-    "icon": "🌠"
+    "icon": "🌠",
+    "apis": { "国内": ["https://api1.apistar.com.cn/v1"] }
   },
   {
     "category": "无签到",
     "name": "即享",
     "desc": "（试吃3）",
     "url": "https://jixiangai.xyz/sign-up?aff=Tdxq",
-    "icon": "🎁"
+    "icon": "🎁",
+    "apis": { "国内": ["https://jixiangai.xyz/v1"] }
   }
 ]
