@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>API 站点合集</title>
     <style>
-        /* 默认惊蛰 */
         :root {
             --text-color: #2b3d2f; --text-desc-color: #556b5c;
+            /* 核心变量：默认颜色、透明度、模糊度 */
             --glass-color-rgb: 255, 255, 255;
-            --glass-alpha: 0.4;
+            --glass-alpha: 0.3;
+            --glass-blur: 15px;
             --glass-border: rgba(255, 255, 255, 0.9);
             --theme-color: #78a34e;
             --radius-main: 16px; --radius-sm: 8px;
@@ -19,7 +20,6 @@
         body.theme-jingzhe { background-color: #e9f0e6; background-image: linear-gradient(135deg, #e9f0e6 50%, #dce8d5 50%); }
         .theme-jingzhe .link-bubble { border-left: 6px solid var(--theme-color); }
         
-        /* 其他主题颜色设定 */
         body.theme-chuncao { --text-color: #1e3a1e; --text-desc-color: #3b5e3b; --theme-color: #4caf50; --name-bg: #c8e6c9; --name-text: #1e3a1e; background-color: #e8f5e9; background-image: linear-gradient(to bottom right, #e8f5e9 60%, #fff9c4 60%); }
         .theme-chuncao .link-bubble { border-left: none; box-shadow: -6px 0 0 var(--theme-color), var(--shadow); }
         
@@ -41,7 +41,6 @@
         body.theme-custom { --text-color: #eee; --text-desc-color: #ccc; --theme-color: #ff9a9e; --name-bg: #a06b6e; --name-text: #fff; background-image: none; }
         .theme-custom .link-bubble { border-left: 4px solid var(--theme-color); }
 
-        /* 形态切换类 */
         body.shape-square { --radius-main: 8px; --radius-sm: 4px; }
         body.shape-pill { --radius-main: 50px; --radius-sm: 20px; }
         body.shape-pill .link-bubble { border-radius: 50px; }
@@ -75,20 +74,16 @@
         .header-info h1::after { transform: rotate(15deg) translateY(-2px); }
         .theme-yunhai .header-info h1, .theme-yunhai .header-info p { color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.2); }
 
-        /* 毛玻璃核心 */
-        .glass-effect {
+        /* 核心：使用变量控制真实毛玻璃 */
+        .glass-panel {
             background: rgba(var(--glass-color-rgb), var(--glass-alpha));
-            backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+            backdrop-filter: blur(var(--glass-blur)) saturate(180%); -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
             border: 1px solid var(--glass-border); box-shadow: var(--shadow);
         }
 
         .chat-header {
             display: flex; align-items: center; gap: 12px; padding: 15px; 
             border-radius: var(--radius-main); position: sticky; top: 10px; z-index: 90; transition: border-radius 0.3s;
-            /* 独立应用毛玻璃类 */
-            background: rgba(var(--glass-color-rgb), var(--glass-alpha));
-            backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border: 1px solid var(--glass-border); box-shadow: var(--shadow);
         }
         .avatar { width: 50px; height: 50px; border-radius: 50%; overflow: hidden; cursor: pointer; border: 2px solid var(--glass-border); flex-shrink: 0; }
         .avatar img { width: 100%; height: 100%; object-fit: cover; }
@@ -98,18 +93,12 @@
         .search-input {
             width: 100%; padding: 12px 20px; border-radius: var(--radius-main);
             color: var(--text-color); font-size: 14px; outline: none; transition: border-radius 0.3s;
-            background: rgba(var(--glass-color-rgb), var(--glass-alpha));
-            backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border: 1px solid var(--glass-border); box-shadow: var(--shadow);
         }
 
         .notice-area { display: flex; flex-direction: column; gap: 10px; margin-top: 5px; }
         .sys-message {
             align-self: center; font-size: 13px; padding: 12px 20px; border-radius: 20px; text-align: center; 
             line-height: 1.6; color: var(--text-color); animation: fadeInDown 0.5s ease forwards;
-            background: rgba(var(--glass-color-rgb), var(--glass-alpha));
-            backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border: 1px solid var(--glass-border); box-shadow: var(--shadow);
         }
 
         .category-scroll {
@@ -120,22 +109,15 @@
             padding: 10px 20px; color: var(--text-color);
             border-radius: var(--radius-main); font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer;
             transition: all 0.3s;
-            background: rgba(var(--glass-color-rgb), var(--glass-alpha));
-            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border); box-shadow: var(--shadow);
         }
         .category-btn.active { background: var(--theme-color); color: #fff; border-color: var(--theme-color); transform: translateY(-2px); }
 
         .link-list { display: flex; flex-direction: column; gap: 12px; }
         .link-bubble {
             border-radius: var(--radius-main); overflow: hidden; transition: all 0.3s ease; animation: fadeInUp 0.4s ease forwards; position: relative;
-            /* 独立应用毛玻璃 */
-            background: rgba(var(--glass-color-rgb), var(--glass-alpha));
-            backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border: 1px solid var(--glass-border); box-shadow: var(--shadow);
         }
         .link-bubble.warned { border: 2px solid #ff4757 !important; }
-        .link-bubble.expanded { background: rgba(var(--glass-color-rgb), calc(var(--glass-alpha) + 0.1)); box-shadow: 0 10px 25px rgba(0,0,0,0.15); transform: translateY(-2px); }
+        .link-bubble.expanded { box-shadow: 0 10px 25px rgba(0,0,0,0.15); transform: translateY(-2px); }
 
         .bubble-header { display: flex; align-items: center; padding: 15px; cursor: pointer; justify-content: space-between; transition: padding 0.3s; }
         .bubble-info { display: flex; align-items: center; gap: 12px; flex: 1; }
@@ -173,7 +155,7 @@
         .api-text { flex: 1; font-size: 12px; color: var(--text-desc-color); word-break: break-all; }
         .api-copy-btn { background: var(--theme-color); color: #fff; border: none; padding: 6px 12px; border-radius: 4px; font-size: 12px; cursor: pointer; margin-left: 10px; flex-shrink: 0;}
 
-        /* 底部按钮区 (删除了多余的复制按钮，只留访问) */
+        /* 底部按钮区，只剩访问 */
         .btn-group { display: flex; gap: 10px; margin-top: 12px; }
         .action-btn { flex: 1; padding: 12px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600; text-align: center; cursor: pointer; border: none; transition: all 0.2s; display: flex; justify-content: center; align-items: center; gap: 5px; }
         .btn-visit { background: var(--theme-color); color: #fff; text-decoration: none; }
@@ -184,18 +166,12 @@
         .float-controls { position: fixed; bottom: 30px; right: 20px; display: flex; flex-direction: column; gap: 12px; z-index: 100; }
         .float-btn { 
             width: 50px; height: 50px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 22px; cursor: pointer; color: var(--text-color); transition: all 0.3s; 
-            background: rgba(var(--glass-color-rgb), var(--glass-alpha));
-            backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border: 1px solid var(--glass-border); box-shadow: var(--shadow);
         }
         .float-btn:active { transform: scale(0.9); }
 
         .control-panel {
             position: fixed; bottom: 90px; right: 20px; width: 300px;
             border-radius: var(--radius-main); padding: 20px; display: none; flex-direction: column; gap: 15px; z-index: 99; max-height: 75vh; overflow-y: auto;
-            background: rgba(var(--glass-color-rgb), var(--glass-alpha));
-            backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border: 1px solid var(--glass-border); box-shadow: var(--shadow);
         }
         .control-panel.show { display: flex; animation: fadeInDown 0.3s ease; }
         .panel-title { font-size: 15px; font-weight: bold; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; }
@@ -238,7 +214,7 @@
         .modal-box {
             width: 90%; max-width: 400px; max-height: 85vh; overflow-y: auto;
             padding: 25px; border-radius: var(--radius-main); display: flex; flex-direction: column; gap: 15px;
-            background: rgba(var(--glass-color-rgb), 0.9); /* 弹窗稍微实一点 */
+            background: rgba(var(--glass-color-rgb), 0.9); /* 弹窗固定稍微实一点 */
             backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
             box-shadow: 0 10px 30px rgba(0,0,0,0.2); border: 1px solid var(--glass-border);
         }
@@ -265,7 +241,8 @@
 <canvas id="fx-canvas"></canvas>
 
 <div class="chat-container">
-    <div class="chat-header">
+    <!-- 给头部加上毛玻璃 class -->
+    <div class="chat-header glass-panel">
         <div class="avatar" id="avatar">
             <img src="img/mmexport1793734398403.jpg" alt="头像">
         </div>
@@ -276,7 +253,7 @@
     </div>
 
     <div class="search-wrapper">
-        <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜索站点名称或简介...">
+        <input type="text" id="searchInput" class="search-input glass-panel" placeholder="🔍 搜索站点名称或简介...">
     </div>
 
     <div class="notice-area" id="noticeArea"></div>
@@ -286,10 +263,10 @@
 </div>
 
 <div class="float-controls">
-    <div class="float-btn" id="openAddModal">➕</div>
-    <div class="float-btn" id="openSettings">⚙️</div>
+    <div class="float-btn glass-panel" id="openAddModal">➕</div>
+    <div class="float-btn glass-panel" id="openSettings">⚙️</div>
 </div>
-<div class="control-panel" id="settingsPanel">
+<div class="control-panel glass-panel" id="settingsPanel">
     <div class="panel-title">美化设置</div>
     
     <div style="font-size: 13px; font-weight: 600; color: var(--text-desc-color); margin-top: 5px;">主题背景</div>
@@ -340,7 +317,7 @@
         <div class="input-group"><label>模型标记 (选填)</label><input type="text" id="addModels" placeholder="ds,glm"></div>
         <div class="input-group"><label>备注 (选填)</label><textarea id="addRemark" placeholder="写下一些说明..."></textarea></div>
         <div style="display: flex; gap: 10px; margin-top: 10px;">
-            <button class="action-btn btn-copy" style="background: rgba(150,150,150,0.2)" id="cancelAdd">取消</button>
+            <button class="action-btn" style="background: rgba(150,150,150,0.2); color: var(--text-color);" id="cancelAdd">取消</button>
             <button class="action-btn btn-visit" id="saveAdd">保存</button>
         </div>
     </div>
@@ -365,7 +342,6 @@
     const toast = document.getElementById('toast');
     const bgLayer = document.getElementById('bg-layer');
 
-    // ================= 1. 动态主题与 UI 设置 =================
     window.selectTheme = function(themeClass) {
         localStorage.setItem('site_theme', themeClass);
         initTheme();
@@ -400,28 +376,28 @@
         const shape = localStorage.getItem('shape') || 'round';
         body.classList.remove('shape-round', 'shape-square', 'shape-pill');
         if (shape !== 'round') body.classList.add('shape-' + shape);
-        
         document.querySelectorAll('.shape-btn').forEach(el => el.classList.remove('active'));
         if(shape === 'round') document.querySelectorAll('.shape-btn')[0].classList.add('active');
         if(shape === 'square') document.querySelectorAll('.shape-btn')[1].classList.add('active');
         if(shape === 'pill') document.querySelectorAll('.shape-btn')[2].classList.add('active');
     }
-    window.changeShape = function(shape, el) {
-        localStorage.setItem('shape', shape);
-        applyShape();
-    }
+    window.changeShape = function(shape, el) { localStorage.setItem('shape', shape); applyShape(); };
 
-    // 修复核心：毛玻璃真实质感与透明度
+    // 完美修复：同时控制底色不透明度和背景模糊度
     function applyGlass() {
-        let rgb = isDarkMode ? '25, 25, 30' : '255, 255, 255';
+        let rgb = isDarkMode ? '30, 30, 40' : '255, 255, 255';
         
-        // 透明度 95% -> alpha 极小(0.1) -> 透出背景但保留模糊
-        // 透明度 10% -> alpha 较大(0.85) -> 接近磨砂实心
-        let alpha = 0.9 - (glassOpacity / 100) * 0.8;
-        alpha = Math.max(0.05, Math.min(alpha, 0.95));
+        // 映射 1：底色透明度。滑块越大(95)，alpha越小(0.05)；滑块越小(10)，alpha越大(0.65)
+        let alpha = 0.65 - (glassOpacity / 100) * 0.6; 
+        alpha = Math.max(0.05, Math.min(alpha, 0.65)); // 严格锁死区间，绝不变成纯色！
         
+        // 映射 2：磨砂模糊度。滑块越大(95)，blur越小(4px)；滑块越小(10)，blur越大(24px)
+        let blur = 24 - (glassOpacity / 100) * 20;
+        blur = Math.max(4, Math.min(blur, 24)); 
+
         body.style.setProperty('--glass-color-rgb', rgb);
         body.style.setProperty('--glass-alpha', alpha);
+        body.style.setProperty('--glass-blur', blur + 'px');
         
         if(isDarkMode) {
             body.style.setProperty('--text-color', '#fff');
@@ -456,7 +432,6 @@
 
     document.getElementById('btnUploadBg').onclick = () => document.getElementById('bgFileInput').click();
     document.getElementById('btnResetTheme').onclick = () => { localStorage.clear(); location.reload(); };
-
     document.getElementById('openSettings').onclick = () => document.getElementById('settingsPanel').classList.toggle('show');
     function showToast(msg) { toast.textContent = msg; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2000); }
 
@@ -474,7 +449,6 @@
         reader.readAsDataURL(file);
     };
 
-    // ================= 2. 公告加载 =================
     fetch('notice.json?t=' + new Date().getTime())
         .then(res => res.ok ? res.json() : [])
         .then(noticeData => {
@@ -483,14 +457,13 @@
             if(noticeData.length === 0) return;
             noticeData.forEach((msg, index) => {
                 const div = document.createElement('div');
-                div.className = 'sys-message';
+                div.className = 'sys-message glass-panel';
                 div.innerHTML = msg;
                 div.style.animationDelay = `${index * 0.2}s`;
                 container.appendChild(div);
             });
         }).catch(() => {});
 
-    // ================= 3. 数据加载与渲染 =================
     fetch('links.json?t=' + new Date().getTime()).then(res => res.json()).then(linksData => {
         originalData = linksData;
         allData = [...originalData, ...customData];
@@ -503,7 +476,6 @@
         let cats = [...new Set(allData.map(item => item.category))];
         if (favorites.length > 0) cats.unshift('⭐️ 我的收藏');
         if (!cats.includes(currentCategory)) currentCategory = cats[0] || '';
-        
         const sel = document.getElementById('addCategory');
         sel.innerHTML = cats.filter(c => c !== '⭐️ 我的收藏').map(c => `<option value="${c}">${c}</option>`).join('');
         renderCategories(cats);
@@ -514,7 +486,7 @@
         (cats || [...new Set(allData.map(item => item.category))]).forEach(cat => {
             if (cat === '⭐️ 我的收藏' && favorites.length === 0) return;
             const btn = document.createElement('div');
-            btn.className = `category-btn ${cat === currentCategory ? 'active' : ''}`;
+            btn.className = `category-btn glass-panel ${cat === currentCategory ? 'active' : ''}`;
             btn.textContent = cat;
             btn.onclick = () => { currentCategory = cat; renderCategories(); renderLinks(); };
             categoryScroll.appendChild(btn);
@@ -547,10 +519,9 @@
             const shortDesc = item.desc ? (item.desc.length > 15 ? item.desc.substring(0, 15) + '...' : item.desc) : '暂无描述';
             
             const div = document.createElement('div');
-            div.className = `link-bubble ${item.warn ? 'warned' : ''}`;
+            div.className = `link-bubble glass-panel ${item.warn ? 'warned' : ''}`;
             div.style.animationDelay = `${index * 0.05}s`;
             
-            // 接口区块，目前空白待添加
             let apiBlock = `
                 <div class="api-copy-row">
                     <div class="api-text">URL 接口: （待添加）</div>
@@ -558,7 +529,7 @@
                 </div>
             `;
 
-            // 注意：btn-group 里只有访问按钮了，删除了额外的复制按钮
+            // 彻底删除了之前多余的复制按钮，只剩访问
             div.innerHTML = `
                 <div class="bubble-header" onclick="toggleBubble(this)">
                     <div class="bubble-info">
@@ -608,7 +579,6 @@
         updateCategories(); renderLinks();
     };
 
-    // ================= 4. 自定义添加站点 =================
     document.getElementById('openAddModal').onclick = () => document.getElementById('addModal').classList.add('show');
     document.getElementById('cancelAdd').onclick = () => document.getElementById('addModal').classList.remove('show');
     
@@ -635,7 +605,6 @@
         showToast('✅ 添加成功！');
     };
 
-    // ================= 5. 物理特效 =================
     const canvas = document.getElementById('fx-canvas');
     const ctx = canvas.getContext('2d');
     let particles = [], animId;
