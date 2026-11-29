@@ -6,20 +6,22 @@
     <title>API 站点合集</title>
     <style>
         :root {
-            /* 基础变量：由 JS 动态接管 */
-            --glass-rgb: 255, 255, 255;
-            --glass-alpha: 0.15;
-            --glass-blur: 8px;
-            --glass-border: rgba(255, 255, 255, 0.8);
-            --text-color: #333;
-            --text-desc-color: #666;
+            /* 基础文字颜色 */
+            --text-color: #333333;
+            --text-desc-color: #666666;
             
-            --theme-color: #839e6a; /* 默认惊蛰色 */
+            /* 图2效果的纯白玻璃配置 */
+            --glass-rgb: 255, 255, 255;
+            --glass-alpha: 0.5; /* 扎实的白底，隔绝背景色 */
+            --glass-blur: 8px;
+            --glass-border: #ffffff; /* 纯白粗边框 */
+            
+            --theme-color: #d6929e; /* 柔和主色 */
             --radius-main: 24px; --radius-sm: 8px; 
-            --shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
         }
         
-        /* 纯背景层：只负责图案和底色 */
+        /* 各主题仅仅改变背景图案和主题色 */
         body.theme-jingzhe { background-color: #e9f0e6; background-image: linear-gradient(135deg, #e9f0e6 50%, #dce8d5 50%); --theme-color: #839e6a; }
         body.theme-chuncao { background-color: #e8f5e9; background-image: linear-gradient(to bottom right, #e8f5e9 60%, #fff9c4 60%); --theme-color: #78a172; }
         body.theme-xiafeng { background-color: #e3f2fd; background-image: linear-gradient(to bottom, #e3f2fd 50%, #d1ecf9 50%); --theme-color: #739eb5; }
@@ -57,10 +59,10 @@
             padding: 20px 15px 80px 15px; display: flex; flex-direction: column; gap: 15px;
         }
 
-        /* 统一的玻璃面板样式 */
+        /* 核心：图2的纯白高光边框玻璃 */
         .glass-panel {
             background: rgba(var(--glass-rgb), var(--glass-alpha));
-            backdrop-filter: blur(var(--glass-blur)) saturate(140%); -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+            backdrop-filter: blur(var(--glass-blur)) saturate(120%); -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(120%);
             border: 2px solid var(--glass-border); 
             box-shadow: var(--shadow);
             border-radius: var(--radius-main);
@@ -143,12 +145,11 @@
         .float-btn { 
             width: 50px; height: 50px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 22px; cursor: pointer; color: var(--text-color); transition: all 0.3s; 
             border: 2px solid var(--glass-border); box-shadow: var(--shadow);
-            background: rgba(var(--glass-rgb), calc(var(--glass-alpha) + 0.2));
+            background: rgba(var(--glass-rgb), calc(var(--glass-alpha) + 0.1));
             backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur));
         }
         .float-btn:active { transform: scale(0.9); }
 
-        /* 设置面板和弹窗：强制高亮背景，绝对不混色 */
         .control-panel, .modal-box {
             background: rgba(var(--glass-rgb), 0.95) !important;
             backdrop-filter: blur(20px) !important; -webkit-backdrop-filter: blur(20px) !important;
@@ -271,10 +272,10 @@
 
     <div style="font-size: 13px; font-weight: 600; color: var(--text-desc-color); margin-top: 5px;">磨砂与通透感</div>
     <div class="setting-row">
-        <span>背景清晰度: <span id="opacityVal">70</span>%</span>
+        <span>背景清晰度: <span id="opacityVal">50</span>%</span>
         <button class="btn-sm" id="btnGlassMode">切换夜间</button>
     </div>
-    <input type="range" id="glassOpacity" min="10" max="80" value="70">
+    <input type="range" id="glassOpacity" min="10" max="80" value="50">
 
     <div style="font-size: 13px; font-weight: 600; color: var(--text-desc-color); margin-top: 5px;">屏幕特效</div>
     <div class="fx-grid">
@@ -314,7 +315,7 @@
     let currentCategory = '';
     let fxType = localStorage.getItem('fx_type') || 'none';
     let isDarkMode = localStorage.getItem('is_dark_mode') === 'true'; 
-    let glassOpacity = parseInt(localStorage.getItem('glass_opacity')) || 70; 
+    let glassOpacity = parseInt(localStorage.getItem('glass_opacity')) || 50; 
     let searchKeyword = '';
     
     const body = document.body;
@@ -363,32 +364,31 @@
     }
     window.changeShape = function(shape, el) { localStorage.setItem('shape', shape); applyShape(); };
 
-    // 核心修复：JS 强制接管所有颜色，保证日夜清晰
+    // 极其干净的底色控制逻辑
     function applyGlass() {
+        // 范围 10 - 80
         let percent = (glassOpacity - 10) / 70; 
         
         if (isDarkMode) {
-            // 夜间模式：强制纯黑底、纯白字
             body.style.setProperty('--glass-rgb', '20, 20, 25');
             body.style.setProperty('--text-color', '#ffffff');
             body.style.setProperty('--text-desc-color', '#cccccc');
-            body.style.setProperty('--glass-border', 'rgba(255, 255, 255, 0.15)');
+            body.style.setProperty('--glass-border', 'rgba(255, 255, 255, 0.2)');
             document.getElementById('btnGlassMode').textContent = '切换日间';
         } else {
-            // 日间模式：强制纯白底、纯黑字
             body.style.setProperty('--glass-rgb', '255, 255, 255');
             body.style.setProperty('--text-color', '#222222');
             body.style.setProperty('--text-desc-color', '#666666');
-            body.style.setProperty('--glass-border', 'rgba(255, 255, 255, 0.9)');
+            body.style.setProperty('--glass-border', '#ffffff'); // 白天纯白边框
             document.getElementById('btnGlassMode').textContent = '切换夜间';
         }
 
-        // 限制卡片底片浓度：最浓也就 0.3，绝不会有脏脏的颜色
-        let alpha = 0.3 - (percent * 0.25); // 0.05 ~ 0.3
+        // 锁定不透明度范围：最薄 0.3（图2扎实感），最厚 0.7（雪白感），绝对不会变脏
+        let alpha = 0.7 - (percent * 0.4); 
         body.style.setProperty('--glass-alpha', alpha);
 
-        // 模糊度：滑块高 -> 2px（清晰），滑块低 -> 14px（磨砂）
-        let blur = 14 - (percent * 12); 
+        // 模糊度映射：高清晰（2px） 到 强磨砂（12px）
+        let blur = 12 - (percent * 10); 
         body.style.setProperty('--glass-blur', blur + 'px');
 
         document.getElementById('glassOpacity').value = glassOpacity;
