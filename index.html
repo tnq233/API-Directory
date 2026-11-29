@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>API 站点合集</title>
     <style>
+        /* ================= 默认主题（云海） ================= */
         :root {
             --text-color: #333;
             --text-desc-color: #555;
@@ -17,62 +18,97 @@
             --radius-main: 20px; 
             --radius-sm: 10px;
             --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --input-bg: rgba(255, 255, 255, 0.2);
         }
 
-        /* 夜间模式变量 */
-        body.dark-mode {
-            --text-color: #f0f0f0;
-            --text-desc-color: #ccc;
-            --glass-bg: rgba(30, 30, 40, 0.4);
-            --glass-bg-hover: rgba(50, 50, 70, 0.6);
-            --glass-border: rgba(255, 255, 255, 0.15);
-            --header-bg: rgba(30, 30, 40, 0.6);
+        /* ================= 纯白主题 ================= */
+        body.theme-white {
+            --text-color: #222;
+            --text-desc-color: #666;
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --glass-bg-hover: rgba(255, 255, 255, 0.95);
+            --glass-border: rgba(0, 0, 0, 0.05);
+            --header-bg: rgba(255, 255, 255, 0.9);
+            --sys-msg-bg: rgba(240, 240, 240, 0.9);
+            --theme-color: #2c3e50;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            --input-bg: #f0f0f0;
+        }
+
+        /* ================= 莫兰迪蓝 ================= */
+        body.theme-morandi {
+            --text-color: #2c3e50;
+            --text-desc-color: #4a5a6a;
+            --glass-bg: rgba(255, 255, 255, 0.4);
+            --glass-bg-hover: rgba(255, 255, 255, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --header-bg: rgba(255, 255, 255, 0.6);
+            --sys-msg-bg: rgba(255, 255, 255, 0.5);
+            --theme-color: #5c7c9a;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --input-bg: rgba(255, 255, 255, 0.5);
+        }
+
+        /* ================= 暖沙米黄 ================= */
+        body.theme-warm {
+            --text-color: #5a4b3c;
+            --text-desc-color: #7a6b5c;
+            --glass-bg: rgba(255, 255, 255, 0.5);
+            --glass-bg-hover: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.8);
+            --header-bg: rgba(255, 255, 255, 0.7);
+            --sys-msg-bg: rgba(255, 255, 255, 0.6);
+            --theme-color: #d4a373;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            --input-bg: rgba(255, 255, 255, 0.6);
+        }
+
+        /* ================= 深空黑 ================= */
+        body.theme-dark {
+            --text-color: #e0e0e0;
+            --text-desc-color: #aaa;
+            --glass-bg: rgba(40, 40, 50, 0.5);
+            --glass-bg-hover: rgba(60, 60, 70, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --header-bg: rgba(30, 30, 40, 0.7);
             --sys-msg-bg: rgba(30, 30, 40, 0.7);
             --theme-color: #ff4757;
-            --shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            --input-bg: rgba(0, 0, 0, 0.2);
         }
 
-        /* 方形模式 */
         body.square-mode { --radius-main: 8px; --radius-sm: 4px; }
 
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
         body {
-            /* 默认纯色背景，如果有自定义壁纸会覆盖 */
             background-color: #f2e3e9; 
-            background-image: url('img/mmexport1793733959765.jpg'); /* 你原来的背景 */
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            color: var(--text-color);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            transition: background 0.3s, color 0.3s;
+            background-image: url('img/mmexport1793733959765.jpg'); 
+            background-size: cover; background-position: center; background-attachment: fixed;
+            color: var(--text-color); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh; display: flex; justify-content: center; transition: background 0.5s, color 0.3s;
         }
 
-        /* 模糊背景层，用于全局壁纸感 */
+        body.theme-white { background-color: #f5f6f8; background-image: none; }
+        body.theme-morandi { background-color: #dce3ec; background-image: none; }
+        body.theme-warm { background-color: #f4ebd9; background-image: none; }
+        body.theme-dark { background-color: #1a1a24; background-image: none; }
+
         #bg-layer {
-            position: fixed;
-            top: -30px; left: -30px; right: -30px; bottom: -30px; 
-            background-size: cover; background-position: center;
-            z-index: -1; transition: background 0.5s ease, filter 0.3s ease;
-            filter: blur(5px) brightness(100%); /* 稍微模糊让文字更清晰 */
-            opacity: 0.8;
+            position: fixed; top: -30px; left: -30px; right: -30px; bottom: -30px; 
+            background-size: cover; background-position: center; z-index: -1; transition: background 0.5s ease, opacity 0.5s;
+            filter: blur(5px) brightness(100%); opacity: 0; pointer-events: none;
         }
+        body.has-custom-bg #bg-layer { opacity: 0.8; }
+        body.has-custom-bg { background-image: none; background-color: #1a1a24; }
 
-        #fx-canvas {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
-        }
+        #fx-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 
-        /* 聊天室主容器 */
         .chat-container {
             width: 100%; max-width: 600px; position: relative; z-index: 1;
             padding: 20px 15px 80px 15px; display: flex; flex-direction: column; gap: 15px;
         }
 
-        /* 顶部聊天头部 */
         .chat-header {
             display: flex; align-items: center; gap: 12px; padding: 15px; 
             background: var(--header-bg); border-radius: var(--radius-main); 
@@ -85,25 +121,20 @@
             border: 2px solid var(--glass-border); flex-shrink: 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         }
         .avatar img { width: 100%; height: 100%; object-fit: cover; }
-        .header-info h1 { font-size: 18px; margin-bottom: 4px; font-weight: 600; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.2);}
-        .header-info p { font-size: 12px; opacity: 0.9; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.2);}
+        
+        body:not([class*="theme-"]) .header-info h1, body:not([class*="theme-"]) .header-info p { color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+        .header-info h1 { font-size: 18px; margin-bottom: 4px; font-weight: 600; }
+        .header-info p { font-size: 12px; opacity: 0.9; }
 
-        /* 公告区（系统消息） */
-        .notice-area {
-            display: flex; flex-direction: column; gap: 10px; margin-top: 10px;
-        }
+        .notice-area { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
         .sys-message {
-            align-self: center; background: var(--sys-msg-bg); font-size: 13px;
-            padding: 10px 18px; border-radius: 20px; text-align: center; 
-            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-            box-shadow: var(--shadow); border: 1px solid var(--glass-border);
-            animation: fadeInDown 0.5s ease forwards; line-height: 1.5;
+            align-self: center; background: var(--sys-msg-bg); font-size: 13px; padding: 10px 18px; border-radius: 20px; text-align: center; 
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: var(--shadow); border: 1px solid var(--glass-border);
+            animation: fadeInDown 0.5s ease forwards; line-height: 1.5; color: var(--text-color);
         }
 
-        /* 横向滑动分组标签 */
         .category-scroll {
-            display: flex; gap: 10px; overflow-x: auto; padding: 5px 0;
-            scrollbar-width: none; position: sticky; top: 85px; z-index: 80;
+            display: flex; gap: 10px; overflow-x: auto; padding: 5px 0; scrollbar-width: none; position: sticky; top: 85px; z-index: 80;
         }
         .category-scroll::-webkit-scrollbar { display: none; }
         .category-btn {
@@ -112,136 +143,106 @@
             font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer;
             transition: all 0.3s; box-shadow: var(--shadow); backdrop-filter: blur(8px);
         }
-        .category-btn.active {
-            background: var(--theme-color); color: #fff; border-color: var(--theme-color);
-            transform: translateY(-2px);
-        }
+        .category-btn.active { background: var(--theme-color); color: #fff; border-color: var(--theme-color); transform: translateY(-2px); }
 
-        /* 气泡列表 */
         .link-list { display: flex; flex-direction: column; gap: 12px; }
-        
-        /* 聊天气泡卡片 */
         .link-bubble {
             background: var(--glass-bg); border-radius: var(--radius-main); 
             box-shadow: var(--shadow); border: 1px solid var(--glass-border);
-            overflow: hidden; transition: all 0.3s ease;
-            animation: fadeInUp 0.4s ease forwards;
+            overflow: hidden; transition: all 0.3s ease; animation: fadeInUp 0.4s ease forwards;
             backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
         }
         .link-bubble.warned { border-color: #ff4757; }
         .link-bubble.expanded { background: var(--glass-bg-hover); }
 
-        .bubble-header {
-            display: flex; align-items: center; padding: 15px; cursor: pointer;
-            justify-content: space-between;
-        }
-        
+        .bubble-header { display: flex; align-items: center; padding: 15px; cursor: pointer; justify-content: space-between; }
         .bubble-info { display: flex; align-items: center; gap: 12px; flex: 1; }
         .bubble-icon {
-            width: 45px; height: 45px; border-radius: 50%; background: rgba(255,255,255,0.4);
+            width: 45px; height: 45px; border-radius: 50%; background: rgba(150,150,150,0.1);
             display: flex; justify-content: center; align-items: center; font-size: 22px;
             box-shadow: 0 2px 6px rgba(0,0,0,0.05); flex-shrink: 0;
         }
-        body.dark-mode .bubble-icon { background: rgba(255,255,255,0.1); }
         
         .bubble-text { display: flex; flex-direction: column; }
         .bubble-name { font-size: 16px; font-weight: 600; }
         .bubble-desc-short { font-size: 13px; color: var(--text-desc-color); margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
         
-        .warn-badge {
-            background: #ff4757; color: white; font-size: 10px; padding: 2px 6px;
-            border-radius: 4px; margin-left: 6px; vertical-align: middle;
-        }
-
+        .warn-badge { background: #ff4757; color: white; font-size: 10px; padding: 2px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
         .bubble-arrow { font-size: 12px; opacity: 0.6; transition: transform 0.3s; margin-left: 8px;}
         .link-bubble.expanded .bubble-arrow { transform: rotate(180deg); }
 
-        /* 展开详情区 */
-        .bubble-detail {
-            display: none; padding: 0 15px 15px 15px;
-            animation: fadeIn 0.3s ease forwards;
-        }
+        .bubble-detail { display: none; padding: 0 15px 15px 15px; animation: fadeIn 0.3s ease forwards; }
         .link-bubble.expanded .bubble-detail { display: block; }
         
         .detail-row {
-            font-size: 13px; margin-bottom: 8px; line-height: 1.5; 
-            display: flex; border-bottom: 1px dashed var(--glass-border); padding-bottom: 8px;
+            font-size: 13px; margin-bottom: 8px; line-height: 1.5; display: flex; border-bottom: 1px dashed var(--glass-border); padding-bottom: 8px;
         }
         .detail-label { width: 70px; color: var(--text-desc-color); flex-shrink: 0; }
         .detail-val { flex: 1; font-weight: 500; word-break: break-all; }
         .detail-val.remark { color: #ff4757; }
 
-        /* 按钮组 */
         .btn-group { display: flex; gap: 10px; margin-top: 12px; }
         .action-btn {
-            flex: 1; padding: 12px; border-radius: var(--radius-sm); font-size: 14px;
-            font-weight: 600; text-align: center; cursor: pointer; border: none;
+            flex: 1; padding: 12px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600; text-align: center; cursor: pointer; border: none;
             transition: all 0.2s; display: flex; justify-content: center; align-items: center; gap: 5px;
         }
-        .btn-visit { background: var(--theme-color); color: #fff; text-decoration: none; box-shadow: 0 4px 10px rgba(255,107,129,0.3);}
-        .btn-copy { background: rgba(255,255,255,0.4); color: var(--text-color); }
-        body.dark-mode .btn-copy { background: rgba(255,255,255,0.15); }
-
-        /* 收藏爱心 */
+        .btn-visit { background: var(--theme-color); color: #fff; text-decoration: none; box-shadow: 0 4px 10px rgba(0,0,0,0.1);}
+        .btn-copy { background: rgba(150,150,150,0.15); color: var(--text-color); }
+        
         .fav-btn { font-size: 22px; color: rgba(150,150,150,0.6); transition: 0.2s; cursor: pointer;}
         .fav-btn.active { color: #ff4757; }
 
-        /* 浮动控制区 */
-        .float-controls {
-            position: fixed; bottom: 30px; right: 20px;
-            display: flex; flex-direction: column; gap: 12px; z-index: 100;
-        }
+        .float-controls { position: fixed; bottom: 30px; right: 20px; display: flex; flex-direction: column; gap: 12px; z-index: 100; }
         .float-btn {
-            width: 50px; height: 50px; border-radius: 50%; background: var(--header-bg);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.15); border: 1px solid var(--glass-border);
-            display: flex; justify-content: center; align-items: center; font-size: 22px;
-            cursor: pointer; color: var(--text-color); transition: all 0.3s;
+            width: 50px; height: 50px; border-radius: 50%; background: var(--header-bg); box-shadow: var(--shadow); border: 1px solid var(--glass-border);
+            display: flex; justify-content: center; align-items: center; font-size: 22px; cursor: pointer; color: var(--text-color); transition: all 0.3s;
             backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
         }
         .float-btn:active { transform: scale(0.9); }
 
-        /* 弹出面板/弹窗 */
         .control-panel {
-            position: fixed; bottom: 90px; right: 20px; width: 260px;
-            background: var(--header-bg); border-radius: var(--radius-main);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2); border: 1px solid var(--glass-border);
-            padding: 20px; display: none; flex-direction: column; gap: 15px; z-index: 99;
-            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            position: fixed; bottom: 90px; right: 20px; width: 280px;
+            background: var(--header-bg); border-radius: var(--radius-main); box-shadow: var(--shadow); border: 1px solid var(--glass-border);
+            padding: 20px; display: none; flex-direction: column; gap: 15px; z-index: 99; backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
         }
         .control-panel.show { display: flex; animation: fadeInDown 0.3s ease; }
         .panel-title { font-size: 15px; font-weight: bold; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; }
+        
         .setting-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 500;}
-        .btn-sm {
-            padding: 6px 12px; border-radius: var(--radius-sm); border: 1px solid var(--glass-border);
-            background: rgba(255,255,255,0.3); color: var(--text-color); cursor: pointer; outline: none;
-        }
-        body.dark-mode .btn-sm { background: rgba(255,255,255,0.1); }
+        
+        .theme-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 5px;}
+        .color-swatch { width: 30px; height: 30px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: transform 0.2s; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .color-swatch:hover { transform: scale(1.1); }
+        .color-swatch.active { border-color: var(--text-color); transform: scale(1.1); }
+        
+        .swatch-cloud { background: url('img/mmexport1793733959765.jpg') center/cover; }
+        .swatch-white { background: #f5f6f8; }
+        .swatch-morandi { background: #dce3ec; }
+        .swatch-warm { background: #f4ebd9; }
+        .swatch-dark { background: #1a1a24; }
+        .swatch-custom { background: linear-gradient(45deg, #ff9a9e, #fecfef); position: relative; overflow: hidden;}
+        .swatch-custom::after { content: '🖼️'; position: absolute; font-size: 14px; left: 50%; top: 50%; transform: translate(-50%, -50%); }
 
-        .modal-overlay {
-            position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5);
-            display: none; justify-content: center; align-items: center; z-index: 200;
-            backdrop-filter: blur(5px);
-        }
+        .btn-sm { padding: 6px 12px; border-radius: var(--radius-sm); border: 1px solid var(--glass-border); background: var(--input-bg); color: var(--text-color); cursor: pointer; outline: none; }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: none; justify-content: center; align-items: center; z-index: 200; backdrop-filter: blur(5px); }
         .modal-overlay.show { display: flex; }
         .modal-box {
             background: var(--header-bg); width: 90%; max-width: 400px; max-height: 85vh; overflow-y: auto;
             padding: 25px; border-radius: var(--radius-main); display: flex; flex-direction: column; gap: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2); border: 1px solid var(--glass-border);
-            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2); border: 1px solid var(--glass-border); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
         }
         .modal-box h3 { font-size: 18px; margin-bottom: 5px; }
         .input-group { display: flex; flex-direction: column; gap: 6px; }
         .input-group label { font-size: 13px; font-weight: 600; }
         .input-group input, .input-group select, .input-group textarea {
             width: 100%; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--glass-border);
-            background: rgba(255,255,255,0.2); color: var(--text-color); font-size: 14px; outline: none;
+            background: var(--input-bg); color: var(--text-color); font-size: 14px; outline: none;
         }
-        body.dark-mode .input-group input, body.dark-mode .input-group select, body.dark-mode .input-group textarea { background: rgba(0,0,0,0.2); }
         .input-group textarea { resize: vertical; min-height: 60px; }
 
         #toast {
-            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
-            background: rgba(0,0,0,0.8); color: #fff; padding: 10px 20px; border-radius: 20px;
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.8); color: #fff; padding: 10px 20px; border-radius: 20px;
             font-size: 14px; z-index: 300; opacity: 0; transition: opacity 0.3s; pointer-events: none;
         }
         #toast.show { opacity: 1; }
@@ -257,7 +258,6 @@
 <canvas id="fx-canvas"></canvas>
 
 <div class="chat-container">
-    <!-- 聊天室头部 -->
     <div class="chat-header">
         <div class="avatar" id="avatar">
             <img src="img/mmexport1793734398403.jpg" alt="头像">
@@ -268,30 +268,28 @@
         </div>
     </div>
 
-    <!-- 公告聊天记录区 -->
     <div class="notice-area" id="noticeArea"></div>
-
-    <!-- 分组标签 -->
     <div class="category-scroll" id="categoryScroll"></div>
-
-    <!-- 气泡列表 -->
     <div class="link-list" id="linkList"></div>
 </div>
 
-<!-- 悬浮操作区 -->
 <div class="float-controls">
     <div class="float-btn" id="openAddModal">➕</div>
     <div class="float-btn" id="openSettings">⚙️</div>
 </div>
 
-<!-- 设置面板 -->
 <div class="control-panel" id="settingsPanel">
     <div class="panel-title">个性化设置</div>
-    <div class="setting-row">
-        <span>夜间模式</span>
-        <button class="btn-sm" id="btnTheme">切换</button>
+    <div style="font-size: 13px; font-weight: 600; color: var(--text-desc-color); margin-top: 5px;">主题背景 (自适应UI)</div>
+    <div class="theme-grid">
+        <div class="color-swatch swatch-cloud" data-theme="default" title="粉色云海"></div>
+        <div class="color-swatch swatch-white" data-theme="theme-white" title="极简白"></div>
+        <div class="color-swatch swatch-morandi" data-theme="theme-morandi" title="莫兰迪"></div>
+        <div class="color-swatch swatch-warm" data-theme="theme-warm" title="暖沙色"></div>
+        <div class="color-swatch swatch-dark" data-theme="theme-dark" title="深空黑"></div>
+        <div class="color-swatch swatch-custom" id="btnUploadBg" title="自定义背景图"></div>
     </div>
-    <div class="setting-row">
+    <div class="setting-row" style="margin-top: 10px;">
         <span>边框形状</span>
         <button class="btn-sm" id="btnShape">圆角</button>
     </div>
@@ -305,41 +303,18 @@
             <option value="sakura">樱花 🌸</option>
         </select>
     </div>
-    <div class="setting-row">
-        <span>自定义壁纸</span>
-        <button class="btn-sm" id="btnUploadBg">上传</button>
-    </div>
-    <button class="btn-sm" id="btnResetBg" style="margin-top: 5px;">恢复默认背景</button>
+    <button class="btn-sm" id="btnResetTheme" style="margin-top: 5px;">重置所有外观</button>
 </div>
 
-<!-- 自定义添加站点弹窗 -->
 <div class="modal-overlay" id="addModal">
     <div class="modal-box">
         <h3>添加自定义站点</h3>
-        <div class="input-group">
-            <label>分组</label>
-            <select id="addCategory"></select>
-        </div>
-        <div class="input-group">
-            <label>站点名称</label>
-            <input type="text" id="addName" placeholder="例如：某某 API">
-        </div>
-        <div class="input-group">
-            <label>跳转链接</label>
-            <input type="url" id="addUrl" placeholder="https://example.com/">
-        </div>
-        <div class="input-group">
-            <label>URL 接口地址 (选填)</label>
-            <input type="url" id="addApi" placeholder="https://example.com/v1">
-        </div>
-        <div class="input-group">
-            <label>模型标记 (选填)</label>
-            <input type="text" id="addModels" placeholder="ds,glm">
-        </div>
-        <div class="input-group">
-            <label>备注 (选填)</label>
-            <textarea id="addRemark" placeholder="写下一些说明..."></textarea>
-        </div>
+        <div class="input-group"><label>分组</label><select id="addCategory"></select></div>
+        <div class="input-group"><label>站点名称</label><input type="text" id="addName" placeholder="例如：某某 API"></div>
+        <div class="input-group"><label>跳转链接</label><input type="url" id="addUrl" placeholder="https://example.com/"></div>
+        <div class="input-group"><label>URL 接口地址 (选填)</label><input type="url" id="addApi" placeholder="https://example.com/v1"></div>
+        <div class="input-group"><label>模型标记 (选填)</label><input type="text" id="addModels" placeholder="ds,glm"></div>
+        <div class="input-group"><label>备注 (选填)</label><textarea id="addRemark" placeholder="写下一些说明..."></textarea></div>
         <div style="display: flex; gap: 10px; margin-top: 10px;">
             <button class="action-btn btn-copy" id="cancelAdd">取消</button>
             <button class="action-btn btn-visit" id="saveAdd">保存</button>
@@ -349,11 +324,8 @@
 
 <input type="file" id="bgFileInput" accept="image/*" style="display: none;">
 <div id="toast"></div>
-
 <script>
-    // ================= 基础状态 =================
-    let originalData = [];
-    let allData = [];
+    let originalData = [], allData = [];
     let customData = JSON.parse(localStorage.getItem('custom_sites') || '[]');
     let favorites = JSON.parse(localStorage.getItem('fav_links') || '[]');
     let currentCategory = '';
@@ -363,12 +335,47 @@
     const linkList = document.getElementById('linkList');
     const categoryScroll = document.getElementById('categoryScroll');
     const toast = document.getElementById('toast');
+    const bgLayer = document.getElementById('bg-layer');
 
-    // ================= 初始化与 UI 交互 =================
-    if (localStorage.getItem('theme') === 'dark') body.classList.add('dark-mode');
-    document.getElementById('btnTheme').onclick = () => {
-        body.classList.toggle('dark-mode');
-        localStorage.setItem('theme', body.classList.contains('dark-mode') ? 'dark' : 'light');
+    // ================= 1. 初始化主题与 UI =================
+    function initTheme() {
+        const savedTheme = localStorage.getItem('site_theme') || 'default';
+        body.className = body.className.replace(/theme-\w+|has-custom-bg/g, '').trim();
+        
+        if (savedTheme === 'custom') {
+            body.classList.add('theme-dark', 'has-custom-bg');
+            const savedBg = localStorage.getItem('custom_bg');
+            if (savedBg) bgLayer.style.backgroundImage = `url('${savedBg}')`;
+        } else if (savedTheme !== 'default') {
+            body.classList.add(savedTheme);
+        }
+        
+        document.querySelectorAll('.color-swatch').forEach(el => {
+            el.classList.remove('active');
+            if (el.dataset.theme === savedTheme || (savedTheme === 'default' && el.dataset.theme === 'default')) {
+                el.classList.add('active');
+            }
+        });
+    }
+
+    document.querySelectorAll('.color-swatch').forEach(swatch => {
+        swatch.onclick = () => {
+            if (swatch.id === 'btnUploadBg') {
+                document.getElementById('bgFileInput').click();
+            } else {
+                const theme = swatch.dataset.theme;
+                localStorage.setItem('site_theme', theme === 'default' ? 'default' : theme);
+                initTheme();
+            }
+        };
+    });
+
+    document.getElementById('btnResetTheme').onclick = () => {
+        localStorage.removeItem('site_theme');
+        localStorage.removeItem('custom_bg');
+        bgLayer.style.backgroundImage = 'none';
+        initTheme();
+        showToast('已重置外观');
     };
 
     if (localStorage.getItem('shape') === 'square') body.classList.add('square-mode');
@@ -390,7 +397,22 @@
         setTimeout(() => toast.classList.remove('show'), 2000);
     }
 
-    // ================= 数据加载 =================
+    document.getElementById('bgFileInput').onchange = function(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        if (file.size > 4 * 1024 * 1024) return showToast('图片太大啦，请小于4MB');
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            localStorage.setItem('custom_bg', ev.target.result);
+            localStorage.setItem('site_theme', 'custom');
+            initTheme();
+            document.getElementById('settingsPanel').classList.remove('show');
+            showToast('自定义背景设置成功');
+        };
+        reader.readAsDataURL(file);
+    };
+
+    // ================= 2. 数据加载与渲染 =================
     Promise.all([
         fetch('links.json?t=' + new Date().getTime()).then(res => res.json()),
         fetch('notice.json?t=' + new Date().getTime()).then(res => res.ok ? res.json() : []).catch(() => [])
@@ -407,12 +429,10 @@
             noticeArea.appendChild(div);
         });
 
+        initTheme();
         updateCategories();
-        initBackground();
         initFX();
-    }).catch(err => {
-        showToast("数据加载失败，请检查JSON格式");
-    });
+    }).catch(err => showToast("数据加载失败"));
 
     function updateCategories() {
         let cats = [...new Set(allData.map(item => item.category))];
@@ -421,7 +441,6 @@
         
         const sel = document.getElementById('addCategory');
         sel.innerHTML = cats.filter(c => c !== '⭐️ 我的收藏').map(c => `<option value="${c}">${c}</option>`).join('');
-        
         renderCategories(cats);
     }
 
@@ -432,25 +451,20 @@
             const btn = document.createElement('div');
             btn.className = `category-btn ${cat === currentCategory ? 'active' : ''}`;
             btn.textContent = cat;
-            btn.onclick = () => {
-                currentCategory = cat;
-                renderCategories();
-                renderLinks();
-            };
+            btn.onclick = () => { currentCategory = cat; renderCategories(); renderLinks(); };
             categoryScroll.appendChild(btn);
         });
     }
 
     function renderLinks() {
         linkList.innerHTML = '';
-        
         let displayData = allData.filter(item => {
             if (currentCategory === '⭐️ 我的收藏') return favorites.includes(item.url);
             return item.category === currentCategory;
         });
 
         if (displayData.length === 0) {
-            linkList.innerHTML = '<div style="text-align:center; opacity:0.6; padding: 20px; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,0.3);">这里空空如也~</div>';
+            linkList.innerHTML = '<div style="text-align:center; opacity:0.6; padding: 20px;">这里空空如也~</div>';
             return;
         }
 
@@ -463,7 +477,6 @@
             div.className = `link-bubble ${item.warn ? 'warned' : ''}`;
             div.style.animationDelay = `${index * 0.05}s`;
             
-            // 组装详情页额外的信息
             let extraInfo = '';
             if (item.api) extraInfo += `<div class="detail-row"><div class="detail-label">接口地址</div><div class="detail-val">${item.api}</div></div>`;
             if (item.models) extraInfo += `<div class="detail-row"><div class="detail-label">模型标记</div><div class="detail-val">${item.models}</div></div>`;
@@ -498,33 +511,23 @@
 
     window.toggleBubble = function(header) {
         const bubble = header.parentElement;
-        document.querySelectorAll('.link-bubble').forEach(b => {
-            if (b !== bubble) b.classList.remove('expanded');
-        });
+        document.querySelectorAll('.link-bubble').forEach(b => { if (b !== bubble) b.classList.remove('expanded'); });
         bubble.classList.toggle('expanded');
     };
 
     window.copyUrl = function(url) {
-        navigator.clipboard.writeText(url).then(() => {
-            showToast('✅ 链接已复制到剪贴板');
-        }).catch(() => {
-            showToast('❌ 复制失败，请手动复制');
-        });
+        navigator.clipboard.writeText(url).then(() => showToast('✅ 链接已复制')).catch(() => showToast('❌ 复制失败'));
     };
 
     window.toggleFav = function(e, url) {
         e.stopPropagation();
-        if (favorites.includes(url)) {
-            favorites = favorites.filter(u => u !== url);
-        } else {
-            favorites.push(url);
-        }
+        if (favorites.includes(url)) favorites = favorites.filter(u => u !== url);
+        else favorites.push(url);
         localStorage.setItem('fav_links', JSON.stringify(favorites));
-        updateCategories();
-        renderLinks();
+        updateCategories(); renderLinks();
     };
 
-    // ================= 自定义添加站点 =================
+    // ================= 3. 自定义添加站点 =================
     document.getElementById('openAddModal').onclick = () => document.getElementById('addModal').classList.add('show');
     document.getElementById('cancelAdd').onclick = () => document.getElementById('addModal').classList.remove('show');
     
@@ -537,7 +540,6 @@
         const remark = document.getElementById('addRemark').value.trim();
         
         if (!name || !url) return showToast('名字和链接不能为空！');
-        
         const newSite = { category: cat, name, url, api, models, remark, desc: '', icon: '🌟' };
         customData.push(newSite);
         localStorage.setItem('custom_sites', JSON.stringify(customData));
@@ -548,54 +550,20 @@
         renderLinks();
         
         document.getElementById('addModal').classList.remove('show');
-        document.getElementById('addName').value = '';
-        document.getElementById('addUrl').value = '';
-        document.getElementById('addApi').value = '';
-        document.getElementById('addModels').value = '';
-        document.getElementById('addRemark').value = '';
+        document.getElementById('addName').value = ''; document.getElementById('addUrl').value = '';
+        document.getElementById('addApi').value = ''; document.getElementById('addModels').value = ''; document.getElementById('addRemark').value = '';
         showToast('✅ 添加成功！');
     };
 
-    // ================= 背景与特效逻辑 =================
-    const bgLayer = document.getElementById('bg-layer');
-    function initBackground() {
-        const savedBg = localStorage.getItem('custom_bg');
-        if (savedBg) bgLayer.style.backgroundImage = `url('${savedBg}')`;
-        else bgLayer.style.backgroundImage = `url('img/mmexport1793733959765.jpg')`;
-    }
-
-    document.getElementById('btnUploadBg').onclick = () => document.getElementById('bgFileInput').click();
-    document.getElementById('bgFileInput').onchange = function(e) {
-        const file = e.target.files[0];
-        if (!file) return;
-        if (file.size > 3 * 1024 * 1024) return showToast('图片太大啦，请小于3MB');
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-            localStorage.setItem('custom_bg', ev.target.result);
-            bgLayer.style.backgroundImage = `url('${ev.target.result}')`;
-            document.getElementById('settingsPanel').classList.remove('show');
-        };
-        reader.readAsDataURL(file);
-    };
-    
-    document.getElementById('btnResetBg').onclick = () => {
-        localStorage.removeItem('custom_bg');
-        bgLayer.style.backgroundImage = `url('img/mmexport1793733959765.jpg')`;
-        document.getElementById('settingsPanel').classList.remove('show');
-    };
-
+    // ================= 4. 特效 =================
     const canvas = document.getElementById('fx-canvas');
     const ctx = canvas.getContext('2d');
-    let particles = [];
-    let animId;
+    let particles = [], animId;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     function resizeCanvas() {
-        canvas.width = window.innerWidth * dpr;
-        canvas.height = window.innerHeight * dpr;
-        ctx.scale(dpr, dpr);
-        canvas.style.width = window.innerWidth + 'px';
-        canvas.style.height = window.innerHeight + 'px';
+        canvas.width = window.innerWidth * dpr; canvas.height = window.innerHeight * dpr;
+        ctx.scale(dpr, dpr); canvas.style.width = window.innerWidth + 'px'; canvas.style.height = window.innerHeight + 'px';
     }
     window.addEventListener('resize', resizeCanvas);
 
@@ -608,16 +576,10 @@
             this.speedY = Math.random() * 1.5 + 1;
             this.speedX = Math.random() * 1 - 0.5;
             this.opacity = Math.random() * 0.6 + 0.4;
-            this.angle = Math.random() * 360;
-            this.spin = Math.random() * 2 - 1;
         }
         update() {
-            this.y += this.speedY;
-            this.x += this.speedX;
-            if (this.type === 'heart' || this.type === 'sakura') this.angle += this.spin;
-            if (this.y > window.innerHeight + 50 || this.x < -50 || this.x > window.innerWidth + 50) {
-                this.y = -50; this.x = Math.random() * window.innerWidth;
-            }
+            this.y += this.speedY; this.x += this.speedX;
+            if (this.y > window.innerHeight + 50) { this.y = -50; this.x = Math.random() * window.innerWidth; }
         }
         draw() {
             ctx.save(); ctx.translate(this.x, this.y); ctx.globalAlpha = this.opacity;
@@ -630,8 +592,7 @@
     }
 
     function initFX() {
-        resizeCanvas();
-        document.getElementById('fxSelect').value = fxType;
+        resizeCanvas(); document.getElementById('fxSelect').value = fxType;
         particles = [];
         if (fxType !== 'none') {
             const count = fxType === 'rain' ? 80 : 30;
@@ -649,9 +610,7 @@
     }
 
     document.getElementById('fxSelect').onchange = (e) => {
-        fxType = e.target.value;
-        localStorage.setItem('fx_type', fxType);
-        initFX();
+        fxType = e.target.value; localStorage.setItem('fx_type', fxType); initFX();
     };
 
     const texts = ["欢迎来到导航聊天室~", "点击标签切换分组", "右下角可以添加自己的站点哦"];
