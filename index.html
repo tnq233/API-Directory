@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>API 站点合集</title>
     <style>
-        /* ================= 默认主题（云海） ================= */
+        /* ================= 云海 (默认) ================= */
         :root {
             --text-color: #333;
             --text-desc-color: #555;
@@ -21,9 +21,12 @@
             --input-bg: rgba(255, 255, 255, 0.2);
             --card-border-left: transparent;
             --deco-opacity: 0;
+            /* 撞色装饰色 */
+            --deco-acc1: #ff6b81;
+            --deco-acc2: #ffb8c6;
         }
 
-        /* ================= 纯白主题 ================= */
+        /* ================= 极简 (纯白) ================= */
         body.theme-white {
             --text-color: #222;
             --text-desc-color: #666;
@@ -37,12 +40,11 @@
             --input-bg: #f8f9fa;
             --card-border-left: #4a90e2;
             --deco-opacity: 1;
-            --deco-c1: #e3ecf7;
-            --deco-c2: #f0f4f8;
-            --deco-c3: #dce5f0;
+            --deco-acc1: #b8d4f1;
+            --deco-acc2: #e6f0fa;
         }
 
-        /* ================= 莫兰迪蓝 ================= */
+        /* ================= 晨雾 (莫兰迪) ================= */
         body.theme-morandi {
             --text-color: #2c3e50;
             --text-desc-color: #4a5a6a;
@@ -56,12 +58,11 @@
             --input-bg: rgba(255, 255, 255, 0.6);
             --card-border-left: #5c7c9a;
             --deco-opacity: 1;
-            --deco-c1: #c6d3e3;
-            --deco-c2: #dce4f0;
-            --deco-c3: #b8c9db;
+            --deco-acc1: #9ab3cc;
+            --deco-acc2: #d0dce8;
         }
 
-        /* ================= 暖沙米黄 ================= */
+        /* ================= 暖沙 ================= */
         body.theme-warm {
             --text-color: #5a4b3c;
             --text-desc-color: #7a6b5c;
@@ -75,12 +76,11 @@
             --input-bg: rgba(255, 255, 255, 0.6);
             --card-border-left: #d4a373;
             --deco-opacity: 1;
-            --deco-c1: #eedac3;
-            --deco-c2: #f7ecd9;
-            --deco-c3: #e3c7a8;
+            --deco-acc1: #e6c8a6;
+            --deco-acc2: #f5e6d3;
         }
 
-        /* ================= 深空黑 ================= */
+        /* ================= 暗夜 ================= */
         body.theme-dark {
             --text-color: #e0e0e0;
             --text-desc-color: #aaa;
@@ -94,9 +94,8 @@
             --input-bg: rgba(0, 0, 0, 0.2);
             --card-border-left: #ff4757;
             --deco-opacity: 1;
-            --deco-c1: #2a2a38;
-            --deco-c2: #333344;
-            --deco-c3: #222230;
+            --deco-acc1: #4a3a4a;
+            --deco-acc2: #2a2a38;
         }
 
         body.square-mode { --radius-main: 8px; --radius-sm: 4px; }
@@ -112,25 +111,47 @@
             overflow-x: hidden;
         }
 
-        body.theme-white { background-color: #f5f6f8; background-image: none; }
-        body.theme-morandi { background-color: #dce3ec; background-image: none; }
-        body.theme-warm { background-color: #f4ebd9; background-image: none; }
+        body.theme-white { background-color: #f7f9fb; background-image: none; }
+        body.theme-morandi { background-color: #e3eaf2; background-image: none; }
+        body.theme-warm { background-color: #f8f3eb; background-image: none; }
         body.theme-dark { background-color: #1a1a24; background-image: none; }
 
-        /* --- 几何图形装饰层 --- */
+        /* --- 装饰层 --- */
         #deco-layer {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
             overflow: hidden; opacity: var(--deco-opacity); transition: opacity 0.5s ease;
         }
-        .deco-shape { position: absolute; transition: background 0.5s; }
-        /* 大圆角矩形 */
-        .shape-1 { top: -5%; left: -10%; width: 50vh; height: 50vh; background: var(--deco-c1); border-radius: 40px; transform: rotate(15deg); }
-        /* 漂浮圆 */
-        .shape-2 { top: 30%; right: -10%; width: 40vh; height: 40vh; background: var(--deco-c2); border-radius: 50%; }
-        /* 小方块 */
-        .shape-3 { bottom: 10%; left: 10%; width: 20vh; height: 20vh; background: var(--deco-c3); border-radius: 20px; transform: rotate(-20deg); }
-        /* 细线框 */
-        .shape-4 { top: 15%; right: 20%; width: 30vh; height: 30vh; border: 2px dashed var(--deco-c1); border-radius: 50%; }
+        .deco-shape { position: absolute; transition: background 0.5s, border-color 0.5s; }
+        
+        /* 撞色错位图形 1 (左上) */
+        .shape-1 { 
+            top: -5%; left: -10%; width: 45vh; height: 45vh; 
+            background: var(--deco-acc2); border-radius: 40px; transform: rotate(15deg); 
+        }
+        .shape-1::after {
+            content: ''; position: absolute; top: 15px; left: 15px; right: -15px; bottom: -15px;
+            background: var(--deco-acc1); border-radius: 40px; z-index: -1;
+        }
+
+        /* 撞色错位图形 2 (右下) */
+        .shape-2 { 
+            top: 40%; right: -5%; width: 35vh; height: 35vh; 
+            background: transparent; border: 4px solid var(--deco-acc2); border-radius: 50%; 
+        }
+        .shape-2::after {
+            content: ''; position: absolute; top: -20px; left: -20px; right: 20px; bottom: 20px;
+            background: var(--deco-acc1); border-radius: 50%; z-index: -1; opacity: 0.8;
+        }
+
+        /* 撞色错位图形 3 (左下) */
+        .shape-3 { 
+            bottom: 10%; left: 5%; width: 15vh; height: 15vh; 
+            background: var(--deco-acc2); border-radius: 12px; transform: rotate(-25deg); 
+        }
+        .shape-3::after {
+            content: ''; position: absolute; top: -10px; left: 10px; right: 10px; bottom: -10px;
+            background: var(--deco-acc1); border-radius: 12px; z-index: -1;
+        }
 
         #bg-layer {
             position: fixed; top: -30px; left: -30px; right: -30px; bottom: -30px; 
@@ -139,7 +160,7 @@
         }
         body.has-custom-bg #bg-layer { opacity: 0.8; }
         body.has-custom-bg { background-image: none; background-color: #1a1a24; }
-        body.has-custom-bg #deco-layer { opacity: 0; } /* 自定义图片时隐藏装饰 */
+        body.has-custom-bg #deco-layer { opacity: 0; }
 
         #fx-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 
@@ -161,8 +182,27 @@
         }
         .avatar img { width: 100%; height: 100%; object-fit: cover; }
         
+        /* ================= 标题撞色设计 ================= */
+        .header-info h1 { 
+            font-size: 20px; margin-bottom: 4px; font-weight: 800; letter-spacing: 1px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        /* 左侧撞色线 */
+        .header-info h1::before {
+            content: ''; display: inline-block; width: 20px; height: 6px;
+            background: var(--theme-color); border-radius: 3px;
+            box-shadow: 0 4px 0 var(--deco-acc1);
+            transform: rotate(-15deg) translateY(-2px);
+        }
+        /* 右侧撞色线 */
+        .header-info h1::after {
+            content: ''; display: inline-block; width: 20px; height: 6px;
+            background: var(--theme-color); border-radius: 3px;
+            box-shadow: 0 4px 0 var(--deco-acc1);
+            transform: rotate(15deg) translateY(-2px);
+        }
+
         body:not([class*="theme-"]) .header-info h1, body:not([class*="theme-"]) .header-info p { color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.2); }
-        .header-info h1 { font-size: 18px; margin-bottom: 4px; font-weight: 600; }
         .header-info p { font-size: 12px; opacity: 0.9; }
 
         .notice-area { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
@@ -186,11 +226,11 @@
 
         .link-list { display: flex; flex-direction: column; gap: 12px; }
         
-        /* --- 卡片排版美化 --- */
+        /* ================= 卡片排版美化 ================= */
         .link-bubble {
             background: var(--glass-bg); border-radius: var(--radius-main); 
             box-shadow: var(--shadow); border: 1px solid var(--glass-border);
-            border-left: 4px solid var(--card-border-left); /* 左侧主题色边条 */
+            border-left: 4px solid var(--card-border-left);
             overflow: hidden; transition: all 0.3s ease; animation: fadeInUp 0.4s ease forwards;
             backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
         }
@@ -252,15 +292,19 @@
         
         .setting-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 500;}
         
-        .theme-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 5px;}
-        .color-swatch { width: 30px; height: 30px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: transform 0.2s; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        /* 颜色选择器网格优化 */
+        .theme-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 5px; justify-items: center;}
+        .theme-item { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
+        .theme-name { font-size: 11px; color: var(--text-desc-color); transform: scale(0.9);}
+        
+        .color-swatch { width: 32px; height: 32px; border-radius: 50%; border: 2px solid transparent; transition: transform 0.2s; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
         .color-swatch:hover { transform: scale(1.1); }
         .color-swatch.active { border-color: var(--text-color); transform: scale(1.1); }
         
         .swatch-cloud { background: url('img/mmexport1793733959765.jpg') center/cover; }
-        .swatch-white { background: #f5f6f8; }
-        .swatch-morandi { background: #dce3ec; }
-        .swatch-warm { background: #f4ebd9; }
+        .swatch-white { background: #f7f9fb; }
+        .swatch-morandi { background: #e3eaf2; }
+        .swatch-warm { background: #f8f3eb; }
         .swatch-dark { background: #1a1a24; }
         .swatch-custom { background: linear-gradient(45deg, #ff9a9e, #fecfef); position: relative; overflow: hidden;}
         .swatch-custom::after { content: '🖼️'; position: absolute; font-size: 14px; left: 50%; top: 50%; transform: translate(-50%, -50%); }
@@ -301,7 +345,6 @@
     <div class="deco-shape shape-1"></div>
     <div class="deco-shape shape-2"></div>
     <div class="deco-shape shape-3"></div>
-    <div class="deco-shape shape-4"></div>
 </div>
 <canvas id="fx-canvas"></canvas>
 
@@ -311,7 +354,7 @@
             <img src="img/mmexport1793734398403.jpg" alt="头像">
         </div>
         <div class="header-info">
-            <h1>API 站点合集</h1>
+            <h1>api合集</h1>
             <p id="typewriter">正在连接服务器...</p>
         </div>
     </div>
@@ -327,15 +370,30 @@
 </div>
 <div class="control-panel" id="settingsPanel">
     <div class="panel-title">个性化设置</div>
+    
     <div style="font-size: 13px; font-weight: 600; color: var(--text-desc-color); margin-top: 5px;">主题背景 (自适应UI)</div>
+    
     <div class="theme-grid">
-        <div class="color-swatch swatch-cloud" data-theme="default" title="粉色云海"></div>
-        <div class="color-swatch swatch-white" data-theme="theme-white" title="极简白"></div>
-        <div class="color-swatch swatch-morandi" data-theme="theme-morandi" title="莫兰迪"></div>
-        <div class="color-swatch swatch-warm" data-theme="theme-warm" title="暖沙色"></div>
-        <div class="color-swatch swatch-dark" data-theme="theme-dark" title="深空黑"></div>
-        <div class="color-swatch swatch-custom" id="btnUploadBg" title="自定义背景图"></div>
+        <div class="theme-item" onclick="selectTheme('default', this)">
+            <div class="color-swatch swatch-cloud"></div><div class="theme-name">云海</div>
+        </div>
+        <div class="theme-item" onclick="selectTheme('theme-white', this)">
+            <div class="color-swatch swatch-white"></div><div class="theme-name">极简</div>
+        </div>
+        <div class="theme-item" onclick="selectTheme('theme-morandi', this)">
+            <div class="color-swatch swatch-morandi"></div><div class="theme-name">晨雾</div>
+        </div>
+        <div class="theme-item" onclick="selectTheme('theme-warm', this)">
+            <div class="color-swatch swatch-warm"></div><div class="theme-name">暖沙</div>
+        </div>
+        <div class="theme-item" onclick="selectTheme('theme-dark', this)">
+            <div class="color-swatch swatch-dark"></div><div class="theme-name">暗夜</div>
+        </div>
+        <div class="theme-item" id="btnUploadBg">
+            <div class="color-swatch swatch-custom"></div><div class="theme-name">自定义</div>
+        </div>
     </div>
+    
     <div class="setting-row" style="margin-top: 10px;">
         <span>边框形状</span>
         <button class="btn-sm" id="btnShape">圆角</button>
@@ -386,6 +444,15 @@
     const bgLayer = document.getElementById('bg-layer');
 
     // ================= 1. 初始化主题与 UI =================
+    window.selectTheme = function(theme, el) {
+        if (theme === 'custom') {
+            document.getElementById('bgFileInput').click();
+            return;
+        }
+        localStorage.setItem('site_theme', theme);
+        initTheme();
+    };
+
     function initTheme() {
         const savedTheme = localStorage.getItem('site_theme') || 'default';
         body.className = body.className.replace(/theme-\w+|has-custom-bg/g, '').trim();
@@ -398,25 +465,16 @@
             body.classList.add(savedTheme);
         }
         
-        document.querySelectorAll('.color-swatch').forEach(el => {
-            el.classList.remove('active');
-            if (el.dataset.theme === savedTheme || (savedTheme === 'default' && el.dataset.theme === 'default')) {
-                el.classList.add('active');
-            }
-        });
-    }
-
-    document.querySelectorAll('.color-swatch').forEach(swatch => {
-        swatch.onclick = () => {
-            if (swatch.id === 'btnUploadBg') {
-                document.getElementById('bgFileInput').click();
-            } else {
-                const theme = swatch.dataset.theme;
-                localStorage.setItem('site_theme', theme === 'default' ? 'default' : theme);
-                initTheme();
-            }
+        // 更新选中的高亮状态
+        document.querySelectorAll('.color-swatch').forEach(el => el.classList.remove('active'));
+        const swatchMap = {
+            'default': '.swatch-cloud', 'theme-white': '.swatch-white', 
+            'theme-morandi': '.swatch-morandi', 'theme-warm': '.swatch-warm', 
+            'theme-dark': '.swatch-dark', 'custom': '.swatch-custom'
         };
-    });
+        const activeSelector = swatchMap[savedTheme] || '.swatch-cloud';
+        document.querySelector(activeSelector).classList.add('active');
+    }
 
     document.getElementById('btnResetTheme').onclick = () => {
         localStorage.removeItem('site_theme');
