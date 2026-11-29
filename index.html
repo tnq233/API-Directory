@@ -6,203 +6,238 @@
     <title>API 站点合集</title>
     <style>
         :root {
-            --text-color: #4a4a4a;
-            --bg-color: #f7f5f0;
-            --card-bg: #ffffff;
-            --bubble-bg: #ffffff;
-            --sys-msg-bg: #fdfaf6;
-            --border-color: #e6e1db;
-            --border-dashed: #d6d0c8;
-            --theme-color: #8a7b6c;
-            --radius-main: 16px; 
-            --radius-sm: 8px;
-            --shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --text-color: #333;
+            --text-desc-color: #555;
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-bg-hover: rgba(255, 255, 255, 0.3);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --header-bg: rgba(255, 255, 255, 0.35);
+            --sys-msg-bg: rgba(255, 255, 255, 0.5);
+            --theme-color: #ff6b81;
+            --radius-main: 20px; 
+            --radius-sm: 10px;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
         }
 
+        /* 夜间模式变量 */
         body.dark-mode {
-            --text-color: #d1d1d1;
-            --bg-color: #1a1a1a;
-            --card-bg: #242424;
-            --bubble-bg: #2a2a2a;
-            --sys-msg-bg: #1e1e1e;
-            --border-color: #333;
-            --border-dashed: #444;
-            --theme-color: #a89b8e;
-            --shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            --text-color: #f0f0f0;
+            --text-desc-color: #ccc;
+            --glass-bg: rgba(30, 30, 40, 0.4);
+            --glass-bg-hover: rgba(50, 50, 70, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --header-bg: rgba(30, 30, 40, 0.6);
+            --sys-msg-bg: rgba(30, 30, 40, 0.7);
+            --theme-color: #ff4757;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
         }
 
-        body.square-mode { --radius-main: 4px; --radius-sm: 4px; }
+        /* 方形模式 */
+        body.square-mode { --radius-main: 8px; --radius-sm: 4px; }
 
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
         body {
-            background-color: var(--bg-color);
+            /* 默认纯色背景，如果有自定义壁纸会覆盖 */
+            background-color: #f2e3e9; 
+            background-image: url('img/mmexport1793733959765.jpg'); /* 你原来的背景 */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
             color: var(--text-color);
-            font-family: var(--font-family);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             transition: background 0.3s, color 0.3s;
-            padding: 15px;
+        }
+
+        /* 模糊背景层，用于全局壁纸感 */
+        #bg-layer {
+            position: fixed;
+            top: -30px; left: -30px; right: -30px; bottom: -30px; 
+            background-size: cover; background-position: center;
+            z-index: -1; transition: background 0.5s ease, filter 0.3s ease;
+            filter: blur(5px) brightness(100%); /* 稍微模糊让文字更清晰 */
+            opacity: 0.8;
         }
 
         #fx-canvas {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
         }
-        #bg-layer {
-            position: fixed; top: -30px; left: -30px; right: -30px; bottom: -30px; 
-            background-size: cover; background-position: center; z-index: -1; transition: background 0.5s;
-            filter: blur(0px) brightness(100%);
-        }
 
-        /* 模拟纸张的大容器 */
-        .paper-container {
+        /* 聊天室主容器 */
+        .chat-container {
             width: 100%; max-width: 600px; position: relative; z-index: 1;
-            background: var(--card-bg); border: 1px solid var(--border-color);
-            border-radius: var(--radius-main); padding: 20px;
-            box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 20px;
-            height: fit-content; margin-bottom: 50px;
+            padding: 20px 15px 80px 15px; display: flex; flex-direction: column; gap: 15px;
         }
 
-        /* 顶部标题与日夜切换 */
-        .header-top {
-            display: flex; justify-content: space-between; align-items: center; position: relative;
+        /* 顶部聊天头部 */
+        .chat-header {
+            display: flex; align-items: center; gap: 12px; padding: 15px; 
+            background: var(--header-bg); border-radius: var(--radius-main); 
+            box-shadow: var(--shadow); border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            position: sticky; top: 10px; z-index: 90;
         }
-        .header-title {
-            flex: 1; text-align: center; font-size: 24px; font-weight: 800; letter-spacing: 2px;
-            display: flex; justify-content: center; align-items: center; gap: 10px;
+        .avatar {
+            width: 50px; height: 50px; border-radius: 50%; overflow: hidden; cursor: pointer;
+            border: 2px solid var(--glass-border); flex-shrink: 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         }
-        .header-title::before, .header-title::after {
-            content: ""; height: 2px; width: 30px; background: var(--theme-color); border-radius: 2px;
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .header-info h1 { font-size: 18px; margin-bottom: 4px; font-weight: 600; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.2);}
+        .header-info p { font-size: 12px; opacity: 0.9; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.2);}
+
+        /* 公告区（系统消息） */
+        .notice-area {
+            display: flex; flex-direction: column; gap: 10px; margin-top: 10px;
         }
-        .theme-btn {
-            position: absolute; right: 0; width: 36px; height: 36px; border-radius: 50%;
-            border: 1.5px solid var(--border-color); background: transparent;
-            display: flex; justify-content: center; align-items: center; font-size: 18px; cursor: pointer;
-            color: var(--text-color);
+        .sys-message {
+            align-self: center; background: var(--sys-msg-bg); font-size: 13px;
+            padding: 10px 18px; border-radius: 20px; text-align: center; 
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            box-shadow: var(--shadow); border: 1px solid var(--glass-border);
+            animation: fadeInDown 0.5s ease forwards; line-height: 1.5;
         }
 
-        /* 公告栏与说明卡片 */
-        .notice-box {
-            border: 1.5px solid var(--border-color); border-radius: var(--radius-main);
-            padding: 20px; display: flex; flex-direction: column; gap: 15px; background: var(--bubble-bg);
-        }
-        .notice-item { font-size: 14px; line-height: 1.6; display: flex; gap: 8px;}
-        .notice-item span { color: var(--theme-color); font-weight: bold; }
-        
-        /* 虚线警告框 */
-        .dashed-box {
-            border: 1.5px dashed var(--border-dashed); border-radius: var(--radius-sm);
-            padding: 12px; text-align: center; font-size: 13px; color: #cc0000;
-        }
-        .dashed-box.normal { color: var(--text-color); text-align: left; }
-
-        /* 更新记录横向滑动 */
-        .update-scroll {
-            display: flex; gap: 12px; overflow-x: auto; padding-bottom: 10px;
-            scrollbar-width: none;
-        }
-        .update-scroll::-webkit-scrollbar { display: none; }
-        .update-card {
-            min-width: 200px; flex: 1; background: var(--sys-msg-bg); border: 1px solid var(--border-color);
-            border-radius: var(--radius-sm); padding: 15px; font-size: 12px; line-height: 1.8;
-        }
-        .update-card h4 { font-size: 13px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; margin-bottom: 8px; font-weight: normal;}
-
-        /* 三个按钮 */
-        .action-buttons { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;}
-        .btn-outline {
-            padding: 8px 16px; border-radius: 20px; border: 1px solid var(--border-color);
-            background: transparent; color: var(--text-color); font-size: 13px; cursor: pointer;
-            transition: all 0.2s;
-        }
-        .btn-outline:hover { background: var(--border-color); }
-
-        /* 搜索栏 */
-        .search-wrapper { position: relative; }
-        .search-input {
-            width: 100%; padding: 15px 20px; border-radius: var(--radius-main);
-            border: 1px solid var(--border-color); background: var(--sys-msg-bg);
-            color: var(--text-color); font-size: 14px; outline: none;
-        }
-        .search-hint { font-size: 12px; color: #999; margin-top: 5px; margin-left: 5px;}
-
-        /* 分组标签横向滚动 */
+        /* 横向滑动分组标签 */
         .category-scroll {
             display: flex; gap: 10px; overflow-x: auto; padding: 5px 0;
-            scrollbar-width: none;
+            scrollbar-width: none; position: sticky; top: 85px; z-index: 80;
         }
         .category-scroll::-webkit-scrollbar { display: none; }
         .category-btn {
-            padding: 8px 16px; background: var(--sys-msg-bg); color: var(--text-color);
-            border: 1px solid var(--border-color); border-radius: 20px;
-            font-size: 13px; white-space: nowrap; cursor: pointer; transition: 0.2s;
+            padding: 10px 20px; background: var(--glass-bg); color: var(--text-color);
+            border: 1px solid var(--glass-border); border-radius: var(--radius-main);
+            font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer;
+            transition: all 0.3s; box-shadow: var(--shadow); backdrop-filter: blur(8px);
         }
-        .category-btn.active { background: var(--theme-color); color: #fff; border-color: var(--theme-color); }
+        .category-btn.active {
+            background: var(--theme-color); color: #fff; border-color: var(--theme-color);
+            transform: translateY(-2px);
+        }
 
-        /* 列表容器 */
+        /* 气泡列表 */
         .link-list { display: flex; flex-direction: column; gap: 12px; }
-        .link-item {
-            border: 1px solid var(--border-color); border-radius: var(--radius-main);
-            background: var(--bubble-bg); overflow: hidden; transition: 0.3s;
-        }
-        .link-item.expanded { border-color: var(--theme-color); }
         
-        .item-header {
-            padding: 15px 20px; display: flex; justify-content: space-between; align-items: center;
-            cursor: pointer;
+        /* 聊天气泡卡片 */
+        .link-bubble {
+            background: var(--glass-bg); border-radius: var(--radius-main); 
+            box-shadow: var(--shadow); border: 1px solid var(--glass-border);
+            overflow: hidden; transition: all 0.3s ease;
+            animation: fadeInUp 0.4s ease forwards;
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
         }
-        .item-title { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px;}
-        .item-desc { font-size: 13px; color: #888; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
-        
-        /* 展开的详情 */
-        .item-detail {
-            display: none; padding: 0 20px 20px 20px; border-top: 1px dashed var(--border-color);
-            margin-top: 10px; padding-top: 15px;
-        }
-        .link-item.expanded .item-detail { display: block; }
-        
-        .detail-row { font-size: 13px; margin-bottom: 10px; line-height: 1.5; display: flex;}
-        .detail-label { width: 80px; color: #888; flex-shrink: 0;}
-        
-        .btn-group { display: flex; gap: 10px; margin-top: 15px;}
-        .btn-main {
-            flex: 1; padding: 12px; border-radius: var(--radius-sm); text-align: center;
-            font-size: 14px; font-weight: 600; cursor: pointer; border: none;
-            text-decoration: none; display: flex; justify-content: center; align-items: center; gap: 5px;
-        }
-        .btn-visit { background: var(--theme-color); color: #fff; }
-        .btn-copy { background: var(--border-color); color: var(--text-color); }
+        .link-bubble.warned { border-color: #ff4757; }
+        .link-bubble.expanded { background: var(--glass-bg-hover); }
 
-        /* 浮动菜单 */
-        .float-controls { position: fixed; bottom: 30px; right: 20px; display: flex; flex-direction: column; gap: 12px; z-index: 100; }
+        .bubble-header {
+            display: flex; align-items: center; padding: 15px; cursor: pointer;
+            justify-content: space-between;
+        }
+        
+        .bubble-info { display: flex; align-items: center; gap: 12px; flex: 1; }
+        .bubble-icon {
+            width: 45px; height: 45px; border-radius: 50%; background: rgba(255,255,255,0.4);
+            display: flex; justify-content: center; align-items: center; font-size: 22px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05); flex-shrink: 0;
+        }
+        body.dark-mode .bubble-icon { background: rgba(255,255,255,0.1); }
+        
+        .bubble-text { display: flex; flex-direction: column; }
+        .bubble-name { font-size: 16px; font-weight: 600; }
+        .bubble-desc-short { font-size: 13px; color: var(--text-desc-color); margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+        
+        .warn-badge {
+            background: #ff4757; color: white; font-size: 10px; padding: 2px 6px;
+            border-radius: 4px; margin-left: 6px; vertical-align: middle;
+        }
+
+        .bubble-arrow { font-size: 12px; opacity: 0.6; transition: transform 0.3s; margin-left: 8px;}
+        .link-bubble.expanded .bubble-arrow { transform: rotate(180deg); }
+
+        /* 展开详情区 */
+        .bubble-detail {
+            display: none; padding: 0 15px 15px 15px;
+            animation: fadeIn 0.3s ease forwards;
+        }
+        .link-bubble.expanded .bubble-detail { display: block; }
+        
+        .detail-row {
+            font-size: 13px; margin-bottom: 8px; line-height: 1.5; 
+            display: flex; border-bottom: 1px dashed var(--glass-border); padding-bottom: 8px;
+        }
+        .detail-label { width: 70px; color: var(--text-desc-color); flex-shrink: 0; }
+        .detail-val { flex: 1; font-weight: 500; word-break: break-all; }
+        .detail-val.remark { color: #ff4757; }
+
+        /* 按钮组 */
+        .btn-group { display: flex; gap: 10px; margin-top: 12px; }
+        .action-btn {
+            flex: 1; padding: 12px; border-radius: var(--radius-sm); font-size: 14px;
+            font-weight: 600; text-align: center; cursor: pointer; border: none;
+            transition: all 0.2s; display: flex; justify-content: center; align-items: center; gap: 5px;
+        }
+        .btn-visit { background: var(--theme-color); color: #fff; text-decoration: none; box-shadow: 0 4px 10px rgba(255,107,129,0.3);}
+        .btn-copy { background: rgba(255,255,255,0.4); color: var(--text-color); }
+        body.dark-mode .btn-copy { background: rgba(255,255,255,0.15); }
+
+        /* 收藏爱心 */
+        .fav-btn { font-size: 22px; color: rgba(150,150,150,0.6); transition: 0.2s; cursor: pointer;}
+        .fav-btn.active { color: #ff4757; }
+
+        /* 浮动控制区 */
+        .float-controls {
+            position: fixed; bottom: 30px; right: 20px;
+            display: flex; flex-direction: column; gap: 12px; z-index: 100;
+        }
         .float-btn {
-            width: 50px; height: 50px; border-radius: 50%; background: var(--card-bg);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1); border: 1px solid var(--border-color);
-            display: flex; justify-content: center; align-items: center; font-size: 22px; cursor: pointer;
+            width: 50px; height: 50px; border-radius: 50%; background: var(--header-bg);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15); border: 1px solid var(--glass-border);
+            display: flex; justify-content: center; align-items: center; font-size: 22px;
+            cursor: pointer; color: var(--text-color); transition: all 0.3s;
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
         }
+        .float-btn:active { transform: scale(0.9); }
 
-        /* 弹窗通用 */
+        /* 弹出面板/弹窗 */
+        .control-panel {
+            position: fixed; bottom: 90px; right: 20px; width: 260px;
+            background: var(--header-bg); border-radius: var(--radius-main);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2); border: 1px solid var(--glass-border);
+            padding: 20px; display: none; flex-direction: column; gap: 15px; z-index: 99;
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+        }
+        .control-panel.show { display: flex; animation: fadeInDown 0.3s ease; }
+        .panel-title { font-size: 15px; font-weight: bold; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; }
+        .setting-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 500;}
+        .btn-sm {
+            padding: 6px 12px; border-radius: var(--radius-sm); border: 1px solid var(--glass-border);
+            background: rgba(255,255,255,0.3); color: var(--text-color); cursor: pointer; outline: none;
+        }
+        body.dark-mode .btn-sm { background: rgba(255,255,255,0.1); }
+
         .modal-overlay {
-            position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.4);
-            display: none; justify-content: center; align-items: center; z-index: 200; backdrop-filter: blur(3px);
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5);
+            display: none; justify-content: center; align-items: center; z-index: 200;
+            backdrop-filter: blur(5px);
         }
         .modal-overlay.show { display: flex; }
         .modal-box {
-            background: var(--card-bg); width: 90%; max-width: 420px; max-height: 85vh; overflow-y: auto;
+            background: var(--header-bg); width: 90%; max-width: 400px; max-height: 85vh; overflow-y: auto;
             padding: 25px; border-radius: var(--radius-main); display: flex; flex-direction: column; gap: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2); border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
         }
         .modal-box h3 { font-size: 18px; margin-bottom: 5px; }
         .input-group { display: flex; flex-direction: column; gap: 6px; }
-        .input-group label { font-size: 13px; color: var(--text-color); font-weight: 600; }
+        .input-group label { font-size: 13px; font-weight: 600; }
         .input-group input, .input-group select, .input-group textarea {
-            width: 100%; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);
-            background: var(--sys-msg-bg); color: var(--text-color); font-size: 14px; outline: none; font-family: var(--font-family);
+            width: 100%; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--glass-border);
+            background: rgba(255,255,255,0.2); color: var(--text-color); font-size: 14px; outline: none;
         }
+        body.dark-mode .input-group input, body.dark-mode .input-group select, body.dark-mode .input-group textarea { background: rgba(0,0,0,0.2); }
         .input-group textarea { resize: vertical; min-height: 60px; }
-        .input-group input:focus { border-color: var(--theme-color); }
 
         #toast {
             position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
@@ -210,6 +245,10 @@
             font-size: 14px; z-index: 300; opacity: 0; transition: opacity 0.3s; pointer-events: none;
         }
         #toast.show { opacity: 1; }
+
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     </style>
 </head>
 <body>
@@ -217,84 +256,48 @@
 <div id="bg-layer"></div>
 <canvas id="fx-canvas"></canvas>
 
-<div class="paper-container">
-    <!-- 标题栏 -->
-    <div class="header-top">
-        <div class="header-title">api合集</div>
-        <button class="theme-btn" id="btnTheme">☀️</button>
-    </div>
-
-    <!-- 公告与说明 -->
-    <div class="notice-box">
-        <div class="notice-item"><span>I</span> 帖子经常违规,可以存一下这个地址。</div>
-        <div class="notice-item"><span>II</span> 不定时更新。部分可能关注册了。</div>
-        <div class="notice-item"><span>III</span> 开注册会在这里通知。</div>
-        <div class="notice-item" style="flex-direction: column; gap: 5px;">
-            <div><span>IV</span> 地址进不去，或者进的慢。</div>
-            <div style="padding-left: 20px;">1. 试试开魔法</div>
-            <div style="padding-left: 20px;">2. 换浏览器重开</div>
+<div class="chat-container">
+    <!-- 聊天室头部 -->
+    <div class="chat-header">
+        <div class="avatar" id="avatar">
+            <img src="img/mmexport1793734398403.jpg" alt="头像">
         </div>
-        
-        <div class="dashed-box">
-            ‼️ 请注意最好不要一次性充大额，尤其是刚开业小站 ‼️
-        </div>
-        <div class="dashed-box normal">
-            防走丢，已建两个地址，不需魔法/需魔法。地址1每月更新额度有限制，月末可能无法及时更新，有需要请存地址2
+        <div class="header-info">
+            <h1>API 站点合集</h1>
+            <p id="typewriter">正在连接服务器...</p>
         </div>
     </div>
 
-    <!-- 更新记录横向滑动 -->
-    <div class="update-scroll">
-        <div class="update-card">
-            <h4>11.28-11.29更新</h4>
-            <ul style="list-style-type: disc; padding-left: 15px;">
-                <li>新增自定义功能</li>
-                <li>新增一键复制功能</li>
-                <li>优化界面布局</li>
-            </ul>
-        </div>
-        <div class="update-card">
-            <h4>11.27更新</h4>
-            <ul style="list-style-type: disc; padding-left: 15px;">
-                <li>修复部分错别字</li>
-                <li>更新部分站点链接</li>
-            </ul>
-        </div>
-    </div>
-
-    <!-- 操作按钮 -->
-    <div class="action-buttons">
-        <button class="btn-outline">补空回说明</button>
-        <button class="btn-outline">长期活动汇总</button>
-        <button class="btn-outline" id="btnCustomAdd">自定义站点</button>
-    </div>
-
-    <!-- 搜索框 -->
-    <div>
-        <div class="search-wrapper">
-            <input type="text" id="searchInput" class="search-input" placeholder="输入站点名称进行搜索">
-        </div>
-        <div class="search-hint">输入关键词后会自动筛选对应站点。</div>
-    </div>
+    <!-- 公告聊天记录区 -->
+    <div class="notice-area" id="noticeArea"></div>
 
     <!-- 分组标签 -->
     <div class="category-scroll" id="categoryScroll"></div>
 
-    <!-- 列表 -->
+    <!-- 气泡列表 -->
     <div class="link-list" id="linkList"></div>
 </div>
 
-<!-- 右侧浮窗 -->
+<!-- 悬浮操作区 -->
 <div class="float-controls">
+    <div class="float-btn" id="openAddModal">➕</div>
     <div class="float-btn" id="openSettings">⚙️</div>
 </div>
 
 <!-- 设置面板 -->
-<div class="control-panel" id="settingsPanel" style="position: fixed; bottom: 90px; right: 20px; width: 260px; background: var(--card-bg); border-radius: var(--radius-main); box-shadow: 0 10px 30px rgba(0,0,0,0.2); border: 1px solid var(--border-color); padding: 15px; display: none; flex-direction: column; gap: 12px; z-index: 99; backdrop-filter: blur(10px);">
-    <div class="panel-title" style="font-size: 14px; font-weight: bold; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">个性化设置</div>
-    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px;">
+<div class="control-panel" id="settingsPanel">
+    <div class="panel-title">个性化设置</div>
+    <div class="setting-row">
+        <span>夜间模式</span>
+        <button class="btn-sm" id="btnTheme">切换</button>
+    </div>
+    <div class="setting-row">
+        <span>边框形状</span>
+        <button class="btn-sm" id="btnShape">圆角</button>
+    </div>
+    <div class="setting-row">
         <span>屏幕特效</span>
-        <select id="fxSelect" style="padding: 5px; border-radius: 4px; border: 1px solid var(--border-color); background: var(--sys-msg-bg); color: var(--text-color);">
+        <select id="fxSelect" class="btn-sm" style="width: 100px;">
             <option value="none">无特效</option>
             <option value="snow">飘雪 ❄️</option>
             <option value="rain">下雨 🌧️</option>
@@ -302,54 +305,49 @@
             <option value="sakura">樱花 🌸</option>
         </select>
     </div>
-    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px;">
-        <span>边框形状</span>
-        <button class="btn-outline" id="btnShape">圆角</button>
+    <div class="setting-row">
+        <span>自定义壁纸</span>
+        <button class="btn-sm" id="btnUploadBg">上传</button>
     </div>
+    <button class="btn-sm" id="btnResetBg" style="margin-top: 5px;">恢复默认背景</button>
 </div>
 
 <!-- 自定义添加站点弹窗 -->
-<div class="modal-overlay" id="customAddModal">
+<div class="modal-overlay" id="addModal">
     <div class="modal-box">
-        <h3>自定义添加站点</h3>
-        
+        <h3>添加自定义站点</h3>
         <div class="input-group">
             <label>分组</label>
             <select id="addCategory"></select>
         </div>
-        
         <div class="input-group">
             <label>站点名称</label>
             <input type="text" id="addName" placeholder="例如：某某 API">
         </div>
-        
         <div class="input-group">
             <label>跳转链接</label>
             <input type="url" id="addUrl" placeholder="https://example.com/">
         </div>
-        
         <div class="input-group">
             <label>URL 接口地址 (选填)</label>
             <input type="url" id="addApi" placeholder="https://example.com/v1">
         </div>
-        
         <div class="input-group">
             <label>模型标记 (选填)</label>
             <input type="text" id="addModels" placeholder="ds,glm">
         </div>
-        
         <div class="input-group">
             <label>备注 (选填)</label>
-            <textarea id="addRemark" placeholder="写下一些关于该站点的说明..."></textarea>
+            <textarea id="addRemark" placeholder="写下一些说明..."></textarea>
         </div>
-
         <div style="display: flex; gap: 10px; margin-top: 10px;">
-            <button class="btn-main btn-copy" id="cancelAdd">取消</button>
-            <button class="btn-main btn-visit" id="saveAdd">保存</button>
+            <button class="action-btn btn-copy" id="cancelAdd">取消</button>
+            <button class="action-btn btn-visit" id="saveAdd">保存</button>
         </div>
     </div>
 </div>
 
+<input type="file" id="bgFileInput" accept="image/*" style="display: none;">
 <div id="toast"></div>
 
 <script>
@@ -360,33 +358,30 @@
     let favorites = JSON.parse(localStorage.getItem('fav_links') || '[]');
     let currentCategory = '';
     let fxType = localStorage.getItem('fx_type') || 'none';
-    let isHideWarn = localStorage.getItem('hide_warn') === 'true';
     
     const body = document.body;
     const linkList = document.getElementById('linkList');
     const categoryScroll = document.getElementById('categoryScroll');
     const toast = document.getElementById('toast');
 
-    // 初始化设置
-    if (localStorage.getItem('theme') === 'dark') { body.classList.add('dark-mode'); document.getElementById('btnTheme').textContent = '🌙'; }
+    // ================= 初始化与 UI 交互 =================
+    if (localStorage.getItem('theme') === 'dark') body.classList.add('dark-mode');
     document.getElementById('btnTheme').onclick = () => {
         body.classList.toggle('dark-mode');
-        const isDark = body.classList.contains('dark-mode');
-        document.getElementById('btnTheme').textContent = isDark ? '🌙' : '☀️';
-        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        localStorage.setItem('theme', body.classList.contains('dark-mode') ? 'dark' : 'light');
     };
 
-    if (localStorage.getItem('shape') === 'square') { body.classList.add('square-mode'); document.getElementById('btnShape').textContent = '方形'; }
+    if (localStorage.getItem('shape') === 'square') body.classList.add('square-mode');
     document.getElementById('btnShape').onclick = function() {
         body.classList.toggle('square-mode');
         const isSq = body.classList.contains('square-mode');
         this.textContent = isSq ? '方形' : '圆角';
         localStorage.setItem('shape', isSq ? 'square' : 'round');
     };
+    if (localStorage.getItem('shape') === 'square') document.getElementById('btnShape').textContent = '方形';
 
     document.getElementById('openSettings').onclick = () => {
-        const panel = document.getElementById('settingsPanel');
-        panel.style.display = panel.style.display === 'flex' ? 'none' : 'flex';
+        document.getElementById('settingsPanel').classList.toggle('show');
     };
 
     function showToast(msg) {
@@ -396,14 +391,28 @@
     }
 
     // ================= 数据加载 =================
-    fetch('links.json?t=' + new Date().getTime())
-        .then(res => res.json())
-        .then(data => {
-            originalData = data;
-            allData = [...originalData, ...customData];
-            updateCategories();
-            initFX();
-        }).catch(err => showToast("数据加载失败"));
+    Promise.all([
+        fetch('links.json?t=' + new Date().getTime()).then(res => res.json()),
+        fetch('notice.json?t=' + new Date().getTime()).then(res => res.ok ? res.json() : []).catch(() => [])
+    ]).then(([linksData, noticeData]) => {
+        originalData = linksData;
+        allData = [...originalData, ...customData];
+        
+        const noticeArea = document.getElementById('noticeArea');
+        noticeData.forEach((msg, index) => {
+            const div = document.createElement('div');
+            div.className = 'sys-message';
+            div.textContent = msg;
+            div.style.animationDelay = `${index * 0.2}s`;
+            noticeArea.appendChild(div);
+        });
+
+        updateCategories();
+        initBackground();
+        initFX();
+    }).catch(err => {
+        showToast("数据加载失败，请检查JSON格式");
+    });
 
     function updateCategories() {
         let cats = [...new Set(allData.map(item => item.category))];
@@ -418,62 +427,68 @@
 
     function renderCategories(cats) {
         categoryScroll.innerHTML = '';
-        cats.forEach(cat => {
+        (cats || [...new Set(allData.map(item => item.category))]).forEach(cat => {
             if (cat === '⭐️ 我的收藏' && favorites.length === 0) return;
             const btn = document.createElement('div');
             btn.className = `category-btn ${cat === currentCategory ? 'active' : ''}`;
             btn.textContent = cat;
-            btn.onclick = () => { currentCategory = cat; renderCategories(cats); renderLinks(); };
+            btn.onclick = () => {
+                currentCategory = cat;
+                renderCategories();
+                renderLinks();
+            };
             categoryScroll.appendChild(btn);
         });
-        renderLinks();
     }
 
-    // 渲染列表
     function renderLinks() {
         linkList.innerHTML = '';
-        const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
         
         let displayData = allData.filter(item => {
-            if (isHideWarn && item.warn) return false;
             if (currentCategory === '⭐️ 我的收藏') return favorites.includes(item.url);
-            if (item.category !== currentCategory) return false;
-            if (keyword) {
-                return item.name.toLowerCase().includes(keyword) || (item.desc && item.desc.toLowerCase().includes(keyword));
-            }
-            return true;
+            return item.category === currentCategory;
         });
 
         if (displayData.length === 0) {
-            linkList.innerHTML = '<div style="text-align:center; opacity:0.5; padding: 20px;">没有找到匹配的站点~</div>';
+            linkList.innerHTML = '<div style="text-align:center; opacity:0.6; padding: 20px; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,0.3);">这里空空如也~</div>';
             return;
         }
 
         displayData.forEach((item, index) => {
             const isFav = favorites.includes(item.url);
-            const warnBadge = item.warn ? '<span style="color:#cc0000;font-size:12px;">[⚠️避雷]</span>' : '';
+            const warnBadge = item.warn ? '<span class="warn-badge">⚠️ 避雷</span>' : '';
+            const shortDesc = item.desc ? (item.desc.length > 15 ? item.desc.substring(0, 15) + '...' : item.desc) : '暂无描述';
             
             const div = document.createElement('div');
-            div.className = `link-item`;
+            div.className = `link-bubble ${item.warn ? 'warned' : ''}`;
+            div.style.animationDelay = `${index * 0.05}s`;
+            
+            // 组装详情页额外的信息
+            let extraInfo = '';
+            if (item.api) extraInfo += `<div class="detail-row"><div class="detail-label">接口地址</div><div class="detail-val">${item.api}</div></div>`;
+            if (item.models) extraInfo += `<div class="detail-row"><div class="detail-label">模型标记</div><div class="detail-val">${item.models}</div></div>`;
+            if (item.remark) extraInfo += `<div class="detail-row"><div class="detail-label">备注信息</div><div class="detail-val remark">${item.remark}</div></div>`;
+            if (item.desc) extraInfo += `<div class="detail-row"><div class="detail-label">简介</div><div class="detail-val">${item.desc.replace(/\n/g, '<br>')}</div></div>`;
+
             div.innerHTML = `
-                <div class="item-header" onclick="toggleDetail(this)">
-                    <div style="flex:1;">
-                        <div class="item-title">
-                            ${item.icon || '🔗'} ${item.name} ${warnBadge}
+                <div class="bubble-header" onclick="toggleBubble(this)">
+                    <div class="bubble-info">
+                        <div class="bubble-icon">${item.icon || '🔗'}</div>
+                        <div class="bubble-text">
+                            <span class="bubble-name">${item.name} ${warnBadge}</span>
+                            <span class="bubble-desc-short">${shortDesc}</span>
                         </div>
-                        <div class="item-desc">${item.desc || '暂无描述'}</div>
                     </div>
-                    <div class="fav-btn" style="font-size:20px; margin-left:10px; cursor:pointer;" onclick="toggleFav(event, '${item.url}')">${isFav ? '❤️' : '♡'}</div>
+                    <div style="display:flex; align-items:center;">
+                        <div class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav(event, '${item.url}')">${isFav ? '❤️' : '♡'}</div>
+                        <div class="bubble-arrow">▼</div>
+                    </div>
                 </div>
-                <div class="item-detail">
-                    ${item.desc ? `<div class="detail-row"><div class="detail-label">简介</div><div style="flex:1;">${item.desc.replace(/\n/g, '<br>')}</div></div>` : ''}
-                    ${item.api ? `<div class="detail-row"><div class="detail-label">接口地址</div><div style="flex:1; word-break:break-all;">${item.api}</div></div>` : ''}
-                    ${item.models ? `<div class="detail-row"><div class="detail-label">模型标记</div><div style="flex:1;">${item.models}</div></div>` : ''}
-                    ${item.remark ? `<div class="detail-row"><div class="detail-label">备注</div><div style="flex:1; color:#cc0000;">${item.remark}</div></div>` : ''}
-                    
+                <div class="bubble-detail">
+                    ${extraInfo}
                     <div class="btn-group">
-                        <button class="btn-main btn-copy" onclick="copyUrl('${item.url}')">📋 复制链接</button>
-                        <a href="${item.url}" target="_blank" class="btn-main btn-visit">🚀 一键跳转</a>
+                        <button class="action-btn btn-copy" onclick="copyUrl('${item.url}')">📋 复制链接</button>
+                        <a href="${item.url}" target="_blank" class="action-btn btn-visit">🚀 一键跳转</a>
                     </div>
                 </div>
             `;
@@ -481,31 +496,37 @@
         });
     }
 
-    // 搜索事件
-    document.getElementById('searchInput').addEventListener('input', renderLinks);
-
-    window.toggleDetail = function(header) {
-        const item = header.parentElement;
-        document.querySelectorAll('.link-item').forEach(b => { if (b !== item) b.classList.remove('expanded'); });
-        item.classList.toggle('expanded');
+    window.toggleBubble = function(header) {
+        const bubble = header.parentElement;
+        document.querySelectorAll('.link-bubble').forEach(b => {
+            if (b !== bubble) b.classList.remove('expanded');
+        });
+        bubble.classList.toggle('expanded');
     };
 
-    // 核心功能：一键复制
     window.copyUrl = function(url) {
-        navigator.clipboard.writeText(url).then(() => showToast('✅ 链接已复制')).catch(() => showToast('❌ 复制失败'));
+        navigator.clipboard.writeText(url).then(() => {
+            showToast('✅ 链接已复制到剪贴板');
+        }).catch(() => {
+            showToast('❌ 复制失败，请手动复制');
+        });
     };
 
     window.toggleFav = function(e, url) {
         e.stopPropagation();
-        if (favorites.includes(url)) favorites = favorites.filter(u => u !== url);
-        else favorites.push(url);
+        if (favorites.includes(url)) {
+            favorites = favorites.filter(u => u !== url);
+        } else {
+            favorites.push(url);
+        }
         localStorage.setItem('fav_links', JSON.stringify(favorites));
         updateCategories();
+        renderLinks();
     };
 
-    // ================= 自定义添加功能 =================
-    document.getElementById('btnCustomAdd').onclick = () => document.getElementById('customAddModal').classList.add('show');
-    document.getElementById('cancelAdd').onclick = () => document.getElementById('customAddModal').classList.remove('show');
+    // ================= 自定义添加站点 =================
+    document.getElementById('openAddModal').onclick = () => document.getElementById('addModal').classList.add('show');
+    document.getElementById('cancelAdd').onclick = () => document.getElementById('addModal').classList.remove('show');
     
     document.getElementById('saveAdd').onclick = () => {
         const cat = document.getElementById('addCategory').value;
@@ -515,26 +536,54 @@
         const models = document.getElementById('addModels').value.trim();
         const remark = document.getElementById('addRemark').value.trim();
         
-        if (!name || !url) return showToast('名称和跳转链接不能为空！');
+        if (!name || !url) return showToast('名字和链接不能为空！');
         
-        const newSite = { category: cat, name, url, api, models, remark, desc: '用户自定义添加', icon: '🌟' };
+        const newSite = { category: cat, name, url, api, models, remark, desc: '', icon: '🌟' };
         customData.push(newSite);
         localStorage.setItem('custom_sites', JSON.stringify(customData));
         
         allData = [...originalData, ...customData];
         updateCategories();
-        document.getElementById('customAddModal').classList.remove('show');
-        showToast('✅ 添加成功！');
+        currentCategory = cat;
+        renderLinks();
         
-        // 清空表单
+        document.getElementById('addModal').classList.remove('show');
         document.getElementById('addName').value = '';
         document.getElementById('addUrl').value = '';
         document.getElementById('addApi').value = '';
         document.getElementById('addModels').value = '';
         document.getElementById('addRemark').value = '';
+        showToast('✅ 添加成功！');
     };
 
-    // ================= 特效 =================
+    // ================= 背景与特效逻辑 =================
+    const bgLayer = document.getElementById('bg-layer');
+    function initBackground() {
+        const savedBg = localStorage.getItem('custom_bg');
+        if (savedBg) bgLayer.style.backgroundImage = `url('${savedBg}')`;
+        else bgLayer.style.backgroundImage = `url('img/mmexport1793733959765.jpg')`;
+    }
+
+    document.getElementById('btnUploadBg').onclick = () => document.getElementById('bgFileInput').click();
+    document.getElementById('bgFileInput').onchange = function(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        if (file.size > 3 * 1024 * 1024) return showToast('图片太大啦，请小于3MB');
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            localStorage.setItem('custom_bg', ev.target.result);
+            bgLayer.style.backgroundImage = `url('${ev.target.result}')`;
+            document.getElementById('settingsPanel').classList.remove('show');
+        };
+        reader.readAsDataURL(file);
+    };
+    
+    document.getElementById('btnResetBg').onclick = () => {
+        localStorage.removeItem('custom_bg');
+        bgLayer.style.backgroundImage = `url('img/mmexport1793733959765.jpg')`;
+        document.getElementById('settingsPanel').classList.remove('show');
+    };
+
     const canvas = document.getElementById('fx-canvas');
     const ctx = canvas.getContext('2d');
     let particles = [];
@@ -559,11 +608,16 @@
             this.speedY = Math.random() * 1.5 + 1;
             this.speedX = Math.random() * 1 - 0.5;
             this.opacity = Math.random() * 0.6 + 0.4;
+            this.angle = Math.random() * 360;
+            this.spin = Math.random() * 2 - 1;
         }
         update() {
             this.y += this.speedY;
             this.x += this.speedX;
-            if (this.y > window.innerHeight + 50) { this.y = -50; this.x = Math.random() * window.innerWidth; }
+            if (this.type === 'heart' || this.type === 'sakura') this.angle += this.spin;
+            if (this.y > window.innerHeight + 50 || this.x < -50 || this.x > window.innerWidth + 50) {
+                this.y = -50; this.x = Math.random() * window.innerWidth;
+            }
         }
         draw() {
             ctx.save(); ctx.translate(this.x, this.y); ctx.globalAlpha = this.opacity;
@@ -600,6 +654,19 @@
         initFX();
     };
 
+    const texts = ["欢迎来到导航聊天室~", "点击标签切换分组", "右下角可以添加自己的站点哦"];
+    let typeIdx = 0, charIdx = 0, isDeleting = false;
+    const typeEl = document.getElementById('typewriter');
+    function type() {
+        const current = texts[typeIdx];
+        if (isDeleting) { typeEl.textContent = current.substring(0, charIdx - 1); charIdx--; }
+        else { typeEl.textContent = current.substring(0, charIdx + 1); charIdx++; }
+        let speed = isDeleting ? 40 : 120;
+        if (!isDeleting && charIdx === current.length) { speed = 2000; isDeleting = true; }
+        else if (isDeleting && charIdx === 0) { isDeleting = false; typeIdx = (typeIdx + 1) % texts.length; speed = 500; }
+        setTimeout(type, speed);
+    }
+    setTimeout(type, 1000);
 </script>
 </body>
 </html>
