@@ -7,15 +7,15 @@
     <style>
         :root {
             --text-color: #2b3d2f; --text-desc-color: #556b5c;
-            /* 默认高透玻璃变量 */
+            /* 统一的玻璃变量 */
             --glass-rgb: 255, 255, 255;
-            --glass-alpha: 0.15;
-            --glass-blur: 2px;
-            --glass-border: rgba(255, 255, 255, 0.6);
+            --glass-alpha: 0.2;
+            --glass-blur: 4px;
+            --glass-border: rgba(255, 255, 255, 0.9); /* 高亮白边 */
             
             --theme-color: #78a34e;
-            --radius-main: 16px; --radius-sm: 8px;
-            --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --radius-main: 24px; --radius-sm: 8px; /* 边缘更圆润 */
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
         }
         
         /* 各主题背景 */
@@ -28,11 +28,11 @@
         body.theme-yunhai { --text-color: #333; --text-desc-color: #555; --theme-color: #ff6b81; background-color: #f2e3e9; background-image: url('img/mmexport1793733959765.jpg'); }
         body.theme-custom { --text-color: #eee; --text-desc-color: #ccc; --theme-color: #ff9a9e; background-image: none; }
 
-        /* 夜间模式变量 */
+        /* 夜间模式 */
         body.dark-mode { 
             --text-color: #fff; --text-desc-color: #ddd; 
             --glass-rgb: 20, 20, 30; 
-            --glass-border: rgba(255, 255, 255, 0.15); 
+            --glass-border: rgba(255, 255, 255, 0.2); /* 夜间边框变暗 */
         }
 
         body.shape-square { --radius-main: 8px; --radius-sm: 4px; }
@@ -62,11 +62,11 @@
             padding: 20px 15px 80px 15px; display: flex; flex-direction: column; gap: 15px;
         }
 
-        /* 核心：极透玻璃背景 */
+        /* 核心：图2风格的厚实白边玻璃 */
         .glass-panel {
             background: rgba(var(--glass-rgb), var(--glass-alpha));
             backdrop-filter: blur(var(--glass-blur)) saturate(140%); -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-            border: 1px solid var(--glass-border); 
+            border: 2px solid var(--glass-border); /* 图2的灵魂：粗白边 */
             box-shadow: var(--shadow);
             border-radius: var(--radius-main);
             transition: background 0.3s, backdrop-filter 0.3s, border-radius 0.3s;
@@ -84,7 +84,7 @@
         .header-info p { font-size: 12px; opacity: 0.9; }
 
         .search-wrapper { position: sticky; top: 85px; z-index: 85; width: 100%; }
-        .search-input { width: 100%; padding: 12px 20px; color: var(--text-color); font-size: 14px; outline: none; }
+        .search-input { width: 100%; padding: 12px 20px; color: var(--text-color); font-size: 14px; outline: none; border-radius: var(--radius-main); }
 
         .notice-area { display: flex; flex-direction: column; gap: 10px; margin-top: 5px; }
         .sys-message { align-self: center; font-size: 13px; padding: 12px 20px; border-radius: 20px; text-align: center; line-height: 1.6; color: var(--text-color); animation: fadeInDown 0.5s ease forwards; }
@@ -93,7 +93,7 @@
         .category-scroll::-webkit-scrollbar { display: none; }
         .category-btn {
             padding: 10px 20px; color: var(--text-color);
-            border-radius: var(--radius-main); font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer;
+            border-radius: 50px; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer;
             transition: all 0.3s;
         }
         .category-btn.active { background: var(--theme-color) !important; color: #fff !important; border-color: var(--theme-color) !important; transform: translateY(-2px); }
@@ -101,14 +101,15 @@
         .link-list { display: flex; flex-direction: column; gap: 12px; }
         .link-bubble { overflow: hidden; animation: fadeInUp 0.4s ease forwards; position: relative; }
         
+        /* 避雷柔和警示 */
         .link-bubble.warned { 
-            box-shadow: inset 0 0 0 1px rgba(255, 71, 87, 0.6), var(--shadow); 
+            border-color: rgba(255, 71, 87, 0.8) !important;
         }
-        .link-bubble.expanded { box-shadow: 0 10px 25px rgba(0,0,0,0.15); transform: translateY(-2px); background: rgba(var(--glass-rgb), calc(var(--glass-alpha) + 0.1)); }
+        .link-bubble.expanded { box-shadow: 0 8px 25px rgba(0,0,0,0.1); transform: translateY(-2px); background: rgba(var(--glass-rgb), calc(var(--glass-alpha) + 0.1)); }
 
         .bubble-header { display: flex; align-items: center; padding: 15px; cursor: pointer; justify-content: space-between; transition: padding 0.3s; }
         .bubble-info { display: flex; align-items: center; gap: 12px; flex: 1; }
-        .bubble-icon { width: 45px; height: 45px; border-radius: 50%; background: rgba(150,150,150,0.1); display: flex; justify-content: center; align-items: center; font-size: 22px; flex-shrink: 0; }
+        .bubble-icon { width: 45px; height: 45px; border-radius: 50%; background: rgba(255,255,255,0.4); display: flex; justify-content: center; align-items: center; font-size: 22px; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.6); }
         
         .bubble-text { display: flex; flex-direction: column; align-items: flex-start; }
         
@@ -136,7 +137,7 @@
         .detail-val.remark { color: #ff4757; }
 
         .api-copy-row {
-            display: flex; align-items: center; background: rgba(150,150,150,0.1);
+            display: flex; align-items: center; background: rgba(255,255,255,0.3);
             border-radius: var(--radius-sm); padding: 8px 12px; margin-bottom: 10px;
             border: 1px solid var(--glass-border);
         }
@@ -150,9 +151,9 @@
         .float-controls { position: fixed; bottom: 30px; right: 20px; display: flex; flex-direction: column; gap: 12px; z-index: 100; }
         .float-btn { 
             width: 50px; height: 50px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 22px; cursor: pointer; color: var(--text-color); transition: all 0.3s; 
+            border: 2px solid var(--glass-border); box-shadow: var(--shadow);
             background: rgba(var(--glass-rgb), calc(var(--glass-alpha) + 0.2));
             backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur));
-            border: 1px solid var(--glass-border); box-shadow: var(--shadow);
         }
         .float-btn:active { transform: scale(0.9); }
 
@@ -162,7 +163,7 @@
             /* 设置面板固定使用高不透明度，以免看不清 */
             background: rgba(var(--glass-rgb), 0.95) !important;
             backdrop-filter: blur(20px) !important; -webkit-backdrop-filter: blur(20px) !important;
-            border: 1px solid var(--glass-border); box-shadow: var(--shadow); border-radius: var(--radius-main);
+            border: 2px solid var(--glass-border); box-shadow: var(--shadow); border-radius: var(--radius-main);
         }
         .control-panel.show { display: flex; animation: fadeInDown 0.3s ease; }
         .panel-title { font-size: 15px; font-weight: bold; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; }
@@ -207,7 +208,7 @@
             padding: 25px; border-radius: var(--radius-main); display: flex; flex-direction: column; gap: 15px;
             background: rgba(var(--glass-rgb), 0.95) !important;
             backdrop-filter: blur(20px) !important; -webkit-backdrop-filter: blur(20px) !important;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2); border: 1px solid var(--glass-border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2); border: 2px solid var(--glass-border);
         }
         .modal-box h3 { font-size: 18px; margin-bottom: 5px; }
         .input-group { display: flex; flex-direction: column; gap: 6px; }
@@ -278,12 +279,12 @@
         <div class="shape-btn" onclick="changeShape('pill', this)">胶囊形</div>
     </div>
 
-    <div style="font-size: 13px; font-weight: 600; color: var(--text-desc-color); margin-top: 5px;">玻璃清透感</div>
+    <div style="font-size: 13px; font-weight: 600; color: var(--text-desc-color); margin-top: 5px;">磨砂与通透感</div>
     <div class="setting-row">
-        <span>背景清晰度: <span id="opacityVal">90</span>%</span>
+        <span>背景清晰度: <span id="opacityVal">70</span>%</span>
         <button class="btn-sm" id="btnGlassMode">切换夜间</button>
     </div>
-    <input type="range" id="glassOpacity" min="10" max="100" value="90">
+    <input type="range" id="glassOpacity" min="10" max="80" value="70">
 
     <div style="font-size: 13px; font-weight: 600; color: var(--text-desc-color); margin-top: 5px;">屏幕特效</div>
     <div class="fx-grid">
@@ -323,7 +324,7 @@
     let currentCategory = '';
     let fxType = localStorage.getItem('fx_type') || 'none';
     let isDarkMode = localStorage.getItem('is_dark_mode') === 'true'; 
-    let glassOpacity = parseInt(localStorage.getItem('glass_opacity')) || 90; 
+    let glassOpacity = parseInt(localStorage.getItem('glass_opacity')) || 70; 
     let searchKeyword = '';
     
     const body = document.body;
@@ -373,23 +374,24 @@
     }
     window.changeShape = function(shape, el) { localStorage.setItem('shape', shape); applyShape(); };
 
-    // 真正的清透玻璃算法：底色极淡，滑块控制底片浓度和模糊度
+    // 图2风格的底色与透明度映射
     function applyGlass() {
-        let percent = glassOpacity / 100; // 0.1 ~ 1.0
+        // 范围是 10 到 80
+        let percent = (glassOpacity - 10) / 70; // 0 到 1
         
         if (isDarkMode) {
             body.style.setProperty('--glass-rgb', '20, 20, 30');
-            // 夜间：底片浓度从 0.05（最透） 到 0.35（较实）
-            let alpha = 0.35 - (percent * 0.3);
+            // 夜间：底片浓度从 0.1（透） 到 0.5（实）
+            let alpha = 0.5 - (percent * 0.4);
             body.style.setProperty('--glass-alpha', alpha);
         } else {
             body.style.setProperty('--glass-rgb', '255, 255, 255');
-            // 日间：底片浓度从 0.05（最透） 到 0.35（较实）
-            let alpha = 0.35 - (percent * 0.3);
+            // 日间：底片浓度从 0.05（极透） 到 0.4（实）
+            let alpha = 0.4 - (percent * 0.35);
             body.style.setProperty('--glass-alpha', alpha);
         }
 
-        // 滑块高 -> 模糊小（极清透）; 滑块低 -> 模糊大（轻微柔化）
+        // 模糊度范围：滑块最高(80) -> 2px，滑块最低(10) -> 12px
         let blur = 12 - (percent * 10); 
         body.style.setProperty('--glass-blur', blur + 'px');
 
