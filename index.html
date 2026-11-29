@@ -5,101 +5,79 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>API 站点合集</title>
     <style>
-        /* ================= 1. 惊蛰 (默认) ================= */
+        /* ================= 1. 惊蛰 (默认，豆绿撞色) ================= */
         :root {
-            --text-color: #3b4d3c;
-            --text-desc-color: #617862;
+            --text-color: #2b3d2f;
+            --text-desc-color: #556b5c;
             --glass-bg: rgba(255, 255, 255, 0.6);
-            --glass-bg-hover: rgba(255, 255, 255, 0.8);
-            --glass-border: rgba(255, 255, 255, 0.8);
+            --glass-bg-hover: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.9);
             --header-bg: rgba(255, 255, 255, 0.7);
             --sys-msg-bg: rgba(255, 255, 255, 0.6);
-            --theme-color: #6b8e23;
+            --theme-color: #78a34e;
             --radius-main: 16px; 
             --radius-sm: 8px;
-            --shadow: 0 4px 15px rgba(107, 142, 35, 0.08);
+            --shadow: 0 6px 20px rgba(85, 107, 92, 0.08);
             --input-bg: rgba(255, 255, 255, 0.5);
             --deco-opacity: 1;
-            --deco-c1: #c4d6b0;
-            --deco-c2: #e1e8d5;
         }
-        body.theme-jingzhe { background-color: #e9f0e6; background-image: none; }
-        .theme-jingzhe .shape-1 { width: 30vh; height: 30vh; border-radius: 50%; background: var(--deco-c1); }
-        .theme-jingzhe .shape-2 { width: 15vh; height: 15vh; border-radius: 50%; background: var(--deco-c2); border: none; }
-        .theme-jingzhe .shape-3 { width: 10vh; height: 10vh; border-radius: 50%; background: var(--deco-c1); box-shadow: none; }
-        .theme-jingzhe .link-bubble::before { content:''; position: absolute; left: 15px; top: 30px; width: 8px; height: 8px; border-radius: 50%; background: var(--theme-color); }
+        body.theme-jingzhe { 
+            background-color: #e9f0e6; 
+            background-image: linear-gradient(135deg, #e9f0e6 50%, #dce8d5 50%); 
+        }
+        .theme-jingzhe .link-bubble { border-left: 6px solid var(--theme-color); }
 
-        /* ================= 2. 春草 ================= */
+        /* ================= 2. 春草 (翠绿撞嫩黄) ================= */
         body.theme-chuncao {
-            --text-color: #2e4a25; --text-desc-color: #4c7340; --glass-bg: rgba(255,255,255,0.5); --glass-bg-hover: rgba(255,255,255,0.7);
-            --glass-border: rgba(255,255,255,0.6); --header-bg: rgba(255,255,255,0.6); --sys-msg-bg: rgba(255,255,255,0.5);
-            --theme-color: #4caf50; --shadow: 0 4px 15px rgba(76, 175, 80, 0.1); --input-bg: rgba(255,255,255,0.5);
-            --deco-opacity: 1; --deco-c1: #a5d6a7; --deco-c2: #c8e6c9;
-            background-color: #e8f5e9; background-image: none;
+            --text-color: #1e3a1e; --text-desc-color: #3b5e3b; --glass-bg: rgba(255,255,255,0.55); --glass-bg-hover: rgba(255,255,255,0.8);
+            --glass-border: rgba(255,255,255,0.7); --header-bg: rgba(255,255,255,0.65); --sys-msg-bg: rgba(255,255,255,0.55);
+            --theme-color: #4caf50; --shadow: 0 6px 20px rgba(76, 175, 80, 0.1); --input-bg: rgba(255,255,255,0.5);
+            --deco-opacity: 1;
+            background-color: #e8f5e9; background-image: linear-gradient(to bottom right, #e8f5e9 60%, #fff9c4 60%);
         }
-        .theme-chuncao .shape-1 { width: 40vh; height: 20vh; border-radius: 50% 0 50% 0; background: var(--deco-c1); transform: rotate(-20deg); }
-        .theme-chuncao .shape-2 { width: 30vh; height: 15vh; border-radius: 0 50% 0 50%; background: var(--deco-c2); border: none; top: 60%; right: -10%;}
-        .theme-chuncao .shape-3 { display: none; }
-        .theme-chuncao .link-bubble { border-left: 6px solid var(--theme-color); }
-        .theme-chuncao .link-bubble::before { display: none; }
+        .theme-chuncao .link-bubble { border-left: none; box-shadow: -6px 0 0 var(--theme-color), var(--shadow); }
 
-        /* ================= 3. 夏风 ================= */
+        /* ================= 3. 夏风 (海蓝撞天蓝) ================= */
         body.theme-xiafeng {
             --text-color: #1c3a4a; --text-desc-color: #3e647a; --glass-bg: rgba(255,255,255,0.5); --glass-bg-hover: rgba(255,255,255,0.8);
             --glass-border: rgba(255,255,255,0.6); --header-bg: rgba(255,255,255,0.6); --sys-msg-bg: rgba(255,255,255,0.5);
-            --theme-color: #4fa5c4; --shadow: 0 4px 15px rgba(79, 165, 196, 0.1); --input-bg: rgba(255,255,255,0.5);
-            --deco-opacity: 1; --deco-c1: #b3e5fc; --deco-c2: #e1f5fe;
-            background-color: #e3f2fd; background-image: none;
+            --theme-color: #4fa5c4; --shadow: 0 6px 20px rgba(79, 165, 196, 0.1); --input-bg: rgba(255,255,255,0.5);
+            --deco-opacity: 1;
+            background-color: #e3f2fd; background-image: linear-gradient(to bottom, #e3f2fd 50%, #d1ecf9 50%);
         }
-        .theme-xiafeng .shape-1 { width: 50vh; height: 50vh; border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; background: var(--deco-c1); transform: rotate(45deg); top: -10%; left: -20%;}
-        .theme-xiafeng .shape-2 { width: 40vh; height: 40vh; border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; background: var(--deco-c2); border: none; top: 50%; right: -10%;}
-        .theme-xiafeng .shape-3 { display: none; }
-        .theme-xiafeng .link-bubble { border-left: none; box-shadow: -4px 4px 0px var(--theme-color), var(--shadow); }
-        .theme-xiafeng .link-bubble::before { display: none; }
+        .theme-xiafeng .link-bubble { border: 1px solid var(--glass-border); border-bottom: 4px solid var(--theme-color); }
 
-        /* ================= 4. 秋收 ================= */
+        /* ================= 4. 秋收 (麦黄撞暖橙) ================= */
         body.theme-qiushou {
-            --text-color: #4a361c; --text-desc-color: #7a5e3e; --glass-bg: rgba(255,255,255,0.6); --glass-bg-hover: rgba(255,255,255,0.9);
-            --glass-border: rgba(255,255,255,0.7); --header-bg: rgba(255,255,255,0.7); --sys-msg-bg: rgba(255,255,255,0.6);
-            --theme-color: #f39c12; --shadow: 0 4px 15px rgba(243, 156, 18, 0.1); --input-bg: rgba(255,255,255,0.6);
-            --deco-opacity: 1; --deco-c1: #fce4b3; --deco-c2: #fff3e0;
-            background-color: #fff8e1; background-image: none;
+            --text-color: #4a361c; --text-desc-color: #7a5e3e; --glass-bg: rgba(255,255,255,0.65); --glass-bg-hover: rgba(255,255,255,0.9);
+            --glass-border: rgba(255,255,255,0.8); --header-bg: rgba(255,255,255,0.7); --sys-msg-bg: rgba(255,255,255,0.6);
+            --theme-color: #f39c12; --shadow: 0 6px 20px rgba(243, 156, 18, 0.15); --input-bg: rgba(255,255,255,0.6);
+            --deco-opacity: 1;
+            background-color: #fff8e1; background-image: linear-gradient(135deg, #fff8e1 40%, #ffe0b2 40%);
         }
-        .theme-qiushou .shape-1 { width: 25vh; height: 25vh; border-radius: 10px; background: var(--deco-c1); transform: rotate(15deg); }
-        .theme-qiushou .shape-2 { width: 18vh; height: 18vh; border-radius: 8px; background: transparent; border: 6px solid var(--deco-c1); top: 60%; right: 5%;}
-        .theme-qiushou .shape-3 { width: 12vh; height: 12vh; border-radius: 4px; background: var(--deco-c2); bottom: 20%; left: 10%;}
-        .theme-qiushou .link-bubble { border-left: none; }
-        .theme-qiushou .link-bubble::before { content:''; position: absolute; left: 10px; top: 20px; width: 12px; height: 12px; background: var(--theme-color); transform: rotate(45deg); border-radius: 2px; }
+        .theme-qiushou .link-bubble { border: 2px solid var(--theme-color); box-shadow: 4px 4px 0 var(--theme-color); }
 
-        /* ================= 5. 初雪 ================= */
+        /* ================= 5. 初雪 (冰蓝撞纯白) ================= */
         body.theme-chuxue {
             --text-color: #2c3e50; --text-desc-color: #546e7a; --glass-bg: rgba(255,255,255,0.7); --glass-bg-hover: rgba(255,255,255,0.9);
             --glass-border: rgba(255,255,255,0.9); --header-bg: rgba(255,255,255,0.8); --sys-msg-bg: rgba(255,255,255,0.7);
-            --theme-color: #78909c; --shadow: 0 4px 15px rgba(120, 144, 156, 0.1); --input-bg: rgba(255,255,255,0.7);
-            --deco-opacity: 1; --deco-c1: #cfd8dc; --deco-c2: #eceff1;
-            background-color: #f5f7fa; background-image: none;
+            --theme-color: #90a4ae; --shadow: 0 6px 20px rgba(144, 164, 174, 0.1); --input-bg: rgba(255,255,255,0.7);
+            --deco-opacity: 1;
+            background-color: #f5f7fa; background-image: linear-gradient(to right, #f5f7fa 50%, #e1e8ed 50%);
         }
-        .theme-chuxue .shape-1 { width: 40vh; height: 40vh; border-radius: 50%; background: transparent; border: 2px dashed var(--deco-c1); }
-        .theme-chuxue .shape-2 { width: 25vh; height: 25vh; border-radius: 50%; background: var(--deco-c2); border: none; top: 60%; right: 10%;}
-        .theme-chuxue .shape-3 { width: 15vh; height: 15vh; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); background: var(--deco-c1); box-shadow: none; bottom: 15%; left: 15%;}
-        .theme-chuxue .link-bubble { border-left: none; }
-        .theme-chuxue .link-bubble::before { content:''; position: absolute; left: 10px; top: 15px; bottom: 15px; width: 2px; border-left: 2px dashed var(--theme-color); }
+        .theme-chuxue .link-bubble { border: 1.5px dashed var(--theme-color); }
 
-        /* ================= 6. 夜色 ================= */
+        /* ================= 6. 夜色 (深紫撞暗夜) ================= */
         body.theme-yese {
             --text-color: #e0e0e0; --text-desc-color: #aaa; --glass-bg: rgba(30, 30, 40, 0.6); --glass-bg-hover: rgba(50, 50, 60, 0.8);
-            --glass-border: rgba(255, 255, 255, 0.08); --header-bg: rgba(20, 20, 30, 0.8); --sys-msg-bg: rgba(20, 20, 30, 0.8);
-            --theme-color: #a29bfe; --shadow: 0 4px 15px rgba(0, 0, 0, 0.4); --input-bg: rgba(0, 0, 0, 0.3);
-            --deco-opacity: 1; --deco-c1: #2d2d44; --deco-c2: #1e1e2e;
-            background-color: #0f0f15; background-image: none;
+            --glass-border: rgba(162, 155, 254, 0.2); --header-bg: rgba(20, 20, 30, 0.8); --sys-msg-bg: rgba(20, 20, 30, 0.8);
+            --theme-color: #a29bfe; --shadow: 0 6px 20px rgba(0, 0, 0, 0.5); --input-bg: rgba(0, 0, 0, 0.3);
+            --deco-opacity: 1;
+            background-color: #0f0f15; background-image: linear-gradient(45deg, #0f0f15 50%, #1a1a2e 50%);
         }
-        .theme-yese .shape-1 { width: 50vh; height: 50vh; border-radius: 50%; background: radial-gradient(circle, var(--deco-c1) 0%, transparent 70%); transform: none;}
-        .theme-yese .shape-2 { width: 20vh; height: 20vh; border-radius: 50%; background: var(--theme-color); border: none; opacity: 0.2; filter: blur(20px); top: 20%; right: 10%;}
-        .theme-yese .shape-3 { width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px #fff; bottom: 20%; left: 20%;}
-        .theme-yese .link-bubble { border-left: 4px solid rgba(162, 155, 254, 0.3); }
-        .theme-yese .link-bubble::before { display: none; }
+        .theme-yese .link-bubble { border-right: 4px solid var(--theme-color); }
 
-        /* ================= 7. 云海 (保留) ================= */
+        /* ================= 7. 云海 (原版) ================= */
         body.theme-yunhai {
             --text-color: #333; --text-desc-color: #555; --glass-bg: rgba(255,255,255,0.15); --glass-bg-hover: rgba(255,255,255,0.3);
             --glass-border: rgba(255,255,255,0.4); --header-bg: rgba(255,255,255,0.35); --sys-msg-bg: rgba(255,255,255,0.5);
@@ -107,8 +85,7 @@
             --deco-opacity: 0;
             background-color: #f2e3e9; background-image: url('img/mmexport1793733959765.jpg');
         }
-        .theme-yunhai .link-bubble { border-left: none; }
-        .theme-yunhai .link-bubble::before { display: none; }
+        .theme-yunhai .link-bubble { border: 1px solid var(--glass-border); border-left: none; }
 
         /* ================= 8. 自定义 ================= */
         body.theme-custom {
@@ -118,7 +95,7 @@
             --deco-opacity: 0;
             background-image: none;
         }
-        .theme-custom .link-bubble { border-left: 4px solid rgba(255,255,255,0.2); }
+        .theme-custom .link-bubble { border-left: 4px solid var(--theme-color); }
 
         /* ================= 基础重置 ================= */
         body.square-mode { --radius-main: 8px; --radius-sm: 4px; }
@@ -131,19 +108,13 @@
             overflow-x: hidden;
         }
 
-        /* 装饰层 (核心) */
-        #deco-layer {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
-            overflow: hidden; opacity: var(--deco-opacity); transition: opacity 0.5s ease;
-        }
-        .deco-shape { position: absolute; transition: all 0.5s; z-index: -1;}
-
         #bg-layer {
             position: fixed; top: -30px; left: -30px; right: -30px; bottom: -30px; 
-            background-size: cover; background-position: center; z-index: -2; transition: background 0.5s ease, opacity 0.5s;
+            background-size: cover; background-position: center; z-index: -1; transition: background 0.5s ease, opacity 0.5s;
             filter: blur(5px) brightness(100%); opacity: 0; pointer-events: none;
         }
         body.has-custom-bg #bg-layer { opacity: 0.8; }
+        body.has-custom-bg { background-image: none; background-color: #1a1a24; }
         
         #fx-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 
@@ -202,7 +173,7 @@
 
         .link-list { display: flex; flex-direction: column; gap: 12px; }
         
-        /* 卡片基础 (不同主题会修改其伪元素实现特殊形状) */
+        /* 卡片基础 */
         .link-bubble {
             background: var(--glass-bg); border-radius: var(--radius-main); 
             box-shadow: var(--shadow); border: 1px solid var(--glass-border);
@@ -210,8 +181,8 @@
             backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
             position: relative;
         }
-        .link-bubble.warned { border: 1px solid #ff4757 !important; }
-        .link-bubble.expanded { background: var(--glass-bg-hover); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+        .link-bubble.warned { border: 2px solid #ff4757 !important; }
+        .link-bubble.expanded { background: var(--glass-bg-hover); box-shadow: 0 10px 25px rgba(0,0,0,0.15); transform: translateY(-2px); }
 
         .bubble-header { display: flex; align-items: center; padding: 15px; cursor: pointer; justify-content: space-between; }
         .bubble-info { display: flex; align-items: center; gap: 12px; flex: 1; }
@@ -249,7 +220,6 @@
         .fav-btn { font-size: 22px; color: rgba(150,150,150,0.6); transition: 0.2s; cursor: pointer;}
         .fav-btn.active { color: #ff4757; }
 
-        /* 悬浮菜单 */
         .float-controls { position: fixed; bottom: 30px; right: 20px; display: flex; flex-direction: column; gap: 12px; z-index: 100; }
         .float-btn {
             width: 50px; height: 50px; border-radius: 50%; background: var(--header-bg); box-shadow: var(--shadow); border: 1px solid var(--glass-border);
@@ -268,7 +238,6 @@
         
         .setting-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 500;}
         
-        /* 8 个主题的选择网格 */
         .theme-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 10px; justify-items: center;}
         .theme-item { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
         .theme-name { font-size: 11px; color: var(--text-desc-color);}
@@ -277,12 +246,12 @@
         .color-swatch:hover { transform: scale(1.1); }
         .color-swatch.active { border-color: var(--text-color); transform: scale(1.1); }
         
-        .swatch-jingzhe { background: #e9f0e6; }
-        .swatch-chuncao { background: #e8f5e9; }
-        .swatch-xiafeng { background: #e3f2fd; }
-        .swatch-qiushou { background: #fff8e1; }
-        .swatch-chuxue { background: #f5f7fa; }
-        .swatch-yese { background: #0f0f15; }
+        .swatch-jingzhe { background: linear-gradient(135deg, #e9f0e6 50%, #dce8d5 50%); }
+        .swatch-chuncao { background: linear-gradient(to bottom right, #e8f5e9 60%, #fff9c4 60%); }
+        .swatch-xiafeng { background: linear-gradient(to bottom, #e3f2fd 50%, #d1ecf9 50%); }
+        .swatch-qiushou { background: linear-gradient(135deg, #fff8e1 40%, #ffe0b2 40%); }
+        .swatch-chuxue { background: linear-gradient(to right, #f5f7fa 50%, #e1e8ed 50%); }
+        .swatch-yese { background: linear-gradient(45deg, #0f0f15 50%, #1a1a2e 50%); }
         .swatch-yunhai { background: url('img/mmexport1793733959765.jpg') center/cover; }
         .swatch-custom { background: linear-gradient(45deg, #ff9a9e, #fecfef); position: relative; overflow: hidden;}
         .swatch-custom::after { content: '🖼️'; position: absolute; font-size: 14px; left: 50%; top: 50%; transform: translate(-50%, -50%); }
@@ -319,11 +288,6 @@
 <body class="theme-jingzhe">
 
 <div id="bg-layer"></div>
-<div id="deco-layer">
-    <div class="deco-shape shape-1"></div>
-    <div class="deco-shape shape-2"></div>
-    <div class="deco-shape shape-3"></div>
-</div>
 <canvas id="fx-canvas"></canvas>
 
 <div class="chat-container">
@@ -443,7 +407,6 @@
             if (savedBg) bgLayer.style.backgroundImage = `url('${savedBg}')`;
         }
         
-        // 更新色块高亮
         const classToSwatch = {
             'theme-jingzhe': '.swatch-jingzhe', 'theme-chuncao': '.swatch-chuncao', 
             'theme-xiafeng': '.swatch-xiafeng', 'theme-qiushou': '.swatch-qiushou', 
@@ -461,7 +424,6 @@
         initTheme(); showToast('已重置');
     };
 
-    // 形状切换
     document.getElementById('btnShape').onclick = function() {
         body.classList.toggle('square-mode');
         const isSq = body.classList.contains('square-mode');
