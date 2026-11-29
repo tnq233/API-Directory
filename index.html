@@ -6,23 +6,19 @@
     <title>API 站点合集</title>
     <style>
         :root {
-            /* 基础文字颜色 */
-            --text-color: #333333;
-            --text-desc-color: #666666;
-            
-            /* 图2效果的纯白玻璃配置 */
+            --text-color: #2b3d2f; --text-desc-color: #556b5c;
+            /* 恢复之前的清透玻璃变量 */
             --glass-rgb: 255, 255, 255;
-            --glass-alpha: 0.5; /* 扎实的白底，隔绝背景色 */
-            --glass-blur: 8px;
-            --glass-border: #ffffff; /* 纯白粗边框 */
+            --glass-alpha: 0.2;
+            --glass-blur: 4px;
+            --glass-border: rgba(255, 255, 255, 0.9);
             
-            --theme-color: #d6929e; /* 柔和主色 */
+            --theme-color: #839e6a;
             --radius-main: 24px; --radius-sm: 8px; 
-            --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
         }
         
-        /* 各主题仅仅改变背景图案和主题色 */
-        body.theme-jingzhe { background-color: #e9f0e6; background-image: linear-gradient(135deg, #e9f0e6 50%, #dce8d5 50%); --theme-color: #839e6a; }
+        body.theme-jingzhe { background-color: #e9f0e6; background-image: linear-gradient(135deg, #e9f0e6 50%, #dce8d5 50%); }
         body.theme-chuncao { background-color: #e8f5e9; background-image: linear-gradient(to bottom right, #e8f5e9 60%, #fff9c4 60%); --theme-color: #78a172; }
         body.theme-xiafeng { background-color: #e3f2fd; background-image: linear-gradient(to bottom, #e3f2fd 50%, #d1ecf9 50%); --theme-color: #739eb5; }
         body.theme-qiushou { background-color: #fff8e1; background-image: linear-gradient(135deg, #fff8e1 40%, #ffe0b2 40%); --theme-color: #cfa16a; }
@@ -31,7 +27,13 @@
         body.theme-yunhai { background-color: #f2e3e9; background-image: url('img/mmexport1793733959765.jpg'); --theme-color: #d6929e; }
         body.theme-custom { background-image: none; --theme-color: #c98b8e; }
 
-        /* 形态切换 */
+        /* 夜间模式 */
+        body.dark-mode { 
+            --text-color: #fff; --text-desc-color: #ddd; 
+            --glass-rgb: 20, 20, 30; 
+            --glass-border: rgba(255, 255, 255, 0.2); 
+        }
+
         body.shape-square { --radius-main: 8px; --radius-sm: 4px; }
         body.shape-pill { --radius-main: 50px; --radius-sm: 20px; }
         body.shape-pill .link-bubble { border-radius: 50px; }
@@ -59,10 +61,9 @@
             padding: 20px 15px 80px 15px; display: flex; flex-direction: column; gap: 15px;
         }
 
-        /* 核心：图2的纯白高光边框玻璃 */
         .glass-panel {
             background: rgba(var(--glass-rgb), var(--glass-alpha));
-            backdrop-filter: blur(var(--glass-blur)) saturate(120%); -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+            backdrop-filter: blur(var(--glass-blur)) saturate(140%); -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
             border: 2px solid var(--glass-border); 
             box-shadow: var(--shadow);
             border-radius: var(--radius-main);
@@ -129,17 +130,18 @@
         .detail-val { flex: 1; font-weight: 500; word-break: break-all; }
         .detail-val.remark { color: #d6929e; }
 
-        .api-copy-row {
-            display: flex; align-items: center; background: rgba(150,150,150,0.1);
-            border-radius: var(--radius-sm); padding: 8px 12px; margin-bottom: 10px;
-            border: 1px solid var(--glass-border);
+        /* 全新的接口按钮组 */
+        .api-btn-row {
+            display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; margin-top: 5px;
         }
-        .api-text { flex: 1; font-size: 12px; color: var(--text-desc-color); word-break: break-all; }
-        .api-copy-btn { background: var(--theme-color); color: #fff; border: none; padding: 6px 12px; border-radius: 4px; font-size: 12px; cursor: pointer; margin-left: 10px; flex-shrink: 0;}
-
-        .btn-group { display: flex; gap: 10px; margin-top: 12px; }
-        .action-btn { flex: 1; padding: 12px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600; text-align: center; cursor: pointer; border: none; transition: all 0.2s; display: flex; justify-content: center; align-items: center; gap: 5px; }
-        .btn-visit { background: var(--theme-color); color: #fff; text-decoration: none; }
+        .api-copy-btn { 
+            background: rgba(255,255,255,0.4); color: var(--text-color); 
+            border: 1px solid var(--glass-border); padding: 8px 14px; 
+            border-radius: var(--radius-sm); font-size: 13px; cursor: pointer; 
+            transition: all 0.2s; font-weight: 600;
+        }
+        body.dark-mode .api-copy-btn { background: rgba(0,0,0,0.3); }
+        .api-copy-btn:hover { background: var(--theme-color); color: #fff; border-color: var(--theme-color); }
 
         .float-controls { position: fixed; bottom: 30px; right: 20px; display: flex; flex-direction: column; gap: 12px; z-index: 100; }
         .float-btn { 
@@ -295,8 +297,8 @@
         <div class="input-group"><label>分组</label><select id="addCategory"></select></div>
         <div class="input-group"><label>站点名称</label><input type="text" id="addName" placeholder="例如：某某 API"></div>
         <div class="input-group"><label>跳转链接</label><input type="url" id="addUrl" placeholder="https://example.com/"></div>
-        <div class="input-group"><label>URL 接口地址 (选填)</label><input type="url" id="addApi" placeholder="https://example.com/v1"></div>
-        <div class="input-group"><label>模型标记 (选填)</label><input type="text" id="addModels" placeholder="ds,glm"></div>
+        <div class="input-group"><label>国内接口 (用逗号隔开)</label><input type="text" id="addApiDom" placeholder="https://cn1, https://cn2"></div>
+        <div class="input-group"><label>国外接口 (用逗号隔开)</label><input type="text" id="addApiFor" placeholder="https://for1"></div>
         <div class="input-group"><label>备注 (选填)</label><textarea id="addRemark" placeholder="写下一些说明..."></textarea></div>
         <div style="display: flex; gap: 10px; margin-top: 10px;">
             <button class="action-btn" style="background: rgba(150,150,150,0.2); color: var(--text-color);" id="cancelAdd">取消</button>
@@ -364,35 +366,26 @@
     }
     window.changeShape = function(shape, el) { localStorage.setItem('shape', shape); applyShape(); };
 
-    // 极其干净的底色控制逻辑
+    // 恢复你满意的玻璃逻辑
     function applyGlass() {
-        // 范围 10 - 80
         let percent = (glassOpacity - 10) / 70; 
         
         if (isDarkMode) {
-            body.style.setProperty('--glass-rgb', '20, 20, 25');
-            body.style.setProperty('--text-color', '#ffffff');
-            body.style.setProperty('--text-desc-color', '#cccccc');
-            body.style.setProperty('--glass-border', 'rgba(255, 255, 255, 0.2)');
-            document.getElementById('btnGlassMode').textContent = '切换日间';
+            body.style.setProperty('--glass-rgb', '30, 30, 40');
+            let alpha = 0.5 - (percent * 0.3);
+            body.style.setProperty('--glass-alpha', alpha);
         } else {
             body.style.setProperty('--glass-rgb', '255, 255, 255');
-            body.style.setProperty('--text-color', '#222222');
-            body.style.setProperty('--text-desc-color', '#666666');
-            body.style.setProperty('--glass-border', '#ffffff'); // 白天纯白边框
-            document.getElementById('btnGlassMode').textContent = '切换夜间';
+            let alpha = 0.4 - (percent * 0.3);
+            body.style.setProperty('--glass-alpha', alpha);
         }
 
-        // 锁定不透明度范围：最薄 0.3（图2扎实感），最厚 0.7（雪白感），绝对不会变脏
-        let alpha = 0.7 - (percent * 0.4); 
-        body.style.setProperty('--glass-alpha', alpha);
-
-        // 模糊度映射：高清晰（2px） 到 强磨砂（12px）
-        let blur = 12 - (percent * 10); 
+        let blur = 12 - (percent * 8); 
         body.style.setProperty('--glass-blur', blur + 'px');
 
         document.getElementById('glassOpacity').value = glassOpacity;
         document.getElementById('opacityVal').textContent = glassOpacity;
+        document.getElementById('btnGlassMode').textContent = isDarkMode ? '切换日间' : '切换夜间';
     }
 
     document.getElementById('glassOpacity').oninput = function() {
@@ -500,12 +493,20 @@
             div.className = `link-bubble glass-panel ${item.warn ? 'warned' : ''}`;
             div.style.animationDelay = `${index * 0.05}s`;
             
-            let apiBlock = `
-                <div class="api-copy-row">
-                    <div class="api-text">URL 接口: （待添加）</div>
-                    <button class="api-copy-btn" onclick="copyText('', '接口地址为空')">复制接口</button>
-                </div>
-            `;
+            // 生成分类接口按钮
+            let apiBtns = '';
+            if (item.api_domestic && item.api_domestic.length > 0) {
+                item.api_domestic.forEach((url, i) => {
+                    apiBtns += `<button class="api-copy-btn" onclick="copyText('${url}', '国内接口 ${i+1} 已复制')">国内-url接口${i+1}</button>`;
+                });
+            }
+            if (item.api_foreign && item.api_foreign.length > 0) {
+                item.api_foreign.forEach((url, i) => {
+                    apiBtns += `<button class="api-copy-btn" onclick="copyText('${url}', '国外接口 ${i+1} 已复制')">国外-url接口${i+1}</button>`;
+                });
+            }
+
+            let apiBlock = apiBtns ? `<div class="api-btn-row">${apiBtns}</div>` : '';
 
             div.innerHTML = `
                 <div class="bubble-header" onclick="toggleBubble(this)">
@@ -524,12 +525,7 @@
                 <div class="bubble-detail">
                     ${apiBlock}
                     <div class="detail-row"><div class="detail-label">简介</div><div class="detail-val">${item.desc ? item.desc.replace(/\n/g, '<br>') : '暂无'}</div></div>
-                    ${item.models ? `<div class="detail-row"><div class="detail-label">模型标记</div><div class="detail-val">${item.models}</div></div>` : ''}
                     ${item.remark ? `<div class="detail-row"><div class="detail-label">备注信息</div><div class="detail-val remark">${item.remark}</div></div>` : ''}
-                    
-                    <div class="btn-group">
-                        <a href="${item.url}" target="_blank" class="action-btn btn-visit">🚀 访问站点</a>
-                    </div>
                 </div>
             `;
             linkList.appendChild(div);
@@ -543,7 +539,7 @@
     };
 
     window.copyText = function(text, successMsg) {
-        if(!text) return showToast('该站点尚未添加接口');
+        if(!text) return showToast('该接口为空');
         navigator.clipboard.writeText(text).then(() => showToast('✅ ' + successMsg)).catch(() => showToast('❌ 复制失败'));
     };
 
@@ -562,12 +558,21 @@
         const cat = document.getElementById('addCategory').value;
         const name = document.getElementById('addName').value.trim();
         const url = document.getElementById('addUrl').value.trim();
-        const api = document.getElementById('addApi').value.trim();
-        const models = document.getElementById('addModels').value.trim();
+        const dom = document.getElementById('addApiDom').value.split(',').map(s=>s.trim()).filter(s=>s);
+        const frn = document.getElementById('addApiFor').value.split(',').map(s=>s.trim()).filter(s=>s);
         const remark = document.getElementById('addRemark').value.trim();
         
         if (!name || !url) return showToast('名字和链接不能为空！');
-        const newSite = { category: cat, name, url, api, models, remark, desc: '用户自定义添加', icon: '🌟' };
+        const newSite = { 
+            category: cat, 
+            name, 
+            url, 
+            api_domestic: dom, 
+            api_foreign: frn, 
+            remark, 
+            desc: '用户自定义添加', 
+            icon: '🌟' 
+        };
         customData.push(newSite);
         localStorage.setItem('custom_sites', JSON.stringify(customData));
         
@@ -577,7 +582,7 @@
         
         document.getElementById('addModal').classList.remove('show');
         document.getElementById('addName').value = ''; document.getElementById('addUrl').value = '';
-        document.getElementById('addApi').value = ''; document.getElementById('addModels').value = ''; document.getElementById('addRemark').value = '';
+        document.getElementById('addApiDom').value = ''; document.getElementById('addApiFor').value = ''; document.getElementById('addRemark').value = '';
         showToast('✅ 添加成功！');
     };
 
