@@ -6,19 +6,18 @@
     <title>API 站点合集</title>
     <style>
         :root {
-            --text-color: #2b3d2f; --text-desc-color: #556b5c;
-            /* 恢复之前的清透玻璃变量 */
             --glass-rgb: 255, 255, 255;
-            --glass-alpha: 0.2;
-            --glass-blur: 4px;
+            --glass-alpha: 0.15;
+            --glass-blur: 8px;
             --glass-border: rgba(255, 255, 255, 0.9);
-            
+            --text-color: #222222;
+            --text-desc-color: #666666;
             --theme-color: #839e6a;
-            --radius-main: 24px; --radius-sm: 8px; 
+            --radius-main: 20px; --radius-sm: 8px; 
             --shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
         }
         
-        body.theme-jingzhe { background-color: #e9f0e6; background-image: linear-gradient(135deg, #e9f0e6 50%, #dce8d5 50%); }
+        body.theme-jingzhe { background-color: #e9f0e6; background-image: linear-gradient(135deg, #e9f0e6 50%, #dce8d5 50%); --theme-color: #839e6a; }
         body.theme-chuncao { background-color: #e8f5e9; background-image: linear-gradient(to bottom right, #e8f5e9 60%, #fff9c4 60%); --theme-color: #78a172; }
         body.theme-xiafeng { background-color: #e3f2fd; background-image: linear-gradient(to bottom, #e3f2fd 50%, #d1ecf9 50%); --theme-color: #739eb5; }
         body.theme-qiushou { background-color: #fff8e1; background-image: linear-gradient(135deg, #fff8e1 40%, #ffe0b2 40%); --theme-color: #cfa16a; }
@@ -26,13 +25,6 @@
         body.theme-yese { background-color: #0f0f15; background-image: linear-gradient(45deg, #0f0f15 50%, #1a1a2e 50%); --theme-color: #8c85d6; }
         body.theme-yunhai { background-color: #f2e3e9; background-image: url('img/mmexport1793733959765.jpg'); --theme-color: #d6929e; }
         body.theme-custom { background-image: none; --theme-color: #c98b8e; }
-
-        /* 夜间模式 */
-        body.dark-mode { 
-            --text-color: #fff; --text-desc-color: #ddd; 
-            --glass-rgb: 20, 20, 30; 
-            --glass-border: rgba(255, 255, 255, 0.2); 
-        }
 
         body.shape-square { --radius-main: 8px; --radius-sm: 4px; }
         body.shape-pill { --radius-main: 50px; --radius-sm: 20px; }
@@ -64,10 +56,8 @@
         .glass-panel {
             background: rgba(var(--glass-rgb), var(--glass-alpha));
             backdrop-filter: blur(var(--glass-blur)) saturate(140%); -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-            border: 2px solid var(--glass-border); 
-            box-shadow: var(--shadow);
-            border-radius: var(--radius-main);
-            transition: background 0.3s, backdrop-filter 0.3s, border-radius 0.3s;
+            border: 2px solid var(--glass-border); box-shadow: var(--shadow);
+            border-radius: var(--radius-main); transition: background 0.3s, backdrop-filter 0.3s, border-radius 0.3s;
         }
 
         .header-info h1 { font-size: 20px; margin-bottom: 4px; font-weight: 800; letter-spacing: 1px; display: flex; align-items: center; gap: 8px; color: var(--text-color); }
@@ -130,37 +120,29 @@
         .detail-val { flex: 1; font-weight: 500; word-break: break-all; }
         .detail-val.remark { color: #d6929e; }
 
-        /* 全新的接口按钮组 */
-        .api-btn-row {
-            display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; margin-top: 5px;
-        }
+        /* 接口按钮区 */
+        .api-btn-container { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
         .api-copy-btn { 
-            background: rgba(255,255,255,0.4); color: var(--text-color); 
-            border: 1px solid var(--glass-border); padding: 8px 14px; 
-            border-radius: var(--radius-sm); font-size: 13px; cursor: pointer; 
-            transition: all 0.2s; font-weight: 600;
+            background: rgba(var(--glass-rgb), 0.5); border: 1px solid var(--theme-color); 
+            color: var(--theme-color); padding: 8px 16px; border-radius: var(--radius-sm); 
+            font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
         }
-        body.dark-mode .api-copy-btn { background: rgba(0,0,0,0.3); }
-        .api-copy-btn:hover { background: var(--theme-color); color: #fff; border-color: var(--theme-color); }
+        .api-copy-btn:active { background: var(--theme-color); color: #fff; }
+
+        #toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.8); color: #fff; padding: 10px 20px; border-radius: 20px; font-size: 14px; z-index: 300; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+        #toast.show { opacity: 1; }
 
         .float-controls { position: fixed; bottom: 30px; right: 20px; display: flex; flex-direction: column; gap: 12px; z-index: 100; }
         .float-btn { 
             width: 50px; height: 50px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 22px; cursor: pointer; color: var(--text-color); transition: all 0.3s; 
             border: 2px solid var(--glass-border); box-shadow: var(--shadow);
-            background: rgba(var(--glass-rgb), calc(var(--glass-alpha) + 0.1));
+            background: rgba(var(--glass-rgb), calc(var(--glass-alpha) + 0.2));
             backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur));
         }
         .float-btn:active { transform: scale(0.9); }
 
-        .control-panel, .modal-box {
-            background: rgba(var(--glass-rgb), 0.95) !important;
-            backdrop-filter: blur(20px) !important; -webkit-backdrop-filter: blur(20px) !important;
-            border: 2px solid var(--glass-border); box-shadow: var(--shadow);
-        }
-        .control-panel {
-            position: fixed; bottom: 90px; right: 20px; width: 300px;
-            padding: 20px; display: none; flex-direction: column; gap: 15px; z-index: 99; max-height: 75vh; overflow-y: auto; border-radius: var(--radius-main);
-        }
+        .control-panel, .modal-box { background: rgba(var(--glass-rgb), 0.95) !important; backdrop-filter: blur(20px) !important; border: 2px solid var(--glass-border); }
+        .control-panel { position: fixed; bottom: 90px; right: 20px; width: 300px; padding: 20px; display: none; flex-direction: column; gap: 15px; z-index: 99; max-height: 75vh; overflow-y: auto; border-radius: var(--radius-main); }
         .control-panel.show { display: flex; animation: fadeInDown 0.3s ease; }
         .panel-title { font-size: 15px; font-weight: bold; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; color: var(--text-color); }
         
@@ -186,7 +168,6 @@
         .shape-btn.active { background: var(--theme-color); color: #fff !important; border-color: var(--theme-color); }
 
         .setting-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 500; margin-top: 10px; color: var(--text-color);}
-        
         input[type=range] { width: 100%; -webkit-appearance: none; background: transparent; margin-top: 5px;}
         input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 16px; width: 16px; border-radius: 50%; background: var(--theme-color); cursor: pointer; margin-top: -6px;}
         input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; cursor: pointer; background: rgba(150,150,150,0.3); border-radius: 2px; }
@@ -194,15 +175,11 @@
         .fx-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; justify-items: center;}
         .fx-item { width: 36px; height: 36px; border-radius: 8px; display: flex; justify-content: center; align-items: center; font-size: 18px; cursor: pointer; border: 1px solid var(--glass-border); transition: 0.2s; background: rgba(150,150,150,0.1); color: var(--text-color);}
         .fx-item.active { background: var(--theme-color); color: #fff !important; border-color: var(--theme-color); transform: scale(1.1); }
-
         .btn-sm { padding: 8px 12px; border-radius: var(--radius-sm); border: 1px solid var(--glass-border); background: rgba(150,150,150,0.1); color: var(--text-color); cursor: pointer; outline: none; font-weight: 600;}
 
         .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: none; justify-content: center; align-items: center; z-index: 200; backdrop-filter: blur(5px); }
         .modal-overlay.show { display: flex; }
-        .modal-box {
-            width: 90%; max-width: 400px; max-height: 85vh; overflow-y: auto;
-            padding: 25px; border-radius: var(--radius-main); display: flex; flex-direction: column; gap: 15px;
-        }
+        .modal-box { width: 90%; max-width: 400px; max-height: 85vh; overflow-y: auto; padding: 25px; border-radius: var(--radius-main); display: flex; flex-direction: column; gap: 15px; }
         .modal-box h3 { font-size: 18px; margin-bottom: 5px; color: var(--text-color);}
         .input-group { display: flex; flex-direction: column; gap: 6px; }
         .input-group label { font-size: 13px; font-weight: 600; color: var(--text-color);}
@@ -211,9 +188,6 @@
             background: rgba(150,150,150,0.1); color: var(--text-color); font-size: 14px; outline: none;
         }
         .input-group textarea { resize: vertical; min-height: 60px; }
-
-        #toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.8); color: #fff; padding: 10px 20px; border-radius: 20px; font-size: 14px; z-index: 300; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
-        #toast.show { opacity: 1; }
 
         @keyframes fadeInDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -274,10 +248,10 @@
 
     <div style="font-size: 13px; font-weight: 600; color: var(--text-desc-color); margin-top: 5px;">磨砂与通透感</div>
     <div class="setting-row">
-        <span>背景清晰度: <span id="opacityVal">50</span>%</span>
+        <span>背景清晰度: <span id="opacityVal">70</span>%</span>
         <button class="btn-sm" id="btnGlassMode">切换夜间</button>
     </div>
-    <input type="range" id="glassOpacity" min="10" max="80" value="50">
+    <input type="range" id="glassOpacity" min="10" max="80" value="70">
 
     <div style="font-size: 13px; font-weight: 600; color: var(--text-desc-color); margin-top: 5px;">屏幕特效</div>
     <div class="fx-grid">
@@ -297,12 +271,10 @@
         <div class="input-group"><label>分组</label><select id="addCategory"></select></div>
         <div class="input-group"><label>站点名称</label><input type="text" id="addName" placeholder="例如：某某 API"></div>
         <div class="input-group"><label>跳转链接</label><input type="url" id="addUrl" placeholder="https://example.com/"></div>
-        <div class="input-group"><label>国内接口 (用逗号隔开)</label><input type="text" id="addApiDom" placeholder="https://cn1, https://cn2"></div>
-        <div class="input-group"><label>国外接口 (用逗号隔开)</label><input type="text" id="addApiFor" placeholder="https://for1"></div>
         <div class="input-group"><label>备注 (选填)</label><textarea id="addRemark" placeholder="写下一些说明..."></textarea></div>
         <div style="display: flex; gap: 10px; margin-top: 10px;">
             <button class="action-btn" style="background: rgba(150,150,150,0.2); color: var(--text-color);" id="cancelAdd">取消</button>
-            <button class="action-btn btn-visit" id="saveAdd">保存</button>
+            <button class="action-btn" style="background: var(--theme-color); color: #fff;" id="saveAdd">保存</button>
         </div>
     </div>
 </div>
@@ -317,7 +289,7 @@
     let currentCategory = '';
     let fxType = localStorage.getItem('fx_type') || 'none';
     let isDarkMode = localStorage.getItem('is_dark_mode') === 'true'; 
-    let glassOpacity = parseInt(localStorage.getItem('glass_opacity')) || 50; 
+    let glassOpacity = parseInt(localStorage.getItem('glass_opacity')) || 70; 
     let searchKeyword = '';
     
     const body = document.body;
@@ -334,7 +306,6 @@
     function initTheme() {
         const savedTheme = localStorage.getItem('site_theme') || 'theme-jingzhe';
         body.className = savedTheme; 
-        
         applyShape();
         applyGlass();
         
@@ -366,26 +337,30 @@
     }
     window.changeShape = function(shape, el) { localStorage.setItem('shape', shape); applyShape(); };
 
-    // 恢复你满意的玻璃逻辑
     function applyGlass() {
         let percent = (glassOpacity - 10) / 70; 
         
         if (isDarkMode) {
-            body.style.setProperty('--glass-rgb', '30, 30, 40');
-            let alpha = 0.5 - (percent * 0.3);
-            body.style.setProperty('--glass-alpha', alpha);
+            body.style.setProperty('--glass-rgb', '20, 20, 25');
+            body.style.setProperty('--text-color', '#ffffff');
+            body.style.setProperty('--text-desc-color', '#cccccc');
+            body.style.setProperty('--glass-border', 'rgba(255, 255, 255, 0.15)');
+            document.getElementById('btnGlassMode').textContent = '切换日间';
         } else {
             body.style.setProperty('--glass-rgb', '255, 255, 255');
-            let alpha = 0.4 - (percent * 0.3);
-            body.style.setProperty('--glass-alpha', alpha);
+            body.style.setProperty('--text-color', '#222222');
+            body.style.setProperty('--text-desc-color', '#666666');
+            body.style.setProperty('--glass-border', 'rgba(255, 255, 255, 0.9)');
+            document.getElementById('btnGlassMode').textContent = '切换夜间';
         }
 
-        let blur = 12 - (percent * 8); 
+        let alpha = 0.3 - (percent * 0.25); 
+        body.style.setProperty('--glass-alpha', alpha);
+        let blur = 14 - (percent * 12); 
         body.style.setProperty('--glass-blur', blur + 'px');
 
         document.getElementById('glassOpacity').value = glassOpacity;
         document.getElementById('opacityVal').textContent = glassOpacity;
-        document.getElementById('btnGlassMode').textContent = isDarkMode ? '切换日间' : '切换夜间';
     }
 
     document.getElementById('glassOpacity').oninput = function() {
@@ -420,6 +395,7 @@
         reader.readAsDataURL(file);
     };
 
+    // 公告加载
     fetch('notice.json?t=' + new Date().getTime())
         .then(res => res.ok ? res.json() : [])
         .then(noticeData => {
@@ -493,20 +469,30 @@
             div.className = `link-bubble glass-panel ${item.warn ? 'warned' : ''}`;
             div.style.animationDelay = `${index * 0.05}s`;
             
-            // 生成分类接口按钮
-            let apiBtns = '';
-            if (item.api_domestic && item.api_domestic.length > 0) {
-                item.api_domestic.forEach((url, i) => {
-                    apiBtns += `<button class="api-copy-btn" onclick="copyText('${url}', '国内接口 ${i+1} 已复制')">国内-url接口${i+1}</button>`;
-                });
-            }
-            if (item.api_foreign && item.api_foreign.length > 0) {
-                item.api_foreign.forEach((url, i) => {
-                    apiBtns += `<button class="api-copy-btn" onclick="copyText('${url}', '国外接口 ${i+1} 已复制')">国外-url接口${i+1}</button>`;
-                });
-            }
+            // ================= 核心：动态生成接口按钮 =================
+            let apiBlock = '';
+            if (item.apis) {
+                apiBlock = '<div class="api-btn-container">';
+                let cnCount = 1;
+                let osCount = 1;
 
-            let apiBlock = apiBtns ? `<div class="api-btn-row">${apiBtns}</div>` : '';
+                // 渲染国内接口
+                if (item.apis['国内'] && Array.isArray(item.apis['国内'])) {
+                    item.apis['国内'].forEach(apiUrl => {
+                        apiBlock += `<button class="api-copy-btn" onclick="event.stopPropagation(); copyUrl('${apiUrl}')">国内接口${cnCount}</button>`;
+                        cnCount++;
+                    });
+                }
+                
+                // 渲染国外接口
+                if (item.apis['国外'] && Array.isArray(item.apis['国外'])) {
+                    item.apis['国外'].forEach(apiUrl => {
+                        apiBlock += `<button class="api-copy-btn" onclick="event.stopPropagation(); copyUrl('${apiUrl}')">国外接口${osCount}</button>`;
+                        osCount++;
+                    });
+                }
+                apiBlock += '</div>';
+            }
 
             div.innerHTML = `
                 <div class="bubble-header" onclick="toggleBubble(this)">
@@ -525,7 +511,9 @@
                 <div class="bubble-detail">
                     ${apiBlock}
                     <div class="detail-row"><div class="detail-label">简介</div><div class="detail-val">${item.desc ? item.desc.replace(/\n/g, '<br>') : '暂无'}</div></div>
+                    ${item.models ? `<div class="detail-row"><div class="detail-label">模型标记</div><div class="detail-val">${item.models}</div></div>` : ''}
                     ${item.remark ? `<div class="detail-row"><div class="detail-label">备注信息</div><div class="detail-val remark">${item.remark}</div></div>` : ''}
+                    <!-- 访问站点按钮已按要求彻底删除 -->
                 </div>
             `;
             linkList.appendChild(div);
@@ -538,9 +526,10 @@
         bubble.classList.toggle('expanded');
     };
 
-    window.copyText = function(text, successMsg) {
-        if(!text) return showToast('该接口为空');
-        navigator.clipboard.writeText(text).then(() => showToast('✅ ' + successMsg)).catch(() => showToast('❌ 复制失败'));
+    // 复制专用函数
+    window.copyUrl = function(text) {
+        if(!text) return showToast('接口地址为空');
+        navigator.clipboard.writeText(text).then(() => showToast('✅ 接口已复制')).catch(() => showToast('❌ 复制失败'));
     };
 
     window.toggleFav = function(e, url) {
@@ -558,21 +547,10 @@
         const cat = document.getElementById('addCategory').value;
         const name = document.getElementById('addName').value.trim();
         const url = document.getElementById('addUrl').value.trim();
-        const dom = document.getElementById('addApiDom').value.split(',').map(s=>s.trim()).filter(s=>s);
-        const frn = document.getElementById('addApiFor').value.split(',').map(s=>s.trim()).filter(s=>s);
         const remark = document.getElementById('addRemark').value.trim();
         
         if (!name || !url) return showToast('名字和链接不能为空！');
-        const newSite = { 
-            category: cat, 
-            name, 
-            url, 
-            api_domestic: dom, 
-            api_foreign: frn, 
-            remark, 
-            desc: '用户自定义添加', 
-            icon: '🌟' 
-        };
+        const newSite = { category: cat, name, url, remark, desc: '用户自定义添加', icon: '🌟' };
         customData.push(newSite);
         localStorage.setItem('custom_sites', JSON.stringify(customData));
         
@@ -582,10 +560,11 @@
         
         document.getElementById('addModal').classList.remove('show');
         document.getElementById('addName').value = ''; document.getElementById('addUrl').value = '';
-        document.getElementById('addApiDom').value = ''; document.getElementById('addApiFor').value = ''; document.getElementById('addRemark').value = '';
+        document.getElementById('addRemark').value = '';
         showToast('✅ 添加成功！');
     };
 
+    // 特效代码 (保持原样)
     const canvas = document.getElementById('fx-canvas');
     const ctx = canvas.getContext('2d');
     let particles = [], animId;
