@@ -6,254 +6,210 @@
     <title>API 站点合集</title>
     <style>
         :root {
-            --text-color: #333;
-            --text-desc-color: #444;
-            --glass-bg: rgba(255, 255, 255, 0.10);
-            --glass-bg-hover: rgba(255, 255, 255, 0.3);
-            --glass-border: rgba(255, 255, 255, 0.5);
-            --header-bg: rgba(255, 255, 255, 0.4);
-            --category-text: #fff;
-            --category-shadow: 0 1px 3px rgba(0,0,0,0.3);
+            --text-color: #4a4a4a;
+            --bg-color: #f7f5f0;
+            --card-bg: #ffffff;
+            --bubble-bg: #ffffff;
+            --sys-msg-bg: #fdfaf6;
+            --border-color: #e6e1db;
+            --border-dashed: #d6d0c8;
+            --theme-color: #8a7b6c;
+            --radius-main: 16px; 
+            --radius-sm: 8px;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
         body.dark-mode {
-            --text-color: #e0e0e0;
-            --text-desc-color: #b0b0b0;
-            --glass-bg: rgba(30, 30, 40, 0.4);
-            --glass-bg-hover: rgba(50, 50, 70, 0.6);
-            --glass-border: rgba(255, 255, 255, 0.15);
-            --header-bg: rgba(30, 30, 40, 0.7);
-            --category-text: #f0f0f0;
-            --category-shadow: 0 1px 3px rgba(0,0,0,0.8);
+            --text-color: #d1d1d1;
+            --bg-color: #1a1a1a;
+            --card-bg: #242424;
+            --bubble-bg: #2a2a2a;
+            --sys-msg-bg: #1e1e1e;
+            --border-color: #333;
+            --border-dashed: #444;
+            --theme-color: #a89b8e;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
         }
+
+        body.square-mode { --radius-main: 4px; --radius-sm: 4px; }
 
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
         body {
-            background-color: #1a1a2e;
+            background-color: var(--bg-color);
             color: var(--text-color);
+            font-family: var(--font-family);
             min-height: 100vh;
             display: flex;
             justify-content: center;
-            padding: 20px;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            transition: color 0.3s;
-            --bg-blur: 0px;
-            --bg-brightness: 100%;
-            overflow-x: hidden;
-        }
-
-        #bg-layer {
-            position: fixed;
-            top: -30px; left: -30px; right: -30px; bottom: -30px; 
-            background: url('img/mmexport1793733959765.jpg') no-repeat center center;
-            background-size: cover;
-            filter: blur(var(--bg-blur)) brightness(var(--bg-brightness));
-            z-index: -2;
-            transition: background 0.8s ease, filter 0.3s ease;
-            will-change: filter, background-image;
-        }
-
-        body.dark-mode::before {
-            content: ""; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0, 0, 0, 0.5); z-index: -1; pointer-events: none; transition: background 0.5s;
+            transition: background 0.3s, color 0.3s;
+            padding: 15px;
         }
 
         #fx-canvas {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            z-index: -1; pointer-events: none;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
+        }
+        #bg-layer {
+            position: fixed; top: -30px; left: -30px; right: -30px; bottom: -30px; 
+            background-size: cover; background-position: center; z-index: -1; transition: background 0.5s;
+            filter: blur(0px) brightness(100%);
         }
 
-        .container {
-            width: 100%; max-width: 480px; display: flex; flex-direction: column; align-items: center;
-            padding-top: 40px; padding-bottom: 80px; position: relative; z-index: 1;
+        /* 模拟纸张的大容器 */
+        .paper-container {
+            width: 100%; max-width: 600px; position: relative; z-index: 1;
+            background: var(--card-bg); border: 1px solid var(--border-color);
+            border-radius: var(--radius-main); padding: 20px;
+            box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 20px;
+            height: fit-content; margin-bottom: 50px;
         }
 
-        .top-controls { position: fixed; top: 20px; right: 20px; display: flex; gap: 10px; z-index: 100; }
-        .control-btn {
-            width: 40px; height: 40px; border-radius: 50%;
-            background: var(--header-bg); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-            border: 1.5px solid var(--glass-border); display: flex; justify-content: center; align-items: center;
-            font-size: 20px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.1); transition: all 0.3s ease;
+        /* 顶部标题与日夜切换 */
+        .header-top {
+            display: flex; justify-content: space-between; align-items: center; position: relative;
         }
-        .control-btn:hover { transform: scale(1.1); }
-
-        .header-avatar {
-            width: 80px; height: 80px; border-radius: 50%; background: var(--header-bg);
-            border: 2px solid rgba(255, 255, 255, 0.8); display: flex; justify-content: center; align-items: center;
-            margin-bottom: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); overflow: hidden; cursor: pointer;
+        .header-title {
+            flex: 1; text-align: center; font-size: 24px; font-weight: 800; letter-spacing: 2px;
+            display: flex; justify-content: center; align-items: center; gap: 10px;
         }
-        .header-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .header-title::before, .header-title::after {
+            content: ""; height: 2px; width: 30px; background: var(--theme-color); border-radius: 2px;
+        }
+        .theme-btn {
+            position: absolute; right: 0; width: 36px; height: 36px; border-radius: 50%;
+            border: 1.5px solid var(--border-color); background: transparent;
+            display: flex; justify-content: center; align-items: center; font-size: 18px; cursor: pointer;
+            color: var(--text-color);
+        }
 
-        h1 { color: #fff; font-size: 22px; text-shadow: 0 2px 4px rgba(0,0,0,0.3); margin-bottom: 5px; letter-spacing: 1px; }
-        .subtitle { color: #fff; font-size: 13px; text-shadow: 0 1px 3px rgba(0,0,0,0.3); margin-bottom: 20px; opacity: 0.9; height: 18px; }
+        /* 公告栏与说明卡片 */
+        .notice-box {
+            border: 1.5px solid var(--border-color); border-radius: var(--radius-main);
+            padding: 20px; display: flex; flex-direction: column; gap: 15px; background: var(--bubble-bg);
+        }
+        .notice-item { font-size: 14px; line-height: 1.6; display: flex; gap: 8px;}
+        .notice-item span { color: var(--theme-color); font-weight: bold; }
         
-        .sticky-header {
-            position: sticky; top: 10px; width: 100%; z-index: 90; display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px;
+        /* 虚线警告框 */
+        .dashed-box {
+            border: 1.5px dashed var(--border-dashed); border-radius: var(--radius-sm);
+            padding: 12px; text-align: center; font-size: 13px; color: #cc0000;
         }
+        .dashed-box.normal { color: var(--text-color); text-align: left; }
 
-        .search-box {
-            width: 100%; padding: 12px 40px 12px 20px; border-radius: 50px;
-            border: 1.5px solid var(--glass-border); background: var(--header-bg);
-            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-            color: var(--text-color); font-size: 14px; outline: none; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        /* 更新记录横向滑动 */
+        .update-scroll {
+            display: flex; gap: 12px; overflow-x: auto; padding-bottom: 10px;
+            scrollbar-width: none;
         }
-        .search-box::placeholder { color: var(--text-desc-color); }
-        
-        .sync-btn {
-            position: absolute; right: 15px; top: 50%; transform: translateY(-50%);
-            font-size: 16px; cursor: pointer; opacity: 0.6; transition: transform 0.3s;
+        .update-scroll::-webkit-scrollbar { display: none; }
+        .update-card {
+            min-width: 200px; flex: 1; background: var(--sys-msg-bg); border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm); padding: 15px; font-size: 12px; line-height: 1.8;
         }
-        .sync-btn:hover { opacity: 1; transform: translateY(-50%) rotate(180deg); }
+        .update-card h4 { font-size: 13px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; margin-bottom: 8px; font-weight: normal;}
 
-        .announcement-title {
-            display: flex; justify-content: space-between; align-items: center; padding: 12px 20px;
-            background: var(--header-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-            border: 1.5px solid var(--glass-border); border-radius: 50px; cursor: pointer;
-            font-weight: 600; font-size: 14px; color: var(--text-color); box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        /* 三个按钮 */
+        .action-buttons { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;}
+        .btn-outline {
+            padding: 8px 16px; border-radius: 20px; border: 1px solid var(--border-color);
+            background: transparent; color: var(--text-color); font-size: 13px; cursor: pointer;
+            transition: all 0.2s;
         }
-        .announcement-title .arrow { font-size: 14px; transition: transform 0.3s; }
-        .announcement-title.active .arrow { transform: rotate(180deg); }
-        
-        .announcement-content {
-            display: none; padding: 15px 20px; background: var(--header-bg);
-            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-            border: 1.5px solid var(--glass-border); border-radius: 20px; font-size: 13px;
-            line-height: 1.6; color: var(--text-color); box-shadow: 0 4px 12px rgba(0,0,0,0.1); white-space: pre-wrap;
-        }
-        .announcement-content.show { display: block; animation: fadeInDown 0.3s ease forwards; }
+        .btn-outline:hover { background: var(--border-color); }
 
-        .fixed-link-container {
-            width: 100%;
-            margin-bottom: 20px;
-            animation: fadeInDown 0.5s ease forwards;
+        /* 搜索栏 */
+        .search-wrapper { position: relative; }
+        .search-input {
+            width: 100%; padding: 15px 20px; border-radius: var(--radius-main);
+            border: 1px solid var(--border-color); background: var(--sys-msg-bg);
+            color: var(--text-color); font-size: 14px; outline: none;
         }
-        .fixed-link-card {
-            display: flex; align-items: center; padding: 15px 20px;
-            background: linear-gradient(to right, rgba(255, 215, 0, 0.15), rgba(255, 215, 0, 0.05));
-            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-            border: 1.5px solid rgba(255, 215, 0, 0.5); border-radius: 50px; 
-            text-decoration: none; color: var(--text-color);
-            transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(255, 215, 0, 0.1);
-        }
-        .fixed-link-card:hover {
-            background: linear-gradient(to right, rgba(255, 215, 0, 0.3), rgba(255, 215, 0, 0.1));
-            transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255, 215, 0, 0.2);
-        }
-        .fixed-link-card .icon-box { background: rgba(255, 255, 255, 0.8); font-size: 22px; }
-        .fixed-link-card .link-name { color: #d4af37; font-weight: bold; text-shadow: 0 1px 1px rgba(255,255,255,0.5); }
-        body.dark-mode .fixed-link-card .link-name { color: #ffd700; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+        .search-hint { font-size: 12px; color: #999; margin-top: 5px; margin-left: 5px;}
 
-        .category-group { width: 100%; margin-bottom: 20px; }
-        .category-title {
-            display: flex; justify-content: center; align-items: center; color: var(--category-text);
-            font-size: 16px; font-weight: bold; margin-bottom: 12px; cursor: pointer;
-            text-shadow: var(--category-shadow); user-select: none;
+        /* 分组标签横向滚动 */
+        .category-scroll {
+            display: flex; gap: 10px; overflow-x: auto; padding: 5px 0;
+            scrollbar-width: none;
         }
-        .category-title .arrow { font-size: 12px; margin-left: 8px; transition: transform 0.3s ease; }
-        .category-title.collapsed .arrow { transform: rotate(-90deg); }
+        .category-scroll::-webkit-scrollbar { display: none; }
+        .category-btn {
+            padding: 8px 16px; background: var(--sys-msg-bg); color: var(--text-color);
+            border: 1px solid var(--border-color); border-radius: 20px;
+            font-size: 13px; white-space: nowrap; cursor: pointer; transition: 0.2s;
+        }
+        .category-btn.active { background: var(--theme-color); color: #fff; border-color: var(--theme-color); }
 
-        .link-list { list-style: none; width: 100%; display: flex; flex-direction: column; gap: 12px; }
-        .link-list.hidden { display: none; }
-
+        /* 列表容器 */
+        .link-list { display: flex; flex-direction: column; gap: 12px; }
         .link-item {
-            position: relative; width: 100%; opacity: 0;
-            animation: simpleFadeInUp 0.4s ease forwards;
+            border: 1px solid var(--border-color); border-radius: var(--radius-main);
+            background: var(--bubble-bg); overflow: hidden; transition: 0.3s;
         }
+        .link-item.expanded { border-color: var(--theme-color); }
         
-        .link-item a {
-            display: flex; align-items: center; padding: 15px 40px 15px 15px;
-            background: linear-gradient(to right, var(--glass-bg), rgba(255, 255, 255, 0.2));
-            backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
-            border: 1.5px solid var(--glass-border); border-radius: 50px; 
-            text-decoration: none; color: var(--text-color);
-            transition: background 0.2s, transform 0.2s; box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            will-change: transform;
+        .item-header {
+            padding: 15px 20px; display: flex; justify-content: space-between; align-items: center;
+            cursor: pointer;
         }
-        .link-item a:hover { background: var(--glass-bg-hover); transform: translateY(-2px); }
-        body.dark-mode .link-item a { background: linear-gradient(to right, var(--glass-bg), rgba(30, 30, 40, 0.3)); }
-
-        /* 避雷警告卡片样式 (供用户选择是否隐藏) */
-        .link-item.warned a {
-            border-color: rgba(255, 71, 87, 0.5);
-            background: linear-gradient(to right, rgba(255, 71, 87, 0.1), rgba(255, 255, 255, 0.1));
+        .item-title { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px;}
+        .item-desc { font-size: 13px; color: #888; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+        
+        /* 展开的详情 */
+        .item-detail {
+            display: none; padding: 0 20px 20px 20px; border-top: 1px dashed var(--border-color);
+            margin-top: 10px; padding-top: 15px;
         }
-        .warn-badge {
-            font-size: 11px; background: #ff4757; color: white; padding: 2px 6px; 
-            border-radius: 4px; margin-left: 5px; vertical-align: middle;
+        .link-item.expanded .item-detail { display: block; }
+        
+        .detail-row { font-size: 13px; margin-bottom: 10px; line-height: 1.5; display: flex;}
+        .detail-label { width: 80px; color: #888; flex-shrink: 0;}
+        
+        .btn-group { display: flex; gap: 10px; margin-top: 15px;}
+        .btn-main {
+            flex: 1; padding: 12px; border-radius: var(--radius-sm); text-align: center;
+            font-size: 14px; font-weight: 600; cursor: pointer; border: none;
+            text-decoration: none; display: flex; justify-content: center; align-items: center; gap: 5px;
+        }
+        .btn-visit { background: var(--theme-color); color: #fff; }
+        .btn-copy { background: var(--border-color); color: var(--text-color); }
+
+        /* 浮动菜单 */
+        .float-controls { position: fixed; bottom: 30px; right: 20px; display: flex; flex-direction: column; gap: 12px; z-index: 100; }
+        .float-btn {
+            width: 50px; height: 50px; border-radius: 50%; background: var(--card-bg);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); border: 1px solid var(--border-color);
+            display: flex; justify-content: center; align-items: center; font-size: 22px; cursor: pointer;
         }
 
-        .icon-box {
-            width: 45px; height: 45px; min-width: 45px; border-radius: 50%;
-            background: rgba(255, 255, 255, 0.6); display: flex; justify-content: center; align-items: center;
-            margin-right: 15px; font-size: 24px; overflow: hidden;
-        }
-        body.dark-mode .icon-box { background: rgba(255, 255, 255, 0.2); }
-        .icon-box img { width: 100%; height: 100%; object-fit: cover; }
-
-        .text-box { flex-grow: 1; display: flex; flex-direction: column; text-align: center; padding: 0 5px; }
-        .link-name { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
-        .link-desc { font-size: 13px; color: var(--text-desc-color); line-height: 1.4; }
-
-        .fav-btn {
-            position: absolute; right: 15px; top: 50%; transform: translateY(-50%);
-            font-size: 20px; color: rgba(150, 150, 150, 0.6); cursor: pointer; z-index: 10; padding: 5px; transition: transform 0.2s, color 0.2s;
-        }
-        .fav-btn.active { color: #ff4757; transform: translateY(-50%) scale(1.1); }
-        .fav-btn:active { transform: translateY(-50%) scale(0.8); }
-
-        #backToTop {
-            position: fixed; bottom: 30px; right: 20px; width: 45px; height: 45px; border-radius: 50%;
-            background: var(--header-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-            border: 1.5px solid var(--glass-border); color: var(--text-color);
-            display: flex; justify-content: center; align-items: center; font-size: 20px; cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15); opacity: 0; visibility: hidden; transition: all 0.3s ease; z-index: 100;
-        }
-        #backToTop.show { opacity: 1; visibility: visible; transform: translateY(0); }
-
+        /* 弹窗通用 */
         .modal-overlay {
-            position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
-            display: none; justify-content: center; align-items: center; z-index: 200;
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.4);
+            display: none; justify-content: center; align-items: center; z-index: 200; backdrop-filter: blur(3px);
         }
-        .modal-overlay.show { display: flex; animation: fadeIn 0.2s ease; }
+        .modal-overlay.show { display: flex; }
         .modal-box {
-            width: 85%; max-width: 320px; background: var(--header-bg); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
-            border: 1.5px solid var(--glass-border); border-radius: 20px; padding: 20px; text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2); transform: translateY(-20px); animation: slideUp 0.3s forwards;
+            background: var(--card-bg); width: 90%; max-width: 420px; max-height: 85vh; overflow-y: auto;
+            padding: 25px; border-radius: var(--radius-main); display: flex; flex-direction: column; gap: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 1px solid var(--border-color);
         }
-        .modal-box h3 { font-size: 16px; color: var(--text-color); margin-bottom: 15px; }
-        
-        .slider-group { text-align: left; margin-bottom: 15px; color: var(--text-color); font-size: 13px; }
-        .slider-group label { display: block; margin-bottom: 5px; font-weight: 600;}
-        input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; height: 24px; }
-        input[type=range]::-webkit-slider-thumb {
-            -webkit-appearance: none; height: 16px; width: 16px; border-radius: 50%;
-            background: #ff4757; cursor: pointer; margin-top: -6px; box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        .modal-box h3 { font-size: 18px; margin-bottom: 5px; }
+        .input-group { display: flex; flex-direction: column; gap: 6px; }
+        .input-group label { font-size: 13px; color: var(--text-color); font-weight: 600; }
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);
+            background: var(--sys-msg-bg); color: var(--text-color); font-size: 14px; outline: none; font-family: var(--font-family);
         }
-        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; cursor: pointer; background: rgba(255,255,255,0.4); border-radius: 2px; }
+        .input-group textarea { resize: vertical; min-height: 60px; }
+        .input-group input:focus { border-color: var(--theme-color); }
 
-        /* 新增：开关样式 */
-        .toggle-group { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding: 10px 0; border-top: 1px solid var(--glass-border); }
-        .toggle-group span { font-size: 14px; color: var(--text-color); font-weight: 600; }
-        .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
-        .switch input { opacity: 0; width: 0; height: 0; }
-        .slider-switch { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 24px; }
-        .slider-switch:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
-        input:checked + .slider-switch { background-color: #ff4757; }
-        input:checked + .slider-switch:before { transform: translateX(20px); }
-
-        .modal-btn-group { display: flex; flex-direction: column; gap: 10px; margin-top: 15px;}
-        .modal-btn {
-            padding: 12px; border-radius: 12px; border: 1.5px solid var(--glass-border);
-            background: rgba(255,255,255,0.2); color: var(--text-color); font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+        #toast {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            background: rgba(0,0,0,0.8); color: #fff; padding: 10px 20px; border-radius: 20px;
+            font-size: 14px; z-index: 300; opacity: 0; transition: opacity 0.3s; pointer-events: none;
         }
-        .modal-btn:hover { background: rgba(255,255,255,0.4); }
-
-        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        @keyframes slideUp { to { transform: translateY(0); } }
-        @keyframes simpleFadeInUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        #toast.show { opacity: 1; }
     </style>
 </head>
 <body>
@@ -261,189 +217,330 @@
 <div id="bg-layer"></div>
 <canvas id="fx-canvas"></canvas>
 
-<div class="top-controls">
-    <div class="control-btn" id="bgToggle" title="调节壁纸">⚙️</div>
-    <div class="control-btn" id="themeToggle" title="切换日夜模式">🌙</div>
+<div class="paper-container">
+    <!-- 标题栏 -->
+    <div class="header-top">
+        <div class="header-title">api合集</div>
+        <button class="theme-btn" id="btnTheme">☀️</button>
+    </div>
+
+    <!-- 公告与说明 -->
+    <div class="notice-box">
+        <div class="notice-item"><span>I</span> 帖子经常违规,可以存一下这个地址。</div>
+        <div class="notice-item"><span>II</span> 不定时更新。部分可能关注册了。</div>
+        <div class="notice-item"><span>III</span> 开注册会在这里通知。</div>
+        <div class="notice-item" style="flex-direction: column; gap: 5px;">
+            <div><span>IV</span> 地址进不去，或者进的慢。</div>
+            <div style="padding-left: 20px;">1. 试试开魔法</div>
+            <div style="padding-left: 20px;">2. 换浏览器重开</div>
+        </div>
+        
+        <div class="dashed-box">
+            ‼️ 请注意最好不要一次性充大额，尤其是刚开业小站 ‼️
+        </div>
+        <div class="dashed-box normal">
+            防走丢，已建两个地址，不需魔法/需魔法。地址1每月更新额度有限制，月末可能无法及时更新，有需要请存地址2
+        </div>
+    </div>
+
+    <!-- 更新记录横向滑动 -->
+    <div class="update-scroll">
+        <div class="update-card">
+            <h4>11.28-11.29更新</h4>
+            <ul style="list-style-type: disc; padding-left: 15px;">
+                <li>新增自定义功能</li>
+                <li>新增一键复制功能</li>
+                <li>优化界面布局</li>
+            </ul>
+        </div>
+        <div class="update-card">
+            <h4>11.27更新</h4>
+            <ul style="list-style-type: disc; padding-left: 15px;">
+                <li>修复部分错别字</li>
+                <li>更新部分站点链接</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 操作按钮 -->
+    <div class="action-buttons">
+        <button class="btn-outline">补空回说明</button>
+        <button class="btn-outline">长期活动汇总</button>
+        <button class="btn-outline" id="btnCustomAdd">自定义站点</button>
+    </div>
+
+    <!-- 搜索框 -->
+    <div>
+        <div class="search-wrapper">
+            <input type="text" id="searchInput" class="search-input" placeholder="输入站点名称进行搜索">
+        </div>
+        <div class="search-hint">输入关键词后会自动筛选对应站点。</div>
+    </div>
+
+    <!-- 分组标签 -->
+    <div class="category-scroll" id="categoryScroll"></div>
+
+    <!-- 列表 -->
+    <div class="link-list" id="linkList"></div>
 </div>
 
-<div class="modal-overlay" id="bgModal">
+<!-- 右侧浮窗 -->
+<div class="float-controls">
+    <div class="float-btn" id="openSettings">⚙️</div>
+</div>
+
+<!-- 设置面板 -->
+<div class="control-panel" id="settingsPanel" style="position: fixed; bottom: 90px; right: 20px; width: 260px; background: var(--card-bg); border-radius: var(--radius-main); box-shadow: 0 10px 30px rgba(0,0,0,0.2); border: 1px solid var(--border-color); padding: 15px; display: none; flex-direction: column; gap: 12px; z-index: 99; backdrop-filter: blur(10px);">
+    <div class="panel-title" style="font-size: 14px; font-weight: bold; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">个性化设置</div>
+    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px;">
+        <span>屏幕特效</span>
+        <select id="fxSelect" style="padding: 5px; border-radius: 4px; border: 1px solid var(--border-color); background: var(--sys-msg-bg); color: var(--text-color);">
+            <option value="none">无特效</option>
+            <option value="snow">飘雪 ❄️</option>
+            <option value="rain">下雨 🌧️</option>
+            <option value="heart">冒爱心 💖</option>
+            <option value="sakura">樱花 🌸</option>
+        </select>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px;">
+        <span>边框形状</span>
+        <button class="btn-outline" id="btnShape">圆角</button>
+    </div>
+</div>
+
+<!-- 自定义添加站点弹窗 -->
+<div class="modal-overlay" id="customAddModal">
     <div class="modal-box">
-        <h3>⚙️ 壁纸与偏好设置</h3>
-        <div class="slider-group">
-            <label>背景模糊度: <span id="blurVal">0</span>px</label>
-            <input type="range" id="blurSlider" min="0" max="15" value="0" step="1">
-        </div>
-        <div class="slider-group">
-            <label>背景亮度: <span id="brightVal">100</span>%</label>
-            <input type="range" id="brightSlider" min="20" max="100" value="100" step="10">
+        <h3>自定义添加站点</h3>
+        
+        <div class="input-group">
+            <label>分组</label>
+            <select id="addCategory"></select>
         </div>
         
-        <!-- 新增：过滤避雷开关 -->
-        <div class="toggle-group">
-            <span>🛡️ 隐藏警示/避雷站点</span>
-            <label class="switch">
-                <input type="checkbox" id="hideWarnToggle">
-                <span class="slider-switch"></span>
-            </label>
+        <div class="input-group">
+            <label>站点名称</label>
+            <input type="text" id="addName" placeholder="例如：某某 API">
+        </div>
+        
+        <div class="input-group">
+            <label>跳转链接</label>
+            <input type="url" id="addUrl" placeholder="https://example.com/">
+        </div>
+        
+        <div class="input-group">
+            <label>URL 接口地址 (选填)</label>
+            <input type="url" id="addApi" placeholder="https://example.com/v1">
+        </div>
+        
+        <div class="input-group">
+            <label>模型标记 (选填)</label>
+            <input type="text" id="addModels" placeholder="ds,glm">
+        </div>
+        
+        <div class="input-group">
+            <label>备注 (选填)</label>
+            <textarea id="addRemark" placeholder="写下一些关于该站点的说明..."></textarea>
         </div>
 
-        <div class="modal-btn-group">
-            <button class="modal-btn" id="uploadBtn">📁 上传自定义图片</button>
-            <button class="modal-btn" id="resetBgBtn">🔄 恢复默认壁纸</button>
-            <button class="modal-btn" id="cancelBtn" style="border:none; background:transparent;">完成</button>
+        <div style="display: flex; gap: 10px; margin-top: 10px;">
+            <button class="btn-main btn-copy" id="cancelAdd">取消</button>
+            <button class="btn-main btn-visit" id="saveAdd">保存</button>
         </div>
     </div>
 </div>
-<input type="file" id="bgFileInput" accept="image/*" style="display: none;">
 
-<div class="container">
-    <div class="header-avatar" id="avatar">
-        <img src="img/mmexport1793734398403.jpg" alt="头像">
-    </div>
-    <h1>api站点合集</h1>
-    <div class="subtitle" id="typewriter"></div>
-
-    <div class="sticky-header">
-        <div style="position: relative;">
-            <input type="text" id="searchInput" class="search-box" placeholder="🔍 搜索站点名称或介绍...">
-            <span class="sync-btn" id="syncBtn" title="强制同步最新数据">🔄</span>
-        </div>
-        
-        <div class="announcement-title" id="announcementBtn">
-            <span>📢 站点公告</span>
-            <span class="arrow">▼</span>
-        </div>
-        <div class="announcement-content" id="announcementContent">
-            欢迎来到 API 站点合集！<br>
-            本页面所有内容均来自本人收集，试吃或签到有可能不准确，以实际情况为准。<br>
-            如有问题或需要更新链接，请联系本人。<br>
-            有的站点服务器在海外，需要开梯子，有需求可从下方注册。<br>
-            新增避雷功能，点开设置避雷功能可隐藏部分瓜站</br>
-            新增收藏功能，点击链接右侧空心按钮即可收藏站点，在我的收藏置顶分组插件。<br>
-            11.28新增：荔枝，大胃王，ccccc，良心，foxapi
-        </div>
-    </div>
-
-    <div class="fixed-link-container">
-        <a href="https://gw-2.smjc2.com/#/register?code=0hNRTWFS" target="_blank" rel="noopener noreferrer" class="fixed-link-card">
-            <div class="icon-box">✈️</div>
-            <div class="text-box">
-                <span class="link-name">三毛机场</span>
-                <span class="link-desc">（稳定高速，点击直达）</span>
-            </div>
-        </a>
-    </div>
-
-    <div id="mainContainer">
-        <div class="loading" style="color:#fff; text-align:center;">加载中...</div>
-    </div>
-</div>
-
-<div id="backToTop">↑</div>
+<div id="toast"></div>
 
 <script>
-    // ================= 1. 基础逻辑 =================
+    // ================= 基础状态 =================
+    let originalData = [];
+    let allData = [];
+    let customData = JSON.parse(localStorage.getItem('custom_sites') || '[]');
+    let favorites = JSON.parse(localStorage.getItem('fav_links') || '[]');
+    let currentCategory = '';
+    let fxType = localStorage.getItem('fx_type') || 'none';
+    let isHideWarn = localStorage.getItem('hide_warn') === 'true';
+    
     const body = document.body;
-    const themeToggle = document.getElementById('themeToggle');
-    const blurSlider = document.getElementById('blurSlider');
-    const brightSlider = document.getElementById('brightSlider');
-    const bgModal = document.getElementById('bgModal');
-    const bgLayer = document.getElementById('bg-layer');
-    const hideWarnToggle = document.getElementById('hideWarnToggle');
+    const linkList = document.getElementById('linkList');
+    const categoryScroll = document.getElementById('categoryScroll');
+    const toast = document.getElementById('toast');
 
-    const savedTheme = localStorage.getItem('theme');
-    const savedBg = localStorage.getItem('custom_bg');
-    const savedBlur = localStorage.getItem('bg_blur') || '0';
-    const savedBright = localStorage.getItem('bg_bright') || '100';
-    const hideWarn = localStorage.getItem('hide_warn') === 'true';
-
-    if (savedTheme === 'dark') { body.classList.add('dark-mode'); themeToggle.textContent = '☀️'; }
-    if (savedBg) { bgLayer.style.backgroundImage = `url('${savedBg}')`; }
-    blurSlider.value = savedBlur; document.getElementById('blurVal').textContent = savedBlur;
-    brightSlider.value = savedBright; document.getElementById('brightVal').textContent = savedBright;
-    body.style.setProperty('--bg-blur', savedBlur + 'px');
-    body.style.setProperty('--bg-brightness', savedBright + '%');
-    hideWarnToggle.checked = hideWarn; // 初始化开关状态
-
-    let sliderTimer;
-    function updateFilter(type, val) {
-        clearTimeout(sliderTimer);
-        sliderTimer = setTimeout(() => {
-            body.style.setProperty(type === 'blur' ? '--bg-blur' : '--bg-brightness', val + (type === 'blur' ? 'px' : '%'));
-            localStorage.setItem(type === 'blur' ? 'bg_blur' : 'bg_bright', val);
-        }, 50);
-    }
-
-    blurSlider.addEventListener('input', e => { document.getElementById('blurVal').textContent = e.target.value; updateFilter('blur', e.target.value); });
-    brightSlider.addEventListener('input', e => { document.getElementById('brightVal').textContent = e.target.value; updateFilter('bright', e.target.value); });
-
-    // 监听过滤开关
-    hideWarnToggle.addEventListener('change', (e) => {
-        localStorage.setItem('hide_warn', e.target.checked);
-        renderData(originalData); // 重新渲染
-    });
-
-    themeToggle.addEventListener('click', () => {
+    // 初始化设置
+    if (localStorage.getItem('theme') === 'dark') { body.classList.add('dark-mode'); document.getElementById('btnTheme').textContent = '🌙'; }
+    document.getElementById('btnTheme').onclick = () => {
         body.classList.toggle('dark-mode');
         const isDark = body.classList.contains('dark-mode');
-        themeToggle.textContent = isDark ? '☀️' : '🌙';
+        document.getElementById('btnTheme').textContent = isDark ? '🌙' : '☀️';
         localStorage.setItem('theme', isDark ? 'dark' : 'light');
-        initFX();
-    });
+    };
 
-    document.getElementById('bgToggle').addEventListener('click', () => bgModal.classList.add('show'));
-    document.getElementById('cancelBtn').addEventListener('click', () => bgModal.classList.remove('show'));
-    document.getElementById('uploadBtn').addEventListener('click', () => document.getElementById('bgFileInput').click());
-    
-    document.getElementById('bgFileInput').addEventListener('change', function(e) {
-        const file = e.target.files[0];
-        if (!file) return;
-        if (file.size > 3 * 1024 * 1024) return alert("图片过大，请压缩至3MB以内~");
-        const reader = new FileReader();
-        reader.onload = function(event) {
-            const base64 = event.target.result;
-            try {
-                localStorage.setItem('custom_bg', base64);
-                bgLayer.style.backgroundImage = `url('${base64}')`;
-                bgModal.classList.remove('show');
-            } catch (error) { alert("存储空间不足，请换张小点的图~"); }
-        };
-        reader.readAsDataURL(file);
-    });
+    if (localStorage.getItem('shape') === 'square') { body.classList.add('square-mode'); document.getElementById('btnShape').textContent = '方形'; }
+    document.getElementById('btnShape').onclick = function() {
+        body.classList.toggle('square-mode');
+        const isSq = body.classList.contains('square-mode');
+        this.textContent = isSq ? '方形' : '圆角';
+        localStorage.setItem('shape', isSq ? 'square' : 'round');
+    };
 
-    document.getElementById('resetBgBtn').addEventListener('click', () => {
-        localStorage.removeItem('custom_bg');
-        bgLayer.style.backgroundImage = `url('img/mmexport1793733959765.jpg')`;
-        bgModal.classList.remove('show');
-    });
+    document.getElementById('openSettings').onclick = () => {
+        const panel = document.getElementById('settingsPanel');
+        panel.style.display = panel.style.display === 'flex' ? 'none' : 'flex';
+    };
 
-    // ================= 2. 打字机 =================
-    const texts = ["各种站点持续更新中~", "上车需谨慎，测试有风险哦~", "点击头像有惊喜哟 (๑•̀ㅂ•́)و✧"];
-    let typeIdx = 0, charIdx = 0, isDeleting = false;
-    const typeEl = document.getElementById('typewriter');
-    
-    function type() {
-        const current = texts[typeIdx];
-        if (isDeleting) { typeEl.textContent = current.substring(0, charIdx - 1); charIdx--; }
-        else { typeEl.textContent = current.substring(0, charIdx + 1); charIdx++; }
-        
-        let speed = isDeleting ? 40 : 120;
-        if (!isDeleting && charIdx === current.length) { speed = 2000; isDeleting = true; }
-        else if (isDeleting && charIdx === 0) { isDeleting = false; typeIdx = (typeIdx + 1) % texts.length; speed = 500; }
-        setTimeout(type, speed);
+    function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2000);
     }
-    setTimeout(type, 1000);
 
-    // ================= 3. Canvas 特效 =================
-    const canvas = document.getElementById('fx-canvas');
-    const ctx = canvas.getContext('2d', { alpha: true });
-    let particles = [];
-    let isDarkMode = body.classList.contains('dark-mode');
-    let animationFrameId;
-    let isPageVisible = true;
+    // ================= 数据加载 =================
+    fetch('links.json?t=' + new Date().getTime())
+        .then(res => res.json())
+        .then(data => {
+            originalData = data;
+            allData = [...originalData, ...customData];
+            updateCategories();
+            initFX();
+        }).catch(err => showToast("数据加载失败"));
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function updateCategories() {
+        let cats = [...new Set(allData.map(item => item.category))];
+        if (favorites.length > 0) cats.unshift('⭐️ 我的收藏');
+        if (!cats.includes(currentCategory)) currentCategory = cats[0] || '';
+        
+        const sel = document.getElementById('addCategory');
+        sel.innerHTML = cats.filter(c => c !== '⭐️ 我的收藏').map(c => `<option value="${c}">${c}</option>`).join('');
+        
+        renderCategories(cats);
+    }
+
+    function renderCategories(cats) {
+        categoryScroll.innerHTML = '';
+        cats.forEach(cat => {
+            if (cat === '⭐️ 我的收藏' && favorites.length === 0) return;
+            const btn = document.createElement('div');
+            btn.className = `category-btn ${cat === currentCategory ? 'active' : ''}`;
+            btn.textContent = cat;
+            btn.onclick = () => { currentCategory = cat; renderCategories(cats); renderLinks(); };
+            categoryScroll.appendChild(btn);
+        });
+        renderLinks();
+    }
+
+    // 渲染列表
+    function renderLinks() {
+        linkList.innerHTML = '';
+        const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
+        
+        let displayData = allData.filter(item => {
+            if (isHideWarn && item.warn) return false;
+            if (currentCategory === '⭐️ 我的收藏') return favorites.includes(item.url);
+            if (item.category !== currentCategory) return false;
+            if (keyword) {
+                return item.name.toLowerCase().includes(keyword) || (item.desc && item.desc.toLowerCase().includes(keyword));
+            }
+            return true;
+        });
+
+        if (displayData.length === 0) {
+            linkList.innerHTML = '<div style="text-align:center; opacity:0.5; padding: 20px;">没有找到匹配的站点~</div>';
+            return;
+        }
+
+        displayData.forEach((item, index) => {
+            const isFav = favorites.includes(item.url);
+            const warnBadge = item.warn ? '<span style="color:#cc0000;font-size:12px;">[⚠️避雷]</span>' : '';
+            
+            const div = document.createElement('div');
+            div.className = `link-item`;
+            div.innerHTML = `
+                <div class="item-header" onclick="toggleDetail(this)">
+                    <div style="flex:1;">
+                        <div class="item-title">
+                            ${item.icon || '🔗'} ${item.name} ${warnBadge}
+                        </div>
+                        <div class="item-desc">${item.desc || '暂无描述'}</div>
+                    </div>
+                    <div class="fav-btn" style="font-size:20px; margin-left:10px; cursor:pointer;" onclick="toggleFav(event, '${item.url}')">${isFav ? '❤️' : '♡'}</div>
+                </div>
+                <div class="item-detail">
+                    ${item.desc ? `<div class="detail-row"><div class="detail-label">简介</div><div style="flex:1;">${item.desc.replace(/\n/g, '<br>')}</div></div>` : ''}
+                    ${item.api ? `<div class="detail-row"><div class="detail-label">接口地址</div><div style="flex:1; word-break:break-all;">${item.api}</div></div>` : ''}
+                    ${item.models ? `<div class="detail-row"><div class="detail-label">模型标记</div><div style="flex:1;">${item.models}</div></div>` : ''}
+                    ${item.remark ? `<div class="detail-row"><div class="detail-label">备注</div><div style="flex:1; color:#cc0000;">${item.remark}</div></div>` : ''}
+                    
+                    <div class="btn-group">
+                        <button class="btn-main btn-copy" onclick="copyUrl('${item.url}')">📋 复制链接</button>
+                        <a href="${item.url}" target="_blank" class="btn-main btn-visit">🚀 一键跳转</a>
+                    </div>
+                </div>
+            `;
+            linkList.appendChild(div);
+        });
+    }
+
+    // 搜索事件
+    document.getElementById('searchInput').addEventListener('input', renderLinks);
+
+    window.toggleDetail = function(header) {
+        const item = header.parentElement;
+        document.querySelectorAll('.link-item').forEach(b => { if (b !== item) b.classList.remove('expanded'); });
+        item.classList.toggle('expanded');
+    };
+
+    // 核心功能：一键复制
+    window.copyUrl = function(url) {
+        navigator.clipboard.writeText(url).then(() => showToast('✅ 链接已复制')).catch(() => showToast('❌ 复制失败'));
+    };
+
+    window.toggleFav = function(e, url) {
+        e.stopPropagation();
+        if (favorites.includes(url)) favorites = favorites.filter(u => u !== url);
+        else favorites.push(url);
+        localStorage.setItem('fav_links', JSON.stringify(favorites));
+        updateCategories();
+    };
+
+    // ================= 自定义添加功能 =================
+    document.getElementById('btnCustomAdd').onclick = () => document.getElementById('customAddModal').classList.add('show');
+    document.getElementById('cancelAdd').onclick = () => document.getElementById('customAddModal').classList.remove('show');
     
+    document.getElementById('saveAdd').onclick = () => {
+        const cat = document.getElementById('addCategory').value;
+        const name = document.getElementById('addName').value.trim();
+        const url = document.getElementById('addUrl').value.trim();
+        const api = document.getElementById('addApi').value.trim();
+        const models = document.getElementById('addModels').value.trim();
+        const remark = document.getElementById('addRemark').value.trim();
+        
+        if (!name || !url) return showToast('名称和跳转链接不能为空！');
+        
+        const newSite = { category: cat, name, url, api, models, remark, desc: '用户自定义添加', icon: '🌟' };
+        customData.push(newSite);
+        localStorage.setItem('custom_sites', JSON.stringify(customData));
+        
+        allData = [...originalData, ...customData];
+        updateCategories();
+        document.getElementById('customAddModal').classList.remove('show');
+        showToast('✅ 添加成功！');
+        
+        // 清空表单
+        document.getElementById('addName').value = '';
+        document.getElementById('addUrl').value = '';
+        document.getElementById('addApi').value = '';
+        document.getElementById('addModels').value = '';
+        document.getElementById('addRemark').value = '';
+    };
+
+    // ================= 特效 =================
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animId;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
     function resizeCanvas() {
         canvas.width = window.innerWidth * dpr;
         canvas.height = window.innerHeight * dpr;
@@ -452,239 +549,57 @@
         canvas.style.height = window.innerHeight + 'px';
     }
     window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
 
-    class Particle {
-        constructor() {
+    class FX {
+        constructor(type) {
+            this.type = type;
             this.x = Math.random() * window.innerWidth;
             this.y = Math.random() * window.innerHeight - window.innerHeight;
-            this.size = Math.random() * 2.5 + 1;
-            this.speedY = Math.random() * 1 + 0.5;
-            this.speedX = Math.random() * 0.4 - 0.2;
-            this.opacity = Math.random() * 0.5 + 0.3;
+            this.size = Math.random() * 8 + 4;
+            this.speedY = Math.random() * 1.5 + 1;
+            this.speedX = Math.random() * 1 - 0.5;
+            this.opacity = Math.random() * 0.6 + 0.4;
         }
         update() {
             this.y += this.speedY;
             this.x += this.speedX;
-            if (this.y > window.innerHeight) { this.y = -10; this.x = Math.random() * window.innerWidth; }
+            if (this.y > window.innerHeight + 50) { this.y = -50; this.x = Math.random() * window.innerWidth; }
         }
         draw() {
-            ctx.beginPath();
-            if (isDarkMode) {
-                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
-                ctx.arc(this.x, this.y, this.size * 0.6, 0, Math.PI * 2);
-            } else {
-                ctx.fillStyle = `rgba(255, 182, 193, ${this.opacity})`;
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-            }
-            ctx.fill();
+            ctx.save(); ctx.translate(this.x, this.y); ctx.globalAlpha = this.opacity;
+            if (this.type === 'snow') { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, this.size/2, 0, Math.PI*2); ctx.fill(); }
+            else if (this.type === 'rain') { ctx.strokeStyle = 'rgba(150, 200, 255, 0.7)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-this.speedX * 5, 15); ctx.stroke(); }
+            else if (this.type === 'heart') { ctx.fillStyle = '#ff4757'; ctx.font = `${this.size * 2}px Arial`; ctx.fillText('❤', 0, 0); }
+            else if (this.type === 'sakura') { ctx.fillStyle = '#ffb7c5'; ctx.font = `${this.size * 2}px Arial`; ctx.fillText('🌸', 0, 0); }
+            ctx.restore();
         }
     }
 
     function initFX() {
-        isDarkMode = body.classList.contains('dark-mode');
+        resizeCanvas();
+        document.getElementById('fxSelect').value = fxType;
         particles = [];
-        const count = isDarkMode ? 40 : 20; 
-        for (let i = 0; i < count; i++) particles.push(new Particle());
+        if (fxType !== 'none') {
+            const count = fxType === 'rain' ? 80 : 30;
+            for (let i = 0; i < count; i++) particles.push(new FX(fxType));
+            if (!animId) animate();
+        } else {
+            cancelAnimationFrame(animId); animId = null; ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        }
     }
 
-    let lastTime = 0;
-    function animate(time) {
-        if (!isPageVisible) return;
-        animationFrameId = requestAnimationFrame(animate);
-        if (time - lastTime < 33) return;
-        lastTime = time;
+    function animate() {
         ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
         particles.forEach(p => { p.update(); p.draw(); });
+        animId = requestAnimationFrame(animate);
     }
 
-    initFX();
-    animate();
+    document.getElementById('fxSelect').onchange = (e) => {
+        fxType = e.target.value;
+        localStorage.setItem('fx_type', fxType);
+        initFX();
+    };
 
-    document.addEventListener("visibilitychange", () => {
-        isPageVisible = !document.hidden;
-        if (isPageVisible) { lastTime = 0; animate(); } 
-        else { cancelAnimationFrame(animationFrameId); }
-    });
-
-    let clickCount = 0;
-    document.getElementById('avatar').addEventListener('click', () => {
-        clickCount++;
-        if (clickCount === 5) {
-            for(let i=0; i<20; i++) {
-                const p = new Particle();
-                p.y = window.innerHeight / 2; p.x = window.innerWidth / 2;
-                p.speedY = (Math.random() - 0.5) * 8; p.speedX = (Math.random() - 0.5) * 8;
-                particles.push(p);
-            }
-            setTimeout(() => initFX(), 3000);
-            clickCount = 0;
-        }
-    });
-
-    // ================= 4. 回到顶部与数据加载 =================
-    const backToTopBtn = document.getElementById('backToTop');
-    let scrollTimeout;
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 300) backToTopBtn.classList.add('show');
-        else backToTopBtn.classList.remove('show');
-
-        clearTimeout(scrollTimeout);
-        scrollTimeout = setTimeout(() => localStorage.setItem('scroll_pos', window.scrollY), 200);
-    }, { passive: true });
-
-    backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-    let originalData = [];
-    let favorites = JSON.parse(localStorage.getItem('fav_links') || '[]');
-
-    document.getElementById('syncBtn').addEventListener('click', function() {
-        this.style.transform = 'translateY(-50%) rotate(360deg)';
-        setTimeout(() => window.location.reload(true), 300);
-    });
-
-    function loadData() {
-        fetch('links.json?t=' + new Date().getTime())
-            .then(res => res.json())
-            .then(data => {
-                originalData = data;
-                renderData(originalData);
-                setupAnnouncement();
-                
-                const savedScroll = localStorage.getItem('scroll_pos');
-                if (savedScroll && !sessionStorage.getItem('scrolled')) {
-                    setTimeout(() => {
-                        window.scrollTo({ top: parseInt(savedScroll), behavior: 'instant' });
-                        sessionStorage.setItem('scrolled', 'true');
-                    }, 100);
-                }
-            })
-            .catch(err => {
-                document.getElementById('mainContainer').innerHTML = '<div class="loading">数据加载失败</div>';
-            });
-    }
-    loadData();
-
-    function renderData(dataToRender) {
-        const container = document.getElementById('mainContainer');
-        container.innerHTML = ''; 
-        
-        // 过滤隐藏的避雷站点
-        const isHideWarn = hideWarnToggle.checked;
-        let filteredData = [...dataToRender];
-        if (isHideWarn) {
-            filteredData = filteredData.filter(item => !item.warn);
-        }
-
-        if (filteredData.length === 0) { 
-            container.innerHTML = '<div class="loading" style="color:#fff;">没有找到匹配的链接~</div>'; 
-            return; 
-        }
-
-        const isSearching = document.getElementById('searchInput').value.trim() !== '';
-        let finalRenderData = [...filteredData];
-
-        if (!isSearching) {
-            const favItems = originalData.filter(item => favorites.includes(item.url) && (!isHideWarn || !item.warn));
-            if (favItems.length > 0) {
-                finalRenderData = [...favItems.map(item => ({...item, category: '⭐️ 我的收藏'})), ...finalRenderData];
-            }
-        }
-
-        const groupedData = {};
-        finalRenderData.forEach(item => {
-            const cat = item.category || '未分类';
-            if (!groupedData[cat]) groupedData[cat] = [];
-            groupedData[cat].push(item);
-        });
-
-        let globalIndex = 0;
-
-        for (const category in groupedData) {
-            const groupDiv = document.createElement('div');
-            groupDiv.className = 'category-group';
-
-            const isDefaultExpanded = isSearching || (category === '最新加入' || category === '小r优选' || category === '⭐️ 我的收藏');
-            
-            const titleDiv = document.createElement('div');
-            titleDiv.className = isDefaultExpanded ? 'category-title' : 'category-title collapsed';
-            titleDiv.innerHTML = `<span>${category}</span><span class="arrow">▼</span>`;
-            
-            const ul = document.createElement('ul');
-            ul.className = isDefaultExpanded ? 'link-list' : 'link-list hidden'; 
-            groupDiv.style.marginBottom = isDefaultExpanded ? '20px' : '10px';
-
-            titleDiv.onclick = function() {
-                ul.classList.toggle('hidden');
-                titleDiv.classList.toggle('collapsed');
-                groupDiv.style.marginBottom = ul.classList.contains('hidden') ? '10px' : '20px';
-            };
-
-            groupedData[category].forEach(item => {
-                const li = document.createElement('li');
-                li.className = 'link-item';
-                if (item.warn) li.classList.add('warned'); // 如果是避雷站点，给卡片加个特殊样式
-                li.style.animationDelay = `${globalIndex * 0.02}s`;
-                globalIndex++;
-
-                const formattedDesc = item.desc.replace(/\n/g, '<br>');
-                let iconHtml = item.icon && item.icon.startsWith('http') ? `<img src="${item.icon}" alt="icon" loading="lazy">` : (item.icon || '🔗');
-                const isFav = favorites.includes(item.url);
-                
-                // 如果带有 warn 标记，在名字后面显示一个红色的警告标签
-                const warnBadge = item.warn ? '<span class="warn-badge">⚠️ 避雷</span>' : '';
-
-                li.innerHTML = `
-                    <a href="${item.url}" target="_blank" rel="noopener noreferrer">
-                        <div class="icon-box">${iconHtml}</div>
-                        <div class="text-box">
-                            <span class="link-name">${item.name} ${warnBadge}</span>
-                            <span class="link-desc">${formattedDesc}</span>
-                        </div>
-                    </a>
-                    <div class="fav-btn ${isFav ? 'active' : ''}" data-url="${item.url}">${isFav ? '❤️' : '♡'}</div>
-                `;
-                ul.appendChild(li);
-            });
-
-            groupDiv.appendChild(titleDiv);
-            groupDiv.appendChild(ul);
-            container.appendChild(groupDiv);
-        }
-
-        document.querySelectorAll('.fav-btn').forEach(btn => {
-            btn.onclick = function(e) {
-                e.preventDefault(); 
-                const url = this.getAttribute('data-url');
-                if (favorites.includes(url)) {
-                    favorites = favorites.filter(u => u !== url);
-                    this.classList.remove('active'); this.textContent = '♡';
-                } else {
-                    favorites.push(url); this.classList.add('active'); this.textContent = '❤️';
-                }
-                localStorage.setItem('fav_links', JSON.stringify(favorites));
-                if (document.getElementById('searchInput').value.trim() === '') renderData(originalData);
-            };
-        });
-    }
-
-    const searchInput = document.getElementById('searchInput');
-    searchInput.addEventListener('input', function() {
-        const keyword = this.value.toLowerCase().trim();
-        const filteredData = originalData.filter(item => 
-            item.name.toLowerCase().includes(keyword) || (item.desc && item.desc.toLowerCase().includes(keyword))
-        );
-        renderData(filteredData);
-    });
-
-    function setupAnnouncement() {
-        const annBtn = document.getElementById('announcementBtn');
-        const annContent = document.getElementById('announcementContent');
-        annBtn.onclick = function() {
-            annContent.classList.toggle('show');
-            annBtn.classList.toggle('active');
-        };
-    }
 </script>
 </body>
 </html>
