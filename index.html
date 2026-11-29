@@ -120,7 +120,6 @@
         .detail-val { flex: 1; font-weight: 500; word-break: break-all; }
         .detail-val.remark { color: #d6929e; }
 
-        /* 功能按钮区 */
         .api-btn-container { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
         .api-copy-btn { 
             background: rgba(var(--glass-rgb), 0.5); border: 1px solid var(--theme-color); 
@@ -197,7 +196,6 @@
         }
         .input-group textarea { resize: vertical; min-height: 60px; }
 
-        /* 排序控制按钮 */
         .sort-controls { display: flex; gap: 8px; margin-top: 10px; justify-content: flex-end;}
         .sort-btn { padding: 6px 12px; background: rgba(150,150,150,0.2); border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: bold; color: var(--text-color);}
 
@@ -271,18 +269,22 @@
     <button class="btn-sm" id="btnResetTheme" style="margin-top: 10px; border-color: var(--theme-color); color: var(--theme-color);">重置所有外观</button>
 </div>
 
-<!-- 编辑/添加弹窗 -->
 <div class="modal-overlay" id="editModal">
     <div class="modal-box">
         <h3 id="modalTitle">添加自定义站点</h3>
         <div class="input-group"><label>分组</label><select id="editCategory"></select></div>
         <div class="input-group"><label>站点名称 (必填)</label><input type="text" id="editName" placeholder="例如：某某 API"></div>
-        <div class="input-group"><label>跳转链接 (必填)</label><input type="url" id="editUrl" placeholder="https://example.com/"></div>
+        
+        <!-- 核心：只有新增时才显示的输入框 -->
+        <div class="input-group" id="urlInputGroup">
+            <label>跳转链接 (必填)</label>
+            <input type="url" id="editUrl" placeholder="https://example.com/">
+        </div>
+
         <div class="input-group"><label>URL接口 (多个用英文逗号隔开)</label><input type="text" id="editApis" placeholder="https://api.com/v1, https://api2.com/v1"></div>
         <div class="input-group"><label>补空回网址 (选填)</label><input type="url" id="editFillUrl" placeholder="https://example.com/fill"></div>
         <div class="input-group"><label>简介 (选填)</label><textarea id="editDesc" placeholder="写下一些说明..."></textarea></div>
         
-        <!-- 排序与控制区 -->
         <div class="sort-controls" id="sortControls" style="display: none;">
             <div class="sort-btn" id="btnMoveUp">↑ 上移</div>
             <div class="sort-btn" id="btnMoveDown">↓ 下移</div>
@@ -301,21 +303,20 @@
 
 <script>
     // 核心数据仓库
-    let originalData = []; // 来自 links.json
-    let mergedData = [];   // 合并了修改、删除、新增后的最终列表
+    let originalData = []; 
+    let mergedData = [];   
     let currentCategory = '';
     let fxType = localStorage.getItem('fx_type') || 'none';
     let isDarkMode = localStorage.getItem('is_dark_mode') === 'true'; 
     let glassOpacity = parseInt(localStorage.getItem('glass_opacity')) || 70; 
     let searchKeyword = '';
 
-    // 本地存储的修改记录
+    // 本地存储
     let localDeleted = JSON.parse(localStorage.getItem('deleted_urls') || '[]');
-    let localModified = JSON.parse(localStorage.getItem('modified_sites') || '{}'); // key: 原始url, value: 新数据
+    let localModified = JSON.parse(localStorage.getItem('modified_sites') || '{}'); 
     let localCustom = JSON.parse(localStorage.getItem('custom_sites') || '[]');
     let localSortOrder = JSON.parse(localStorage.getItem('sort_order') || '[]');
 
-    // 当前正在编辑的站点 URL（如果是新增则为 null）
     let editingSiteUrl = null;
 
     const body = document.body;
@@ -374,7 +375,7 @@
     document.getElementById('btnGlassMode').onclick = function() { isDarkMode = !isDarkMode; applyGlass(); localStorage.setItem('is_dark_mode', isDarkMode); };
     document.getElementById('openSettings').onclick = () => document.getElementById('settingsPanel').classList.toggle('show');
 
-    // ========== 数据合并与渲染核心 ==========
+    // ========== 数据与渲染 ==========
     fetch('notice.json?t=' + new Date().getTime())
         .then(res => res.ok ? res.json() : [])
         .then(noticeData => {
@@ -397,13 +398,9 @@
     }).catch(err => showToast("数据加载失败"));
 
     function buildMergedData() {
-        // 1. 过滤被删除的
         let base = originalData.filter(item => !localDeleted.includes(item.url));
-        // 2. 应用修改
         base = base.map(item => localModified[item.url] ? { ...item, ...localModified[item.url] } : item);
-        // 3. 合并自定义
         let all = [...base, ...localCustom];
-        // 4. 排序（如果有自定义排序的话）
         if (localSortOrder.length > 0) {
             all.sort((a, b) => {
                 let idxA = localSortOrder.indexOf(a.url);
@@ -420,8 +417,6 @@
     function updateCategories() {
         let cats = [...new Set(mergedData.map(item => item.category))];
         if (!cats.includes(currentCategory)) currentCategory = cats[0] || '';
-        
-        // 更新编辑弹窗的下拉框
         const sel = document.getElementById('editCategory');
         sel.innerHTML = cats.map(c => `<option value="${c}">${c}</option>`).join('');
 
@@ -458,7 +453,6 @@
         displayData.forEach((item, index) => {
             const shortDesc = item.desc ? (item.desc.length > 15 ? item.desc.substring(0, 15) + '...' : item.desc) : '暂无描述';
             
-            // 动态生成接口按钮
             let apiBlock = '';
             if (item.apis && item.apis['国内'] && item.apis['国内'].length > 0) {
                 apiBlock = '<div class="api-btn-container">';
@@ -468,7 +462,6 @@
                 apiBlock += '</div>';
             }
 
-            // 补空回按钮
             let fillBtn = item.fill_empty_url 
                 ? `<a href="${item.fill_empty_url}" target="_blank" onclick="event.stopPropagation()" class="action-btn btn-fill">🛠️ 补空回</a>` 
                 : '';
@@ -511,7 +504,7 @@
         navigator.clipboard.writeText(text).then(() => showToast('✅ 复制成功')).catch(() => showToast('❌ 复制失败'));
     };
 
-    // ========== 编辑、删除、排序核心功能 ==========
+    // ========== 核心编辑控制 ==========
     document.getElementById('openAddModal').onclick = () => openEditModal(null);
     document.getElementById('cancelEdit').onclick = () => editModal.classList.remove('show');
 
@@ -520,20 +513,26 @@
         document.getElementById('sortControls').style.display = url ? 'flex' : 'none';
         
         if (url) {
-            // 编辑模式
+            // 编辑已有站点
             document.getElementById('modalTitle').textContent = '编辑站点信息';
+            // 核心改动：隐藏跳转链接输入框，防止恶意修改
+            document.getElementById('urlInputGroup').style.display = 'none';
+
             const site = mergedData.find(item => item.url === url);
             if (!site) return;
 
             document.getElementById('editCategory').value = site.category;
             document.getElementById('editName').value = site.name;
-            document.getElementById('editUrl').value = site.url;
+            // document.getElementById('editUrl').value = site.url; // 废弃
             document.getElementById('editApis').value = site.apis && site.apis['国内'] ? site.apis['国内'].join(', ') : '';
             document.getElementById('editFillUrl').value = site.fill_empty_url || '';
             document.getElementById('editDesc').value = site.desc || '';
         } else {
-            // 新增模式
+            // 新增站点
             document.getElementById('modalTitle').textContent = '添加自定义站点';
+            // 核心改动：新增时显示跳转链接输入框
+            document.getElementById('urlInputGroup').style.display = 'flex';
+
             document.getElementById('editCategory').value = currentCategory;
             document.getElementById('editName').value = '';
             document.getElementById('editUrl').value = '';
@@ -544,16 +543,22 @@
         editModal.classList.add('show');
     };
 
-    // 保存数据
     document.getElementById('saveEdit').onclick = () => {
         const cat = document.getElementById('editCategory').value;
         const name = document.getElementById('editName').value.trim();
-        const url = document.getElementById('editUrl').value.trim();
+        let finalUrl = editingSiteUrl; // 如果是编辑，默认取原来的URL
+        
+        // 如果是新增，才去读取输入框
+        if (!editingSiteUrl) {
+            finalUrl = document.getElementById('editUrl').value.trim();
+            if (!name || !finalUrl) return showToast('名称和跳转链接必填！');
+        } else {
+            if (!name) return showToast('名称必填！');
+        }
+
         const apisStr = document.getElementById('editApis').value.trim();
         const fillUrl = document.getElementById('editFillUrl').value.trim();
         const desc = document.getElementById('editDesc').value.trim();
-        
-        if (!name || !url) return showToast('名称和跳转链接必填！');
 
         let apisObj = null;
         if (apisStr) {
@@ -562,42 +567,33 @@
         }
 
         const siteData = {
-            category: cat, name, url, desc,
+            category: cat, name, url: finalUrl, desc,
             apis: apisObj,
             fill_empty_url: fillUrl || null
         };
 
         if (editingSiteUrl) {
-            // 修改现有
             if (localCustom.find(s => s.url === editingSiteUrl)) {
-                // 如果改的是自定义的，直接改自定义数组
                 let idx = localCustom.findIndex(s => s.url === editingSiteUrl);
-                if (url !== editingSiteUrl) {
-                    localSortOrder = localSortOrder.map(u => u === editingSiteUrl ? url : u);
-                    localStorage.setItem('sort_order', JSON.stringify(localSortOrder));
-                }
                 localCustom[idx] = { ...localCustom[idx], ...siteData };
                 localStorage.setItem('custom_sites', JSON.stringify(localCustom));
             } else {
-                // 如果改的是原版链接，存入 modified_sites
                 localModified[editingSiteUrl] = siteData;
                 localStorage.setItem('modified_sites', JSON.stringify(localModified));
             }
         } else {
-            // 全新添加
             siteData.icon = '🌟';
             siteData.isCustom = true;
             localCustom.push(siteData);
             localStorage.setItem('custom_sites', JSON.stringify(localCustom));
-            // 新加的排在最前
-            localSortOrder.unshift(url);
+            localSortOrder.unshift(finalUrl);
             localStorage.setItem('sort_order', JSON.stringify(localSortOrder));
         }
 
         finishSave();
     };
 
-    // 删除数据
+    // 删除
     document.getElementById('btnDeleteSite').onclick = () => {
         if (!confirm('确定要删除这个站点吗？')) return;
         if (localCustom.find(s => s.url === editingSiteUrl)) {
@@ -612,9 +608,8 @@
         finishSave();
     };
 
-    // 排序上移/下移
+    // 排序
     function moveSite(direction) {
-        // 获取当前分类下的所有站点顺序
         let catSites = mergedData.filter(s => s.category === document.getElementById('editCategory').value);
         let currentIndex = catSites.findIndex(s => s.url === editingSiteUrl);
         if (currentIndex === -1) return;
@@ -626,20 +621,13 @@
         catSites[currentIndex] = catSites[targetIndex];
         catSites[targetIndex] = temp;
 
-        // 更新全局顺序
         let newGlobalOrder = [...localSortOrder];
-        catSites.forEach(s => {
-            if (!newGlobalOrder.includes(s.url)) newGlobalOrder.push(s.url);
-        });
+        catSites.forEach(s => { if (!newGlobalOrder.includes(s.url)) newGlobalOrder.push(s.url); });
 
-        // 重新计算相同分类下的相对顺序覆盖
         let catUrlSet = new Set(catSites.map(s => s.url));
         let newOrderFiltered = newGlobalOrder.filter(u => !catUrlSet.has(u));
         
-        // 把重排后的当前分类拼进去
-        // 为了简单起见，直接强制生成所有站点的完整排序表
         let finalOrder = mergedData.map(s => s.url);
-        // 把当前分类的顺序替换进去
         let replaceIdx = 0;
         finalOrder = finalOrder.map(u => {
             if (catUrlSet.has(u)) return catSites[replaceIdx++].url;
@@ -648,9 +636,8 @@
 
         localSortOrder = finalOrder;
         localStorage.setItem('sort_order', JSON.stringify(localSortOrder));
-        
         buildMergedData();
-        updateCategories(); // 刷新界面
+        updateCategories(); 
         showToast('移动成功');
     }
 
@@ -666,7 +653,7 @@
 
     function showToast(msg) { toast.textContent = msg; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2000); }
 
-    // 背景上传
+    // 背景与特效
     document.getElementById('btnUploadBg').onclick = () => document.getElementById('bgFileInput').click();
     document.getElementById('bgFileInput').onchange = function(e) {
         const file = e.target.files[0]; if (!file) return;
@@ -684,13 +671,11 @@
         bgLayer.style.backgroundImage = 'none'; initTheme(); showToast('外观已重置'); 
     };
 
-    // 特效逻辑
     const canvas = document.getElementById('fx-canvas');
     const ctx = canvas.getContext('2d');
     let particles = [], animId;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    function resizeCanvas() { canvas.width = window.innerWidth * dpr; canvas.height = window.innerHeight * dpr; ctx.scale(dpr, dpr); canvas.style.width = window.innerWidth + 'px'; canvas.style.height = window.innerHeight + 'px'; }
+    function resizeCanvas() { canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr; ctx.scale(dpr, dpr); canvas.style.width = innerWidth + 'px'; canvas.style.height = innerHeight + 'px'; }
     window.addEventListener('resize', resizeCanvas);
 
     class FX {
