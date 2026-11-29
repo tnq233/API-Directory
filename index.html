@@ -19,62 +19,84 @@
             --radius-sm: 10px;
             --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
             --input-bg: rgba(255, 255, 255, 0.2);
+            --card-border-left: transparent;
+            --deco-opacity: 0;
         }
 
         /* ================= 纯白主题 ================= */
         body.theme-white {
             --text-color: #222;
             --text-desc-color: #666;
-            --glass-bg: rgba(255, 255, 255, 0.8);
+            --glass-bg: rgba(255, 255, 255, 0.85);
             --glass-bg-hover: rgba(255, 255, 255, 0.95);
-            --glass-border: rgba(0, 0, 0, 0.05);
+            --glass-border: rgba(0, 0, 0, 0.06);
             --header-bg: rgba(255, 255, 255, 0.9);
             --sys-msg-bg: rgba(240, 240, 240, 0.9);
-            --theme-color: #2c3e50;
-            --shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
-            --input-bg: #f0f0f0;
+            --theme-color: #4a90e2;
+            --shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            --input-bg: #f8f9fa;
+            --card-border-left: #4a90e2;
+            --deco-opacity: 1;
+            --deco-c1: #e3ecf7;
+            --deco-c2: #f0f4f8;
+            --deco-c3: #dce5f0;
         }
 
         /* ================= 莫兰迪蓝 ================= */
         body.theme-morandi {
             --text-color: #2c3e50;
             --text-desc-color: #4a5a6a;
-            --glass-bg: rgba(255, 255, 255, 0.4);
-            --glass-bg-hover: rgba(255, 255, 255, 0.6);
-            --glass-border: rgba(255, 255, 255, 0.6);
-            --header-bg: rgba(255, 255, 255, 0.6);
-            --sys-msg-bg: rgba(255, 255, 255, 0.5);
+            --glass-bg: rgba(255, 255, 255, 0.5);
+            --glass-bg-hover: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.8);
+            --header-bg: rgba(255, 255, 255, 0.7);
+            --sys-msg-bg: rgba(255, 255, 255, 0.6);
             --theme-color: #5c7c9a;
             --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            --input-bg: rgba(255, 255, 255, 0.5);
+            --input-bg: rgba(255, 255, 255, 0.6);
+            --card-border-left: #5c7c9a;
+            --deco-opacity: 1;
+            --deco-c1: #c6d3e3;
+            --deco-c2: #dce4f0;
+            --deco-c3: #b8c9db;
         }
 
         /* ================= 暖沙米黄 ================= */
         body.theme-warm {
             --text-color: #5a4b3c;
             --text-desc-color: #7a6b5c;
-            --glass-bg: rgba(255, 255, 255, 0.5);
-            --glass-bg-hover: rgba(255, 255, 255, 0.7);
+            --glass-bg: rgba(255, 255, 255, 0.6);
+            --glass-bg-hover: rgba(255, 255, 255, 0.8);
             --glass-border: rgba(255, 255, 255, 0.8);
             --header-bg: rgba(255, 255, 255, 0.7);
             --sys-msg-bg: rgba(255, 255, 255, 0.6);
             --theme-color: #d4a373;
             --shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
             --input-bg: rgba(255, 255, 255, 0.6);
+            --card-border-left: #d4a373;
+            --deco-opacity: 1;
+            --deco-c1: #eedac3;
+            --deco-c2: #f7ecd9;
+            --deco-c3: #e3c7a8;
         }
 
         /* ================= 深空黑 ================= */
         body.theme-dark {
             --text-color: #e0e0e0;
             --text-desc-color: #aaa;
-            --glass-bg: rgba(40, 40, 50, 0.5);
-            --glass-bg-hover: rgba(60, 60, 70, 0.7);
-            --glass-border: rgba(255, 255, 255, 0.1);
-            --header-bg: rgba(30, 30, 40, 0.7);
-            --sys-msg-bg: rgba(30, 30, 40, 0.7);
+            --glass-bg: rgba(40, 40, 50, 0.6);
+            --glass-bg-hover: rgba(60, 60, 70, 0.8);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --header-bg: rgba(30, 30, 40, 0.8);
+            --sys-msg-bg: rgba(30, 30, 40, 0.8);
             --theme-color: #ff4757;
             --shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
             --input-bg: rgba(0, 0, 0, 0.2);
+            --card-border-left: #ff4757;
+            --deco-opacity: 1;
+            --deco-c1: #2a2a38;
+            --deco-c2: #333344;
+            --deco-c3: #222230;
         }
 
         body.square-mode { --radius-main: 8px; --radius-sm: 4px; }
@@ -87,12 +109,28 @@
             background-size: cover; background-position: center; background-attachment: fixed;
             color: var(--text-color); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             min-height: 100vh; display: flex; justify-content: center; transition: background 0.5s, color 0.3s;
+            overflow-x: hidden;
         }
 
         body.theme-white { background-color: #f5f6f8; background-image: none; }
         body.theme-morandi { background-color: #dce3ec; background-image: none; }
         body.theme-warm { background-color: #f4ebd9; background-image: none; }
         body.theme-dark { background-color: #1a1a24; background-image: none; }
+
+        /* --- 几何图形装饰层 --- */
+        #deco-layer {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
+            overflow: hidden; opacity: var(--deco-opacity); transition: opacity 0.5s ease;
+        }
+        .deco-shape { position: absolute; transition: background 0.5s; }
+        /* 大圆角矩形 */
+        .shape-1 { top: -5%; left: -10%; width: 50vh; height: 50vh; background: var(--deco-c1); border-radius: 40px; transform: rotate(15deg); }
+        /* 漂浮圆 */
+        .shape-2 { top: 30%; right: -10%; width: 40vh; height: 40vh; background: var(--deco-c2); border-radius: 50%; }
+        /* 小方块 */
+        .shape-3 { bottom: 10%; left: 10%; width: 20vh; height: 20vh; background: var(--deco-c3); border-radius: 20px; transform: rotate(-20deg); }
+        /* 细线框 */
+        .shape-4 { top: 15%; right: 20%; width: 30vh; height: 30vh; border: 2px dashed var(--deco-c1); border-radius: 50%; }
 
         #bg-layer {
             position: fixed; top: -30px; left: -30px; right: -30px; bottom: -30px; 
@@ -101,6 +139,7 @@
         }
         body.has-custom-bg #bg-layer { opacity: 0.8; }
         body.has-custom-bg { background-image: none; background-color: #1a1a24; }
+        body.has-custom-bg #deco-layer { opacity: 0; } /* 自定义图片时隐藏装饰 */
 
         #fx-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 
@@ -146,14 +185,17 @@
         .category-btn.active { background: var(--theme-color); color: #fff; border-color: var(--theme-color); transform: translateY(-2px); }
 
         .link-list { display: flex; flex-direction: column; gap: 12px; }
+        
+        /* --- 卡片排版美化 --- */
         .link-bubble {
             background: var(--glass-bg); border-radius: var(--radius-main); 
             box-shadow: var(--shadow); border: 1px solid var(--glass-border);
+            border-left: 4px solid var(--card-border-left); /* 左侧主题色边条 */
             overflow: hidden; transition: all 0.3s ease; animation: fadeInUp 0.4s ease forwards;
             backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
         }
-        .link-bubble.warned { border-color: #ff4757; }
-        .link-bubble.expanded { background: var(--glass-bg-hover); }
+        .link-bubble.warned { border-left-color: #ff4757; }
+        .link-bubble.expanded { background: var(--glass-bg-hover); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
 
         .bubble-header { display: flex; align-items: center; padding: 15px; cursor: pointer; justify-content: space-between; }
         .bubble-info { display: flex; align-items: center; gap: 12px; flex: 1; }
@@ -187,7 +229,7 @@
             transition: all 0.2s; display: flex; justify-content: center; align-items: center; gap: 5px;
         }
         .btn-visit { background: var(--theme-color); color: #fff; text-decoration: none; box-shadow: 0 4px 10px rgba(0,0,0,0.1);}
-        .btn-copy { background: rgba(150,150,150,0.15); color: var(--text-color); }
+        .btn-copy { background: rgba(150,150,150,0.15); color: var(--text-color); border: 1px solid var(--glass-border);}
         
         .fav-btn { font-size: 22px; color: rgba(150,150,150,0.6); transition: 0.2s; cursor: pointer;}
         .fav-btn.active { color: #ff4757; }
@@ -255,6 +297,12 @@
 <body>
 
 <div id="bg-layer"></div>
+<div id="deco-layer">
+    <div class="deco-shape shape-1"></div>
+    <div class="deco-shape shape-2"></div>
+    <div class="deco-shape shape-3"></div>
+    <div class="deco-shape shape-4"></div>
+</div>
 <canvas id="fx-canvas"></canvas>
 
 <div class="chat-container">
@@ -277,7 +325,6 @@
     <div class="float-btn" id="openAddModal">➕</div>
     <div class="float-btn" id="openSettings">⚙️</div>
 </div>
-
 <div class="control-panel" id="settingsPanel">
     <div class="panel-title">个性化设置</div>
     <div style="font-size: 13px; font-weight: 600; color: var(--text-desc-color); margin-top: 5px;">主题背景 (自适应UI)</div>
@@ -324,6 +371,7 @@
 
 <input type="file" id="bgFileInput" accept="image/*" style="display: none;">
 <div id="toast"></div>
+
 <script>
     let originalData = [], allData = [];
     let customData = JSON.parse(localStorage.getItem('custom_sites') || '[]');
