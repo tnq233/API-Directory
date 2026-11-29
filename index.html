@@ -6,35 +6,30 @@
     <title>API 站点合集</title>
     <style>
         :root {
-            --text-color: #2b3d2f; --text-desc-color: #556b5c;
+            /* 基础变量：由 JS 动态接管 */
             --glass-rgb: 255, 255, 255;
-            --glass-alpha: 0.2;
-            --glass-blur: 4px;
-            --glass-border: rgba(255, 255, 255, 0.9); 
+            --glass-alpha: 0.15;
+            --glass-blur: 8px;
+            --glass-border: rgba(255, 255, 255, 0.8);
+            --text-color: #333;
+            --text-desc-color: #666;
             
-            --theme-color: #839e6a; /* 柔和豆沙绿 */
+            --theme-color: #839e6a; /* 默认惊蛰色 */
             --radius-main: 24px; --radius-sm: 8px; 
             --shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
         }
         
-        /* 各主题背景与柔和主色 */
-        body.theme-jingzhe { background-color: #e9f0e6; background-image: linear-gradient(135deg, #e9f0e6 50%, #dce8d5 50%); }
-        body.theme-chuncao { --text-color: #1e3a1e; --text-desc-color: #3b5e3b; --theme-color: #78a172; background-color: #e8f5e9; background-image: linear-gradient(to bottom right, #e8f5e9 60%, #fff9c4 60%); }
-        body.theme-xiafeng { --text-color: #1c3a4a; --text-desc-color: #3e647a; --theme-color: #739eb5; background-color: #e3f2fd; background-image: linear-gradient(to bottom, #e3f2fd 50%, #d1ecf9 50%); }
-        body.theme-qiushou { --text-color: #4a361c; --text-desc-color: #7a5e3e; --theme-color: #cfa16a; background-color: #fff8e1; background-image: linear-gradient(135deg, #fff8e1 40%, #ffe0b2 40%); }
-        body.theme-chuxue { --text-color: #2c3e50; --text-desc-color: #546e7a; --theme-color: #98a8b3; background-color: #f5f7fa; background-image: linear-gradient(to right, #f5f7fa 50%, #e1e8ed 50%); }
-        /* 夜色保持原样，稍微调暗一点点 */
-        body.theme-yese { --text-color: #e0e0e0; --text-desc-color: #aaa; --theme-color: #8c85d6; background-color: #0f0f15; background-image: linear-gradient(45deg, #0f0f15 50%, #1a1a2e 50%); }
-        body.theme-yunhai { --text-color: #333; --text-desc-color: #555; --theme-color: #d6929e; background-color: #f2e3e9; background-image: url('img/mmexport1793733959765.jpg'); }
-        body.theme-custom { --text-color: #eee; --text-desc-color: #ccc; --theme-color: #c98b8e; background-image: none; }
+        /* 纯背景层：只负责图案和底色 */
+        body.theme-jingzhe { background-color: #e9f0e6; background-image: linear-gradient(135deg, #e9f0e6 50%, #dce8d5 50%); --theme-color: #839e6a; }
+        body.theme-chuncao { background-color: #e8f5e9; background-image: linear-gradient(to bottom right, #e8f5e9 60%, #fff9c4 60%); --theme-color: #78a172; }
+        body.theme-xiafeng { background-color: #e3f2fd; background-image: linear-gradient(to bottom, #e3f2fd 50%, #d1ecf9 50%); --theme-color: #739eb5; }
+        body.theme-qiushou { background-color: #fff8e1; background-image: linear-gradient(135deg, #fff8e1 40%, #ffe0b2 40%); --theme-color: #cfa16a; }
+        body.theme-chuxue { background-color: #f5f7fa; background-image: linear-gradient(to right, #f5f7fa 50%, #e1e8ed 50%); --theme-color: #98a8b3; }
+        body.theme-yese { background-color: #0f0f15; background-image: linear-gradient(45deg, #0f0f15 50%, #1a1a2e 50%); --theme-color: #8c85d6; }
+        body.theme-yunhai { background-color: #f2e3e9; background-image: url('img/mmexport1793733959765.jpg'); --theme-color: #d6929e; }
+        body.theme-custom { background-image: none; --theme-color: #c98b8e; }
 
-        /* 夜间模式 */
-        body.dark-mode { 
-            --text-color: #fff; --text-desc-color: #ddd; 
-            --glass-rgb: 20, 20, 30; 
-            --glass-border: rgba(255, 255, 255, 0.2); 
-        }
-
+        /* 形态切换 */
         body.shape-square { --radius-main: 8px; --radius-sm: 4px; }
         body.shape-pill { --radius-main: 50px; --radius-sm: 20px; }
         body.shape-pill .link-bubble { border-radius: 50px; }
@@ -62,6 +57,7 @@
             padding: 20px 15px 80px 15px; display: flex; flex-direction: column; gap: 15px;
         }
 
+        /* 统一的玻璃面板样式 */
         .glass-panel {
             background: rgba(var(--glass-rgb), var(--glass-alpha));
             backdrop-filter: blur(var(--glass-blur)) saturate(140%); -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
@@ -75,7 +71,6 @@
         .header-info h1::before, .header-info h1::after { content: ''; display: inline-block; width: 20px; height: 6px; background: var(--theme-color); border-radius: 3px; box-shadow: 0 4px 0 rgba(150,150,150,0.3); }
         .header-info h1::before { transform: rotate(-15deg) translateY(-2px); }
         .header-info h1::after { transform: rotate(15deg) translateY(-2px); }
-        .theme-yunhai .header-info h1, .theme-yunhai .header-info p { color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.2); }
 
         .chat-header { display: flex; align-items: center; gap: 12px; padding: 15px; position: sticky; top: 10px; z-index: 90; }
         .avatar { width: 50px; height: 50px; border-radius: 50%; overflow: hidden; cursor: pointer; border: 2px solid var(--glass-border); flex-shrink: 0; }
@@ -100,15 +95,12 @@
         .link-list { display: flex; flex-direction: column; gap: 12px; }
         .link-bubble { overflow: hidden; animation: fadeInUp 0.4s ease forwards; position: relative; }
         
-        /* 柔和的避雷边框 */
-        .link-bubble.warned { 
-            border-color: rgba(214, 146, 158, 0.8) !important;
-        }
+        .link-bubble.warned { border-color: rgba(214, 146, 158, 0.8) !important; }
         .link-bubble.expanded { box-shadow: 0 8px 25px rgba(0,0,0,0.1); transform: translateY(-2px); background: rgba(var(--glass-rgb), calc(var(--glass-alpha) + 0.1)); }
 
         .bubble-header { display: flex; align-items: center; padding: 15px; cursor: pointer; justify-content: space-between; transition: padding 0.3s; }
         .bubble-info { display: flex; align-items: center; gap: 12px; flex: 1; }
-        .bubble-icon { width: 45px; height: 45px; border-radius: 50%; background: rgba(255,255,255,0.4); display: flex; justify-content: center; align-items: center; font-size: 22px; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.6); }
+        .bubble-icon { width: 45px; height: 45px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; justify-content: center; align-items: center; font-size: 22px; flex-shrink: 0; border: 1px solid var(--glass-border); }
         
         .bubble-text { display: flex; flex-direction: column; align-items: flex-start; }
         
@@ -136,7 +128,7 @@
         .detail-val.remark { color: #d6929e; }
 
         .api-copy-row {
-            display: flex; align-items: center; background: rgba(255,255,255,0.3);
+            display: flex; align-items: center; background: rgba(150,150,150,0.1);
             border-radius: var(--radius-sm); padding: 8px 12px; margin-bottom: 10px;
             border: 1px solid var(--glass-border);
         }
@@ -156,15 +148,18 @@
         }
         .float-btn:active { transform: scale(0.9); }
 
-        .control-panel {
-            position: fixed; bottom: 90px; right: 20px; width: 300px;
-            padding: 20px; display: none; flex-direction: column; gap: 15px; z-index: 99; max-height: 75vh; overflow-y: auto;
+        /* 设置面板和弹窗：强制高亮背景，绝对不混色 */
+        .control-panel, .modal-box {
             background: rgba(var(--glass-rgb), 0.95) !important;
             backdrop-filter: blur(20px) !important; -webkit-backdrop-filter: blur(20px) !important;
-            border: 2px solid var(--glass-border); box-shadow: var(--shadow); border-radius: var(--radius-main);
+            border: 2px solid var(--glass-border); box-shadow: var(--shadow);
+        }
+        .control-panel {
+            position: fixed; bottom: 90px; right: 20px; width: 300px;
+            padding: 20px; display: none; flex-direction: column; gap: 15px; z-index: 99; max-height: 75vh; overflow-y: auto; border-radius: var(--radius-main);
         }
         .control-panel.show { display: flex; animation: fadeInDown 0.3s ease; }
-        .panel-title { font-size: 15px; font-weight: bold; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; }
+        .panel-title { font-size: 15px; font-weight: bold; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; color: var(--text-color); }
         
         .theme-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 10px; justify-items: center;}
         .theme-item { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
@@ -184,18 +179,18 @@
         .swatch-custom::after { content: '🖼️'; position: absolute; font-size: 14px; left: 50%; top: 50%; transform: translate(-50%, -50%); }
 
         .shape-grid { display: flex; gap: 10px; margin-top: 5px; justify-content: space-between;}
-        .shape-btn { flex: 1; padding: 8px; text-align: center; font-size: 13px; border-radius: 8px; cursor: pointer; border: 1px solid var(--glass-border); background: rgba(150,150,150,0.1); transition: 0.2s;}
-        .shape-btn.active { background: var(--theme-color); color: #fff; border-color: var(--theme-color); }
+        .shape-btn { flex: 1; padding: 8px; text-align: center; font-size: 13px; border-radius: 8px; cursor: pointer; border: 1px solid var(--glass-border); background: rgba(150,150,150,0.1); transition: 0.2s; color: var(--text-color);}
+        .shape-btn.active { background: var(--theme-color); color: #fff !important; border-color: var(--theme-color); }
 
-        .setting-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 500; margin-top: 10px;}
+        .setting-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 500; margin-top: 10px; color: var(--text-color);}
         
         input[type=range] { width: 100%; -webkit-appearance: none; background: transparent; margin-top: 5px;}
         input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 16px; width: 16px; border-radius: 50%; background: var(--theme-color); cursor: pointer; margin-top: -6px;}
         input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; cursor: pointer; background: rgba(150,150,150,0.3); border-radius: 2px; }
 
         .fx-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; justify-items: center;}
-        .fx-item { width: 36px; height: 36px; border-radius: 8px; display: flex; justify-content: center; align-items: center; font-size: 18px; cursor: pointer; border: 1px solid var(--glass-border); transition: 0.2s; background: rgba(150,150,150,0.1);}
-        .fx-item.active { background: var(--theme-color); color: #fff; border-color: var(--theme-color); transform: scale(1.1); }
+        .fx-item { width: 36px; height: 36px; border-radius: 8px; display: flex; justify-content: center; align-items: center; font-size: 18px; cursor: pointer; border: 1px solid var(--glass-border); transition: 0.2s; background: rgba(150,150,150,0.1); color: var(--text-color);}
+        .fx-item.active { background: var(--theme-color); color: #fff !important; border-color: var(--theme-color); transform: scale(1.1); }
 
         .btn-sm { padding: 8px 12px; border-radius: var(--radius-sm); border: 1px solid var(--glass-border); background: rgba(150,150,150,0.1); color: var(--text-color); cursor: pointer; outline: none; font-weight: 600;}
 
@@ -204,13 +199,10 @@
         .modal-box {
             width: 90%; max-width: 400px; max-height: 85vh; overflow-y: auto;
             padding: 25px; border-radius: var(--radius-main); display: flex; flex-direction: column; gap: 15px;
-            background: rgba(var(--glass-rgb), 0.95) !important;
-            backdrop-filter: blur(20px) !important; -webkit-backdrop-filter: blur(20px) !important;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2); border: 2px solid var(--glass-border);
         }
-        .modal-box h3 { font-size: 18px; margin-bottom: 5px; }
+        .modal-box h3 { font-size: 18px; margin-bottom: 5px; color: var(--text-color);}
         .input-group { display: flex; flex-direction: column; gap: 6px; }
-        .input-group label { font-size: 13px; font-weight: 600; }
+        .input-group label { font-size: 13px; font-weight: 600; color: var(--text-color);}
         .input-group input, .input-group select, .input-group textarea {
             width: 100%; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--glass-border);
             background: rgba(150,150,150,0.1); color: var(--text-color); font-size: 14px; outline: none;
@@ -293,7 +285,6 @@
         <div class="fx-item" onclick="changeFX('heart', this)">💖</div>
     </div>
 
-    <!-- 将重置按钮的硬编码红色改为柔和的边框样式 -->
     <button class="btn-sm" id="btnResetTheme" style="margin-top: 10px; border-color: var(--theme-color); color: var(--theme-color);">重置所有外观</button>
 </div>
 
@@ -340,7 +331,6 @@
     function initTheme() {
         const savedTheme = localStorage.getItem('site_theme') || 'theme-jingzhe';
         body.className = savedTheme; 
-        if(isDarkMode) body.classList.add('dark-mode');
         
         applyShape();
         applyGlass();
@@ -373,25 +363,36 @@
     }
     window.changeShape = function(shape, el) { localStorage.setItem('shape', shape); applyShape(); };
 
+    // 核心修复：JS 强制接管所有颜色，保证日夜清晰
     function applyGlass() {
         let percent = (glassOpacity - 10) / 70; 
         
         if (isDarkMode) {
-            body.style.setProperty('--glass-rgb', '20, 20, 30');
-            let alpha = 0.5 - (percent * 0.4);
-            body.style.setProperty('--glass-alpha', alpha);
+            // 夜间模式：强制纯黑底、纯白字
+            body.style.setProperty('--glass-rgb', '20, 20, 25');
+            body.style.setProperty('--text-color', '#ffffff');
+            body.style.setProperty('--text-desc-color', '#cccccc');
+            body.style.setProperty('--glass-border', 'rgba(255, 255, 255, 0.15)');
+            document.getElementById('btnGlassMode').textContent = '切换日间';
         } else {
+            // 日间模式：强制纯白底、纯黑字
             body.style.setProperty('--glass-rgb', '255, 255, 255');
-            let alpha = 0.4 - (percent * 0.35);
-            body.style.setProperty('--glass-alpha', alpha);
+            body.style.setProperty('--text-color', '#222222');
+            body.style.setProperty('--text-desc-color', '#666666');
+            body.style.setProperty('--glass-border', 'rgba(255, 255, 255, 0.9)');
+            document.getElementById('btnGlassMode').textContent = '切换夜间';
         }
 
-        let blur = 12 - (percent * 10); 
+        // 限制卡片底片浓度：最浓也就 0.3，绝不会有脏脏的颜色
+        let alpha = 0.3 - (percent * 0.25); // 0.05 ~ 0.3
+        body.style.setProperty('--glass-alpha', alpha);
+
+        // 模糊度：滑块高 -> 2px（清晰），滑块低 -> 14px（磨砂）
+        let blur = 14 - (percent * 12); 
         body.style.setProperty('--glass-blur', blur + 'px');
 
         document.getElementById('glassOpacity').value = glassOpacity;
         document.getElementById('opacityVal').textContent = glassOpacity;
-        document.getElementById('btnGlassMode').textContent = isDarkMode ? '切换日间' : '切换夜间';
     }
 
     document.getElementById('glassOpacity').oninput = function() {
