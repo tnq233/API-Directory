@@ -7,10 +7,10 @@
     <style>
         :root {
             --text-color: #2b3d2f; --text-desc-color: #556b5c;
-            /* 核心变量控制区 */
+            /* 变量区 */
             --glass-color-rgb: 255, 255, 255;
             --glass-alpha: 0.3;
-            --glass-blur: 15px;
+            --glass-blur: 10px;
             --glass-border: rgba(255, 255, 255, 0.8);
             
             --theme-color: #78a34e;
@@ -59,7 +59,7 @@
             padding: 20px 15px 80px 15px; display: flex; flex-direction: column; gap: 15px;
         }
 
-        /* 统一的样式应用类 */
+        /* 统一的磨砂样式应用类 */
         .card-style {
             background: rgba(var(--glass-color-rgb), var(--glass-alpha));
             backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur));
@@ -115,23 +115,23 @@
         .bubble-info { display: flex; align-items: center; gap: 12px; flex: 1; }
         .bubble-icon { width: 45px; height: 45px; border-radius: 50%; background: rgba(150,150,150,0.1); display: flex; justify-content: center; align-items: center; font-size: 22px; flex-shrink: 0; }
         
-        .bubble-text { display: flex; flex-direction: column; }
+        .bubble-text { display: flex; flex-direction: column; align-items: flex-start; }
         
-        /* 极简美观的站点名字链接 */
+        /* 核心修复：设置 width: fit-content，让点击范围严格限制在文字上 */
         .site-name-link {
             font-size: 17px; font-weight: 700; color: var(--theme-color);
-            text-decoration: none; display: flex; align-items: center; gap: 4px;
+            text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
             margin-bottom: 4px; transition: opacity 0.2s;
+            width: fit-content; 
         }
         .site-name-link:active { opacity: 0.7; }
         .site-name-link::after {
-            content: '↗'; font-size: 14px; font-weight: normal; opacity: 0.6; /* 微小的外链符号 */
+            content: '↗'; font-size: 14px; font-weight: normal; opacity: 0.6;
         }
         
         .warn-badge { background: #ff4757; color: white; font-size: 10px; padding: 2px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
         .bubble-desc-short { font-size: 13px; color: var(--text-desc-color); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
         
-        /* 去掉了小三角，只剩爱心 */
         .fav-btn { font-size: 22px; color: rgba(150,150,150,0.6); transition: 0.2s; cursor: pointer; padding: 5px;}
         .fav-btn.active { color: #ff4757; transform: scale(1.1); }
 
@@ -377,16 +377,19 @@
     }
     window.changeShape = function(shape, el) { localStorage.setItem('shape', shape); applyShape(); };
 
-    // 核心逻辑：透明且清晰 vs 模糊且磨砂
+    // 完美修复算法：透明度极高时透底，极低时浓重磨砂但不实心
     function applyGlass() {
         let rgb = isDarkMode ? '30, 30, 40' : '255, 255, 255';
         
-        // 滑块 10 到 95
-        // 当 95 时：alpha极小(透)，blur极小(清晰，只留一点点区分度)
-        // 当 10 时：alpha较大(实)，blur极大(重磨砂)
-        let alpha = 0.9 - (glassOpacity / 100) * 0.8; 
-        let blur = 25 - (glassOpacity / 100) * 23; 
+        // 10 - 95 映射到 0 - 1
+        let percent = (glassOpacity - 10) / 85; 
         
+        // 透明度(底色alpha)：从 0.45 到 0.03
+        let alpha = 0.45 - (percent * 0.42);
+        
+        // 模糊度(blur)：从 24px 到 2px
+        let blur = 24 - (percent * 22);
+
         body.style.setProperty('--glass-color-rgb', rgb);
         body.style.setProperty('--glass-alpha', alpha);
         body.style.setProperty('--glass-blur', blur + 'px');
@@ -507,7 +510,6 @@
                 </div>
             `;
 
-            // 彻底去除色块和三角，改用好看的带外链图标的文字链接
             div.innerHTML = `
                 <div class="bubble-header" onclick="toggleBubble(this)">
                     <div class="bubble-info">
