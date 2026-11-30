@@ -60,7 +60,6 @@
             border-radius: var(--radius-main); transition: background 0.3s, backdrop-filter 0.3s, border-radius 0.3s;
         }
 
-        /* 头部不再吸顶，且可点击 */
         .chat-header { display: flex; align-items: center; gap: 12px; padding: 15px; cursor: pointer; transition: transform 0.2s;}
         .chat-header:active { transform: scale(0.98); }
         .avatar { width: 50px; height: 50px; border-radius: 50%; overflow: hidden; border: 2px solid var(--glass-border); flex-shrink: 0; }
@@ -73,7 +72,6 @@
         .header-info p { font-size: 12px; opacity: 0.9; display: flex; justify-content: space-between; align-items: center;}
         .arrow-icon { font-size: 10px; transition: transform 0.3s; }
 
-        /* 搜索栏和分组吸顶调整 */
         .search-wrapper { position: sticky; top: 10px; z-index: 85; width: 100%; }
         .search-input { width: 100%; padding: 12px 20px; color: var(--text-color); font-size: 14px; outline: none; border-radius: var(--radius-main); }
         
@@ -86,34 +84,26 @@
         }
         .category-btn.active { background: var(--theme-color) !important; color: #fff !important; border-color: var(--theme-color) !important; transform: translateY(-2px); }
 
-        /* 折叠公告区 */
         .notice-section { display: none; flex-direction: column; gap: 15px; margin-top: 5px; animation: fadeInDown 0.3s ease;}
         .notice-section.show { display: flex; }
         
-        /* 留言板 */
         .board-panel { padding: 18px 20px; }
         .board-title { font-size: 15px; font-weight: 800; color: var(--theme-color); margin-bottom: 10px; display: flex; align-items: center; gap: 6px;}
         .board-list { font-size: 13px; line-height: 1.6; color: var(--text-color); display: flex; flex-direction: column; gap: 6px;}
         
-        /* 指引紧凑版 */
         .guide-panel { padding: 12px 15px; background: rgba(var(--glass-rgb), calc(var(--glass-alpha) - 0.05)); }
         .guide-title { font-size: 13px; font-weight: 800; color: var(--text-desc-color); margin-bottom: 6px;}
         .guide-list { font-size: 12px; line-height: 1.6; color: var(--text-desc-color); column-count: 2; column-gap: 10px;}
 
-        /* 聊天式公告 */
         .chat-updates { display: flex; flex-direction: column; gap: 15px; margin-top: 5px; }
         .chat-msg-wrap { display: flex; align-items: flex-start; gap: 10px; animation: fadeInUp 0.4s ease forwards; }
         .chat-msg-avatar { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; border: 1.5px solid var(--glass-border); flex-shrink: 0;}
         .chat-msg-avatar img { width: 100%; height: 100%; object-fit: cover;}
         .chat-msg-content { display: flex; flex-direction: column; max-width: 80%; }
         .chat-msg-name { font-size: 11px; color: var(--text-desc-color); margin-bottom: 4px; margin-left: 5px;}
-        .chat-bubble { 
-            background: var(--glass-rgb); color: #333; padding: 12px 16px; border-radius: 4px 20px 20px 20px; 
-            font-size: 13px; line-height: 1.5; box-shadow: 0 2px 8px rgba(0,0,0,0.05); border: 1px solid var(--glass-border);
-        }
+        .chat-bubble { background: var(--glass-rgb); color: #333; padding: 12px 16px; border-radius: 4px 20px 20px 20px; font-size: 13px; line-height: 1.5; box-shadow: 0 2px 8px rgba(0,0,0,0.05); border: 1px solid var(--glass-border);}
         body.dark-mode .chat-bubble { background: #2a2a2a; color: #fff; border-color: #444; }
 
-        /* 站点列表 */
         .link-list { display: flex; flex-direction: column; gap: 12px; }
         .link-bubble { overflow: hidden; animation: fadeInUp 0.4s ease forwards; position: relative; }
         .link-bubble.warned { border-color: rgba(214, 146, 158, 0.8) !important; }
@@ -123,11 +113,7 @@
         .bubble-info { display: flex; align-items: center; gap: 12px; flex: 1; }
         .bubble-icon { width: 45px; height: 45px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; justify-content: center; align-items: center; font-size: 22px; flex-shrink: 0; border: 1px solid var(--glass-border); }
         .bubble-text { display: flex; flex-direction: column; align-items: flex-start; }
-        .site-name-link {
-            font-size: 17px; font-weight: 700; color: var(--theme-color);
-            text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
-            margin-bottom: 4px; transition: opacity 0.2s; width: fit-content; 
-        }
+        .site-name-link { font-size: 17px; font-weight: 700; color: var(--theme-color); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 4px; transition: opacity 0.2s; width: fit-content; }
         .site-name-link::after { content: '↗'; font-size: 14px; font-weight: normal; opacity: 0.6; }
         .warn-badge { background: #d6929e; color: white; font-size: 10px; padding: 2px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
         .bubble-desc-short { font-size: 13px; color: var(--text-desc-color); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
@@ -152,7 +138,7 @@
 
         .float-controls { position: fixed; bottom: 30px; right: 20px; display: flex; flex-direction: column; gap: 12px; z-index: 100; }
         .float-btn { width: 50px; height: 50px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 22px; cursor: pointer; color: var(--text-color); transition: all 0.3s; border: 2px solid var(--glass-border); box-shadow: var(--shadow); background: rgba(var(--glass-rgb), calc(var(--glass-alpha) + 0.2)); backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur));}
-
+        
         .control-panel, .modal-box { background: rgba(var(--glass-rgb), 0.95) !important; backdrop-filter: blur(20px) !important; border: 2px solid var(--glass-border); }
         .control-panel { position: fixed; bottom: 90px; right: 20px; width: 300px; padding: 20px; display: none; flex-direction: column; gap: 15px; z-index: 99; max-height: 75vh; overflow-y: auto; border-radius: var(--radius-main); }
         .control-panel.show { display: flex; animation: fadeInDown 0.3s ease; }
@@ -195,8 +181,10 @@
         .input-group label { font-size: 13px; font-weight: 600; color: var(--text-color);}
         .input-group input, .input-group select, .input-group textarea { width: 100%; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--glass-border); background: rgba(150,150,150,0.1); color: var(--text-color); font-size: 14px; outline: none;}
         
-        .sort-controls { display: flex; gap: 8px; margin-top: 10px; justify-content: flex-end;}
+        .sort-controls { display: flex; gap: 8px; margin-top: 10px; justify-content: flex-end; align-items: center;}
         .sort-btn { padding: 6px 12px; background: rgba(150,150,150,0.2); border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: bold; color: var(--text-color);}
+        
+        .btn-restore { padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: bold; border: 1px solid #ff9800; color: #ff9800; background: transparent; display: none; }
 
         #toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.8); color: #fff; padding: 10px 20px; border-radius: 20px; font-size: 14px; z-index: 300; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
         #toast.show { opacity: 1; }
@@ -212,7 +200,6 @@
 <canvas id="fx-canvas"></canvas>
 
 <div class="chat-container">
-    <!-- 头部：点击触发折叠 -->
     <div class="chat-header glass-panel" onclick="toggleNotice()">
         <div class="avatar">
             <img src="img/mmexport1793734398403.jpg" alt="头像">
@@ -223,7 +210,6 @@
         </div>
     </div>
 
-    <!-- 折叠的内容区 -->
     <div class="notice-section" id="noticeSection">
         <div class="board-panel glass-panel">
             <div class="board-title">📢 留言板</div>
@@ -238,15 +224,12 @@
         <div class="chat-updates" id="updateList"></div>
     </div>
 
-    <!-- 吸顶的搜索框 -->
     <div class="search-wrapper">
         <input type="text" id="searchInput" class="search-input glass-panel" placeholder="🔍 搜索站点名称或简介...">
     </div>
 
-    <!-- 吸顶的分类标签 -->
     <div class="category-scroll" id="categoryScroll"></div>
     
-    <!-- 站点列表 -->
     <div class="link-list" id="linkList"></div>
 </div>
 
@@ -287,7 +270,8 @@
         <div class="fx-item" onclick="changeFX('sakura', this)">🌸</div>
         <div class="fx-item" onclick="changeFX('heart', this)">💖</div>
     </div>
-    <button class="btn-sm" id="btnResetTheme" style="margin-top: 10px; border-color: var(--theme-color); color: var(--theme-color);">重置所有外观</button>
+    <button class="btn-sm" id="btnRestoreAll" style="margin-top: 15px; color: #ff9800; border-color: #ff9800;">恢复原生站点（保留自定义）</button>
+    <button class="btn-sm" id="btnResetTheme" style="margin-top: 5px; border-color: var(--theme-color); color: var(--theme-color);">重置所有外观</button>
 </div>
 
 <div class="modal-overlay" id="editModal">
@@ -307,6 +291,7 @@
         <div class="input-group"><label>简介 (选填)</label><textarea id="editDesc" placeholder="写下一些说明..."></textarea></div>
         
         <div class="sort-controls" id="sortControls" style="display: none;">
+            <button class="btn-restore" id="btnRestoreSite">恢复默认</button>
             <div class="sort-btn" id="btnMoveUp">↑ 上移</div>
             <div class="sort-btn" id="btnMoveDown">↓ 下移</div>
             <div class="sort-btn" id="btnDeleteSite" style="color: #ff4757;">删除卡片</div>
@@ -321,7 +306,6 @@
 
 <input type="file" id="bgFileInput" accept="image/*" style="display: none;">
 <div id="toast"></div>
-
 <script>
     let originalData = []; 
     let mergedData = [];   
@@ -345,7 +329,6 @@
     const bgLayer = document.getElementById('bg-layer');
     const editModal = document.getElementById('editModal');
 
-    // 5张随机聊天的头像
     const chatAvatars = [
         "img/IMG_20261130_154208.png",
         "img/IMG_20261130_154202.png",
@@ -354,7 +337,6 @@
         "img/IMG_20261130_154221.png"
     ];
 
-    // 控制折叠
     window.toggleNotice = function() {
         const section = document.getElementById('noticeSection');
         const arrow = document.getElementById('noticeArrow');
@@ -415,16 +397,27 @@
     document.getElementById('btnGlassMode').onclick = function() { isDarkMode = !isDarkMode; applyGlass(); localStorage.setItem('is_dark_mode', isDarkMode); };
     document.getElementById('openSettings').onclick = () => document.getElementById('settingsPanel').classList.toggle('show');
 
-    // ======== 渲染聊天式公告 ========
+    document.getElementById('btnRestoreAll').onclick = () => {
+        if(!confirm('确定要恢复所有原生站点吗？（你自己添加的站点不会受影响）')) return;
+        localModified = {};
+        localDeleted = [];
+        localStorage.removeItem('modified_sites');
+        localStorage.removeItem('deleted_urls');
+        localSortOrder = localSortOrder.filter(url => localCustom.find(s => s.url === url));
+        localStorage.setItem('sort_order', JSON.stringify(localSortOrder));
+        buildMergedData();
+        updateCategories();
+        document.getElementById('settingsPanel').classList.remove('show');
+        showToast('✅ 原生站点已全部恢复');
+    };
+
     fetch('notice.json?t=' + new Date().getTime())
         .then(res => res.ok ? res.json() : null)
         .then(noticeData => {
             const boardList = document.getElementById('boardList');
             const guideList = document.getElementById('guideList');
             const updateList = document.getElementById('updateList');
-
             if (!noticeData) return;
-
             if(noticeData.board) {
                 noticeData.board.forEach(item => {
                     const div = document.createElement('div');
@@ -432,7 +425,6 @@
                     boardList.appendChild(div);
                 });
             }
-
             if(noticeData.guide) {
                 noticeData.guide.forEach(item => {
                     const div = document.createElement('div');
@@ -440,8 +432,6 @@
                     guideList.appendChild(div);
                 });
             }
-
-            // 聊天室更新公告
             if(noticeData.updates) {
                 noticeData.updates.forEach((item, index) => {
                     const avatarSrc = chatAvatars[index % chatAvatars.length];
@@ -449,7 +439,7 @@
                     wrap.className = 'chat-msg-wrap';
                     wrap.style.animationDelay = `${index * 0.15}s`;
                     wrap.innerHTML = `
-                        <div class="chat-msg-avatar"><img src="${avatarSrc}" alt="avatar"></div>
+                        <div class="chat-msg-avatar"><img src="${avatarSrc}" alt="avatar" onerror="this.src='https://api.dicebear.com/7.x/adventurer/svg?seed=${index}'"></div>
                         <div class="chat-msg-content">
                             <div class="chat-msg-name">系统通知 • ${item.date}</div>
                             <div class="chat-bubble">${item.text}</div>
@@ -460,7 +450,6 @@
             }
         }).catch(err => console.log("公告解析失败", err));
 
-    // ======== 渲染站点数据 ========
     fetch('links.json?t=' + new Date().getTime()).then(res => {
         if(!res.ok) throw new Error("加载失败");
         return res.json();
@@ -601,8 +590,20 @@
         if (url) {
             document.getElementById('modalTitle').textContent = '编辑站点信息';
             document.getElementById('urlInputGroup').style.display = 'none';
+            
             const site = mergedData.find(item => item.url === url);
             if (!site) return;
+
+            const isOriginal = originalData.find(s => s.url === url);
+            const isModified = localModified[url];
+            const isDeleted = localDeleted.includes(url);
+            const btnRestore = document.getElementById('btnRestoreSite');
+
+            if (isOriginal && (isModified || isDeleted)) {
+                btnRestore.style.display = 'block';
+            } else {
+                btnRestore.style.display = 'none';
+            }
 
             document.getElementById('editCategory').value = site.category;
             document.getElementById('editName').value = site.name;
@@ -613,6 +614,7 @@
         } else {
             document.getElementById('modalTitle').textContent = '添加自定义站点';
             document.getElementById('urlInputGroup').style.display = 'flex';
+            document.getElementById('btnRestoreSite').style.display = 'none';
 
             document.getElementById('editCategory').value = currentCategory;
             document.getElementById('editName').value = '';
@@ -623,6 +625,19 @@
             document.getElementById('editDesc').value = '';
         }
         editModal.classList.add('show');
+    };
+
+    document.getElementById('btnRestoreSite').onclick = () => {
+        if(!confirm('确定恢复该站点为默认状态吗？')) return;
+        if (localModified[editingSiteUrl]) {
+            delete localModified[editingSiteUrl];
+            localStorage.setItem('modified_sites', JSON.stringify(localModified));
+        }
+        if (localDeleted.includes(editingSiteUrl)) {
+            localDeleted = localDeleted.filter(u => u !== editingSiteUrl);
+            localStorage.setItem('deleted_urls', JSON.stringify(localDeleted));
+        }
+        finishSave();
     };
 
     document.getElementById('saveEdit').onclick = () => {
