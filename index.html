@@ -73,9 +73,27 @@
         .search-wrapper { position: sticky; top: 85px; z-index: 85; width: 100%; }
         .search-input { width: 100%; padding: 12px 20px; color: var(--text-color); font-size: 14px; outline: none; border-radius: var(--radius-main); }
 
-        .notice-area { display: flex; flex-direction: column; gap: 10px; margin-top: 5px; }
-        .sys-message { align-self: center; font-size: 13px; padding: 12px 20px; border-radius: 20px; text-align: center; line-height: 1.6; color: var(--text-color); animation: fadeInDown 0.5s ease forwards; }
+        /* ====== 新公告区样式 ====== */
+        .notice-section { display: flex; flex-direction: column; gap: 15px; margin-top: 5px; }
+        
+        /* 留言板区 */
+        .board-panel { padding: 18px 20px; }
+        .board-title { font-size: 15px; font-weight: 800; color: var(--theme-color); margin-bottom: 10px; display: flex; align-items: center; gap: 6px;}
+        .board-list { font-size: 13px; line-height: 1.6; color: var(--text-color); display: flex; flex-direction: column; gap: 6px;}
+        
+        /* 指引区 */
+        .guide-panel { padding: 15px 20px; background: rgba(var(--glass-rgb), calc(var(--glass-alpha) - 0.05)); }
+        .guide-title { font-size: 13px; font-weight: 800; color: var(--text-desc-color); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;}
+        .guide-list { font-size: 12px; line-height: 1.7; color: var(--text-desc-color); column-count: 2; column-gap: 15px;}
+        @media (max-width: 400px) { .guide-list { column-count: 1; } }
 
+        /* 气泡更新区 */
+        .chat-updates { display: flex; flex-direction: column; gap: 12px; margin-top: 5px; }
+        .update-bubble-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px;}
+        .update-date { font-size: 11px; color: var(--text-desc-color); background: rgba(var(--glass-rgb), 0.3); padding: 2px 10px; border-radius: 10px; border: 1px solid var(--glass-border);}
+        .sys-message { align-self: center; font-size: 13px; padding: 12px 20px; border-radius: 20px; text-align: center; line-height: 1.6; color: var(--text-color); animation: fadeInDown 0.5s ease forwards; width: 100%;}
+
+        /* ====== 站点的旧样式（保持不变） ====== */
         .category-scroll { display: flex; gap: 10px; overflow-x: auto; padding: 5px 0; scrollbar-width: none; position: sticky; top: 135px; z-index: 80; }
         .category-scroll::-webkit-scrollbar { display: none; }
         .category-btn {
@@ -135,11 +153,7 @@
             display: inline-flex; justify-content: center; align-items: center; gap: 5px;
             text-decoration: none;
         }
-        
-        /* 统一使用主题色的功能按钮 */
         .btn-theme { background: var(--theme-color); color: #fff; }
-        .btn-theme:active { opacity: 0.8; }
-        
         .btn-manage { background: rgba(150,150,150,0.2); color: var(--text-color); }
 
         .float-controls { position: fixed; bottom: 30px; right: 20px; display: flex; flex-direction: column; gap: 12px; z-index: 100; }
@@ -151,8 +165,8 @@
         }
         .float-btn:active { transform: scale(0.9); }
 
+        /* 设置与弹窗 (原样) */
         .control-panel, .modal-box { background: rgba(var(--glass-rgb), 0.95) !important; backdrop-filter: blur(20px) !important; border: 2px solid var(--glass-border); }
-        
         .control-panel { position: fixed; bottom: 90px; right: 20px; width: 300px; padding: 20px; display: none; flex-direction: column; gap: 15px; z-index: 99; max-height: 75vh; overflow-y: auto; border-radius: var(--radius-main); }
         .control-panel.show { display: flex; animation: fadeInDown 0.3s ease; }
         .panel-title { font-size: 15px; font-weight: bold; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; color: var(--text-color); }
@@ -228,7 +242,30 @@
         <input type="text" id="searchInput" class="search-input glass-panel" placeholder="🔍 搜索站点名称或简介...">
     </div>
 
-    <div class="notice-area" id="noticeArea"></div>
+    <!-- 改造后的公告区域 -->
+    <div class="notice-section">
+        <!-- 留言板区 -->
+        <div class="board-panel glass-panel">
+            <div class="board-title">📢 站长留言板</div>
+            <div class="board-list" id="boardList">
+                <!-- JS 动态渲染 -->
+            </div>
+        </div>
+        
+        <!-- 指引区 -->
+        <div class="guide-panel glass-panel">
+            <div class="guide-title">💡 使用指南</div>
+            <div class="guide-list" id="guideList">
+                <!-- JS 动态渲染 -->
+            </div>
+        </div>
+
+        <!-- 更新气泡区 -->
+        <div class="chat-updates" id="updateList">
+            <!-- JS 动态渲染 -->
+        </div>
+    </div>
+
     <div class="category-scroll" id="categoryScroll"></div>
     <div class="link-list" id="linkList"></div>
 </div>
@@ -284,12 +321,8 @@
             <input type="url" id="editUrl" placeholder="https://example.com/">
         </div>
 
-        <div class="input-group">
-            <label>备用跳转链接 (多个用英文逗号隔开)</label>
-            <input type="text" id="editBackupUrls" placeholder="https://backup1.com, https://backup2.com">
-        </div>
-
-        <div class="input-group"><label>URL接口 (多个用英文逗号隔开)</label><input type="text" id="editApis" placeholder="https://api.com/v1, https://api2.com/v1"></div>
+        <div class="input-group"><label>备用跳转链接 (逗号隔开)</label><input type="text" id="editBackupUrls" placeholder="https://backup1.com, https://backup2.com"></div>
+        <div class="input-group"><label>URL接口 (逗号隔开)</label><input type="text" id="editApis" placeholder="https://api.com/v1, https://api2.com/v1"></div>
         <div class="input-group"><label>补空回网址 (选填)</label><input type="url" id="editFillUrl" placeholder="https://example.com/fill"></div>
         <div class="input-group"><label>简介 (选填)</label><textarea id="editDesc" placeholder="写下一些说明..."></textarea></div>
         
@@ -380,19 +413,64 @@
     document.getElementById('btnGlassMode').onclick = function() { isDarkMode = !isDarkMode; applyGlass(); localStorage.setItem('is_dark_mode', isDarkMode); };
     document.getElementById('openSettings').onclick = () => document.getElementById('settingsPanel').classList.toggle('show');
 
+    // ======== 渲染新公告区域 ========
     fetch('notice.json?t=' + new Date().getTime())
-        .then(res => res.ok ? res.json() : [])
+        .then(res => res.ok ? res.json() : null)
         .then(noticeData => {
-            const container = document.getElementById('noticeArea');
-            noticeData.forEach((msg, index) => {
-                const div = document.createElement('div');
-                div.className = 'sys-message glass-panel';
-                div.innerHTML = msg;
-                div.style.animationDelay = `${index * 0.2}s`;
-                container.appendChild(div);
-            });
+            const boardList = document.getElementById('boardList');
+            const guideList = document.getElementById('guideList');
+            const updateList = document.getElementById('updateList');
+
+            if (!noticeData) {
+                boardList.innerHTML = '<div>暂无留言</div>';
+                return;
+            }
+
+            // 兼容老格式（如果返回的是数组）
+            if (Array.isArray(noticeData)) {
+                noticeData.forEach(msg => {
+                    const div = document.createElement('div');
+                    div.className = 'sys-message glass-panel';
+                    div.innerHTML = msg;
+                    updateList.appendChild(div);
+                });
+                return;
+            }
+
+            // 1. 渲染留言板
+            if(noticeData.board && noticeData.board.length > 0) {
+                noticeData.board.forEach(item => {
+                    const div = document.createElement('div');
+                    div.innerHTML = item;
+                    boardList.appendChild(div);
+                });
+            }
+
+            // 2. 渲染指引
+            if(noticeData.guide && noticeData.guide.length > 0) {
+                noticeData.guide.forEach(item => {
+                    const div = document.createElement('div');
+                    div.innerHTML = item;
+                    guideList.appendChild(div);
+                });
+            }
+
+            // 3. 渲染更新气泡
+            if(noticeData.updates && noticeData.updates.length > 0) {
+                noticeData.updates.forEach((item, index) => {
+                    const wrap = document.createElement('div');
+                    wrap.className = 'update-bubble-wrap';
+                    wrap.style.animationDelay = `${index * 0.15}s`;
+                    wrap.innerHTML = `
+                        <div class="update-date">${item.date} 更新</div>
+                        <div class="sys-message glass-panel">${item.text}</div>
+                    `;
+                    updateList.appendChild(wrap);
+                });
+            }
         }).catch(() => {});
 
+    // ======== 渲染站点数据 ========
     fetch('links.json?t=' + new Date().getTime()).then(res => res.json()).then(linksData => {
         originalData = linksData;
         buildMergedData();
@@ -457,7 +535,6 @@
         displayData.forEach((item, index) => {
             const shortDesc = item.desc ? (item.desc.length > 15 ? item.desc.substring(0, 15) + '...' : item.desc) : '暂无描述';
             
-            // URL接口按钮
             let apiBlock = '';
             if (item.apis && item.apis['国内'] && item.apis['国内'].length > 0) {
                 apiBlock = '<div class="api-btn-container">';
@@ -467,7 +544,6 @@
                 apiBlock += '</div>';
             }
 
-            // 备用链接按钮组（统一主题色）
             let backupBtns = '';
             if (item.backup_urls && item.backup_urls.length > 0) {
                 backupBtns = '<div class="action-btn-group" style="margin-top:0; margin-bottom:10px;">';
@@ -477,7 +553,6 @@
                 backupBtns += '</div>';
             }
 
-            // 补空回按钮（统一主题色）
             let fillBtn = item.fill_empty_url 
                 ? `<a href="${item.fill_empty_url}" target="_blank" onclick="event.stopPropagation()" class="action-btn btn-theme">🛠️ 补空回</a>` 
                 : '';
