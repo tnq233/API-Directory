@@ -368,7 +368,6 @@
     "icon": "🐟",
     "apis": { "国内": ["https://qiudaoy.com/v1"] }
   },
-  ,
   {
     "category": "最新加入",
     "name": "EazyData API",
