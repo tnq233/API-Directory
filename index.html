@@ -135,7 +135,11 @@
             display: inline-flex; justify-content: center; align-items: center; gap: 5px;
             text-decoration: none;
         }
-        .btn-fill { background: #ff9800; color: #fff; }
+        
+        /* 统一使用主题色的功能按钮 */
+        .btn-theme { background: var(--theme-color); color: #fff; }
+        .btn-theme:active { opacity: 0.8; }
+        
         .btn-manage { background: rgba(150,150,150,0.2); color: var(--text-color); }
 
         .float-controls { position: fixed; bottom: 30px; right: 20px; display: flex; flex-direction: column; gap: 12px; z-index: 100; }
@@ -275,10 +279,14 @@
         <div class="input-group"><label>分组</label><select id="editCategory"></select></div>
         <div class="input-group"><label>站点名称 (必填)</label><input type="text" id="editName" placeholder="例如：某某 API"></div>
         
-        <!-- 核心：只有新增时才显示的输入框 -->
         <div class="input-group" id="urlInputGroup">
             <label>跳转链接 (必填)</label>
             <input type="url" id="editUrl" placeholder="https://example.com/">
+        </div>
+
+        <div class="input-group">
+            <label>备用跳转链接 (多个用英文逗号隔开)</label>
+            <input type="text" id="editBackupUrls" placeholder="https://backup1.com, https://backup2.com">
         </div>
 
         <div class="input-group"><label>URL接口 (多个用英文逗号隔开)</label><input type="text" id="editApis" placeholder="https://api.com/v1, https://api2.com/v1"></div>
@@ -302,7 +310,6 @@
 <div id="toast"></div>
 
 <script>
-    // 核心数据仓库
     let originalData = []; 
     let mergedData = [];   
     let currentCategory = '';
@@ -311,7 +318,6 @@
     let glassOpacity = parseInt(localStorage.getItem('glass_opacity')) || 70; 
     let searchKeyword = '';
 
-    // 本地存储
     let localDeleted = JSON.parse(localStorage.getItem('deleted_urls') || '[]');
     let localModified = JSON.parse(localStorage.getItem('modified_sites') || '{}'); 
     let localCustom = JSON.parse(localStorage.getItem('custom_sites') || '[]');
@@ -326,7 +332,6 @@
     const bgLayer = document.getElementById('bg-layer');
     const editModal = document.getElementById('editModal');
 
-    // ========== 初始化与主题控制 ==========
     window.selectTheme = function(themeClass) { localStorage.setItem('site_theme', themeClass); initTheme(); };
     function initTheme() {
         const savedTheme = localStorage.getItem('site_theme') || 'theme-jingzhe';
@@ -375,7 +380,6 @@
     document.getElementById('btnGlassMode').onclick = function() { isDarkMode = !isDarkMode; applyGlass(); localStorage.setItem('is_dark_mode', isDarkMode); };
     document.getElementById('openSettings').onclick = () => document.getElementById('settingsPanel').classList.toggle('show');
 
-    // ========== 数据与渲染 ==========
     fetch('notice.json?t=' + new Date().getTime())
         .then(res => res.ok ? res.json() : [])
         .then(noticeData => {
@@ -453,6 +457,7 @@
         displayData.forEach((item, index) => {
             const shortDesc = item.desc ? (item.desc.length > 15 ? item.desc.substring(0, 15) + '...' : item.desc) : '暂无描述';
             
+            // URL接口按钮
             let apiBlock = '';
             if (item.apis && item.apis['国内'] && item.apis['国内'].length > 0) {
                 apiBlock = '<div class="api-btn-container">';
@@ -462,8 +467,19 @@
                 apiBlock += '</div>';
             }
 
+            // 备用链接按钮组（统一主题色）
+            let backupBtns = '';
+            if (item.backup_urls && item.backup_urls.length > 0) {
+                backupBtns = '<div class="action-btn-group" style="margin-top:0; margin-bottom:10px;">';
+                item.backup_urls.forEach((bUrl, i) => {
+                    backupBtns += `<a href="${bUrl}" target="_blank" onclick="event.stopPropagation()" class="action-btn btn-theme">🔗 备用链接${i+1}</a>`;
+                });
+                backupBtns += '</div>';
+            }
+
+            // 补空回按钮（统一主题色）
             let fillBtn = item.fill_empty_url 
-                ? `<a href="${item.fill_empty_url}" target="_blank" onclick="event.stopPropagation()" class="action-btn btn-fill">🛠️ 补空回</a>` 
+                ? `<a href="${item.fill_empty_url}" target="_blank" onclick="event.stopPropagation()" class="action-btn btn-theme">🛠️ 补空回</a>` 
                 : '';
 
             const div = document.createElement('div');
@@ -482,6 +498,7 @@
                 </div>
                 <div class="bubble-detail">
                     ${apiBlock}
+                    ${backupBtns}
                     <div class="detail-row"><div class="detail-label">简介</div><div class="detail-val">${item.desc ? item.desc.replace(/\n/g, '<br>') : '暂无'}</div></div>
                     
                     <div class="action-btn-group">
@@ -504,7 +521,6 @@
         navigator.clipboard.writeText(text).then(() => showToast('✅ 复制成功')).catch(() => showToast('❌ 复制失败'));
     };
 
-    // ========== 核心编辑控制 ==========
     document.getElementById('openAddModal').onclick = () => openEditModal(null);
     document.getElementById('cancelEdit').onclick = () => editModal.classList.remove('show');
 
@@ -513,9 +529,7 @@
         document.getElementById('sortControls').style.display = url ? 'flex' : 'none';
         
         if (url) {
-            // 编辑已有站点
             document.getElementById('modalTitle').textContent = '编辑站点信息';
-            // 核心改动：隐藏跳转链接输入框，防止恶意修改
             document.getElementById('urlInputGroup').style.display = 'none';
 
             const site = mergedData.find(item => item.url === url);
@@ -523,19 +537,18 @@
 
             document.getElementById('editCategory').value = site.category;
             document.getElementById('editName').value = site.name;
-            // document.getElementById('editUrl').value = site.url; // 废弃
+            document.getElementById('editBackupUrls').value = site.backup_urls ? site.backup_urls.join(', ') : '';
             document.getElementById('editApis').value = site.apis && site.apis['国内'] ? site.apis['国内'].join(', ') : '';
             document.getElementById('editFillUrl').value = site.fill_empty_url || '';
             document.getElementById('editDesc').value = site.desc || '';
         } else {
-            // 新增站点
             document.getElementById('modalTitle').textContent = '添加自定义站点';
-            // 核心改动：新增时显示跳转链接输入框
             document.getElementById('urlInputGroup').style.display = 'flex';
 
             document.getElementById('editCategory').value = currentCategory;
             document.getElementById('editName').value = '';
             document.getElementById('editUrl').value = '';
+            document.getElementById('editBackupUrls').value = '';
             document.getElementById('editApis').value = '';
             document.getElementById('editFillUrl').value = '';
             document.getElementById('editDesc').value = '';
@@ -546,9 +559,8 @@
     document.getElementById('saveEdit').onclick = () => {
         const cat = document.getElementById('editCategory').value;
         const name = document.getElementById('editName').value.trim();
-        let finalUrl = editingSiteUrl; // 如果是编辑，默认取原来的URL
+        let finalUrl = editingSiteUrl; 
         
-        // 如果是新增，才去读取输入框
         if (!editingSiteUrl) {
             finalUrl = document.getElementById('editUrl').value.trim();
             if (!name || !finalUrl) return showToast('名称和跳转链接必填！');
@@ -556,9 +568,16 @@
             if (!name) return showToast('名称必填！');
         }
 
+        const backupUrlsStr = document.getElementById('editBackupUrls').value.trim();
         const apisStr = document.getElementById('editApis').value.trim();
         const fillUrl = document.getElementById('editFillUrl').value.trim();
         const desc = document.getElementById('editDesc').value.trim();
+
+        let backupUrlsArr = null;
+        if (backupUrlsStr) {
+            backupUrlsArr = backupUrlsStr.split(',').map(s => s.trim()).filter(s => s);
+            if (backupUrlsArr.length === 0) backupUrlsArr = null;
+        }
 
         let apisObj = null;
         if (apisStr) {
@@ -568,6 +587,7 @@
 
         const siteData = {
             category: cat, name, url: finalUrl, desc,
+            backup_urls: backupUrlsArr,
             apis: apisObj,
             fill_empty_url: fillUrl || null
         };
@@ -593,7 +613,6 @@
         finishSave();
     };
 
-    // 删除
     document.getElementById('btnDeleteSite').onclick = () => {
         if (!confirm('确定要删除这个站点吗？')) return;
         if (localCustom.find(s => s.url === editingSiteUrl)) {
@@ -608,7 +627,6 @@
         finishSave();
     };
 
-    // 排序
     function moveSite(direction) {
         let catSites = mergedData.filter(s => s.category === document.getElementById('editCategory').value);
         let currentIndex = catSites.findIndex(s => s.url === editingSiteUrl);
@@ -653,7 +671,6 @@
 
     function showToast(msg) { toast.textContent = msg; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2000); }
 
-    // 背景与特效
     document.getElementById('btnUploadBg').onclick = () => document.getElementById('bgFileInput').click();
     document.getElementById('bgFileInput').onchange = function(e) {
         const file = e.target.files[0]; if (!file) return;
