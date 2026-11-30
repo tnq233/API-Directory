@@ -60,41 +60,24 @@
             border-radius: var(--radius-main); transition: background 0.3s, backdrop-filter 0.3s, border-radius 0.3s;
         }
 
+        /* 头部不再吸顶，且可点击 */
+        .chat-header { display: flex; align-items: center; gap: 12px; padding: 15px; cursor: pointer; transition: transform 0.2s;}
+        .chat-header:active { transform: scale(0.98); }
+        .avatar { width: 50px; height: 50px; border-radius: 50%; overflow: hidden; border: 2px solid var(--glass-border); flex-shrink: 0; }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+        
         .header-info h1 { font-size: 20px; margin-bottom: 4px; font-weight: 800; letter-spacing: 1px; display: flex; align-items: center; gap: 8px; color: var(--text-color); }
         .header-info h1::before, .header-info h1::after { content: ''; display: inline-block; width: 20px; height: 6px; background: var(--theme-color); border-radius: 3px; box-shadow: 0 4px 0 rgba(150,150,150,0.3); }
         .header-info h1::before { transform: rotate(-15deg) translateY(-2px); }
         .header-info h1::after { transform: rotate(15deg) translateY(-2px); }
+        .header-info p { font-size: 12px; opacity: 0.9; display: flex; justify-content: space-between; align-items: center;}
+        .arrow-icon { font-size: 10px; transition: transform 0.3s; }
 
-        .chat-header { display: flex; align-items: center; gap: 12px; padding: 15px; position: sticky; top: 10px; z-index: 90; }
-        .avatar { width: 50px; height: 50px; border-radius: 50%; overflow: hidden; cursor: pointer; border: 2px solid var(--glass-border); flex-shrink: 0; }
-        .avatar img { width: 100%; height: 100%; object-fit: cover; }
-        .header-info p { font-size: 12px; opacity: 0.9; }
-
-        .search-wrapper { position: sticky; top: 85px; z-index: 85; width: 100%; }
+        /* 搜索栏和分组吸顶调整 */
+        .search-wrapper { position: sticky; top: 10px; z-index: 85; width: 100%; }
         .search-input { width: 100%; padding: 12px 20px; color: var(--text-color); font-size: 14px; outline: none; border-radius: var(--radius-main); }
-
-        /* ====== 新公告区样式 ====== */
-        .notice-section { display: flex; flex-direction: column; gap: 15px; margin-top: 5px; }
         
-        /* 留言板区 */
-        .board-panel { padding: 18px 20px; }
-        .board-title { font-size: 15px; font-weight: 800; color: var(--theme-color); margin-bottom: 10px; display: flex; align-items: center; gap: 6px;}
-        .board-list { font-size: 13px; line-height: 1.6; color: var(--text-color); display: flex; flex-direction: column; gap: 6px;}
-        
-        /* 指引区 */
-        .guide-panel { padding: 15px 20px; background: rgba(var(--glass-rgb), calc(var(--glass-alpha) - 0.05)); }
-        .guide-title { font-size: 13px; font-weight: 800; color: var(--text-desc-color); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;}
-        .guide-list { font-size: 12px; line-height: 1.7; color: var(--text-desc-color); column-count: 2; column-gap: 15px;}
-        @media (max-width: 400px) { .guide-list { column-count: 1; } }
-
-        /* 气泡更新区 */
-        .chat-updates { display: flex; flex-direction: column; gap: 12px; margin-top: 5px; }
-        .update-bubble-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px;}
-        .update-date { font-size: 11px; color: var(--text-desc-color); background: rgba(var(--glass-rgb), 0.3); padding: 2px 10px; border-radius: 10px; border: 1px solid var(--glass-border);}
-        .sys-message { align-self: center; font-size: 13px; padding: 12px 20px; border-radius: 20px; text-align: center; line-height: 1.6; color: var(--text-color); animation: fadeInDown 0.5s ease forwards; width: 100%;}
-
-        /* ====== 站点的旧样式（保持不变） ====== */
-        .category-scroll { display: flex; gap: 10px; overflow-x: auto; padding: 5px 0; scrollbar-width: none; position: sticky; top: 135px; z-index: 80; }
+        .category-scroll { display: flex; gap: 10px; overflow-x: auto; padding: 5px 0; scrollbar-width: none; position: sticky; top: 70px; z-index: 80; }
         .category-scroll::-webkit-scrollbar { display: none; }
         .category-btn {
             padding: 10px 20px; color: var(--text-color);
@@ -103,69 +86,73 @@
         }
         .category-btn.active { background: var(--theme-color) !important; color: #fff !important; border-color: var(--theme-color) !important; transform: translateY(-2px); }
 
+        /* 折叠公告区 */
+        .notice-section { display: none; flex-direction: column; gap: 15px; margin-top: 5px; animation: fadeInDown 0.3s ease;}
+        .notice-section.show { display: flex; }
+        
+        /* 留言板 */
+        .board-panel { padding: 18px 20px; }
+        .board-title { font-size: 15px; font-weight: 800; color: var(--theme-color); margin-bottom: 10px; display: flex; align-items: center; gap: 6px;}
+        .board-list { font-size: 13px; line-height: 1.6; color: var(--text-color); display: flex; flex-direction: column; gap: 6px;}
+        
+        /* 指引紧凑版 */
+        .guide-panel { padding: 12px 15px; background: rgba(var(--glass-rgb), calc(var(--glass-alpha) - 0.05)); }
+        .guide-title { font-size: 13px; font-weight: 800; color: var(--text-desc-color); margin-bottom: 6px;}
+        .guide-list { font-size: 12px; line-height: 1.6; color: var(--text-desc-color); column-count: 2; column-gap: 10px;}
+
+        /* 聊天式公告 */
+        .chat-updates { display: flex; flex-direction: column; gap: 15px; margin-top: 5px; }
+        .chat-msg-wrap { display: flex; align-items: flex-start; gap: 10px; animation: fadeInUp 0.4s ease forwards; }
+        .chat-msg-avatar { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; border: 1.5px solid var(--glass-border); flex-shrink: 0;}
+        .chat-msg-avatar img { width: 100%; height: 100%; object-fit: cover;}
+        .chat-msg-content { display: flex; flex-direction: column; max-width: 80%; }
+        .chat-msg-name { font-size: 11px; color: var(--text-desc-color); margin-bottom: 4px; margin-left: 5px;}
+        .chat-bubble { 
+            background: var(--glass-rgb); color: #333; padding: 12px 16px; border-radius: 4px 20px 20px 20px; 
+            font-size: 13px; line-height: 1.5; box-shadow: 0 2px 8px rgba(0,0,0,0.05); border: 1px solid var(--glass-border);
+        }
+        body.dark-mode .chat-bubble { background: #2a2a2a; color: #fff; border-color: #444; }
+
+        /* 站点列表 */
         .link-list { display: flex; flex-direction: column; gap: 12px; }
         .link-bubble { overflow: hidden; animation: fadeInUp 0.4s ease forwards; position: relative; }
-        
         .link-bubble.warned { border-color: rgba(214, 146, 158, 0.8) !important; }
         .link-bubble.expanded { box-shadow: 0 8px 25px rgba(0,0,0,0.1); transform: translateY(-2px); background: rgba(var(--glass-rgb), calc(var(--glass-alpha) + 0.1)); }
 
         .bubble-header { display: flex; align-items: center; padding: 15px; cursor: pointer; justify-content: space-between; transition: padding 0.3s; }
         .bubble-info { display: flex; align-items: center; gap: 12px; flex: 1; }
         .bubble-icon { width: 45px; height: 45px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; justify-content: center; align-items: center; font-size: 22px; flex-shrink: 0; border: 1px solid var(--glass-border); }
-        
         .bubble-text { display: flex; flex-direction: column; align-items: flex-start; }
-        
         .site-name-link {
             font-size: 17px; font-weight: 700; color: var(--theme-color);
             text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
-            margin-bottom: 4px; transition: opacity 0.2s;
-            width: fit-content; 
+            margin-bottom: 4px; transition: opacity 0.2s; width: fit-content; 
         }
-        .site-name-link:active { opacity: 0.7; }
         .site-name-link::after { content: '↗'; font-size: 14px; font-weight: normal; opacity: 0.6; }
-        
         .warn-badge { background: #d6929e; color: white; font-size: 10px; padding: 2px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
         .bubble-desc-short { font-size: 13px; color: var(--text-desc-color); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
-        
         .fav-btn { font-size: 22px; color: rgba(150,150,150,0.6); transition: 0.2s; cursor: pointer; padding: 5px;}
         .fav-btn.active { color: #d6929e; transform: scale(1.1); }
 
         .bubble-detail { display: none; padding: 0 15px 15px 15px; animation: fadeIn 0.3s ease forwards; transition: padding 0.3s;}
         .link-bubble.expanded .bubble-detail { display: block; }
-        
         .detail-row { font-size: 13px; margin-bottom: 8px; line-height: 1.5; display: flex; border-bottom: 1px dashed var(--glass-border); padding-bottom: 8px; }
         .detail-label { width: 70px; color: var(--text-desc-color); flex-shrink: 0; }
         .detail-val { flex: 1; font-weight: 500; word-break: break-all; }
         .detail-val.remark { color: #d6929e; }
 
         .api-btn-container { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-        .api-copy-btn { 
-            background: rgba(var(--glass-rgb), 0.5); border: 1px solid var(--theme-color); 
-            color: var(--theme-color); padding: 8px 16px; border-radius: var(--radius-sm); 
-            font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
-        }
+        .api-copy-btn { background: rgba(var(--glass-rgb), 0.5); border: 1px solid var(--theme-color); color: var(--theme-color); padding: 8px 16px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;}
         .api-copy-btn:active { background: var(--theme-color); color: #fff; }
 
         .action-btn-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-        .action-btn { 
-            padding: 10px 16px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; 
-            text-align: center; cursor: pointer; border: none; transition: all 0.2s; 
-            display: inline-flex; justify-content: center; align-items: center; gap: 5px;
-            text-decoration: none;
-        }
+        .action-btn { padding: 10px 16px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; text-align: center; cursor: pointer; border: none; transition: all 0.2s; display: inline-flex; justify-content: center; align-items: center; gap: 5px; text-decoration: none;}
         .btn-theme { background: var(--theme-color); color: #fff; }
         .btn-manage { background: rgba(150,150,150,0.2); color: var(--text-color); }
 
         .float-controls { position: fixed; bottom: 30px; right: 20px; display: flex; flex-direction: column; gap: 12px; z-index: 100; }
-        .float-btn { 
-            width: 50px; height: 50px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 22px; cursor: pointer; color: var(--text-color); transition: all 0.3s; 
-            border: 2px solid var(--glass-border); box-shadow: var(--shadow);
-            background: rgba(var(--glass-rgb), calc(var(--glass-alpha) + 0.2));
-            backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur));
-        }
-        .float-btn:active { transform: scale(0.9); }
+        .float-btn { width: 50px; height: 50px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 22px; cursor: pointer; color: var(--text-color); transition: all 0.3s; border: 2px solid var(--glass-border); box-shadow: var(--shadow); background: rgba(var(--glass-rgb), calc(var(--glass-alpha) + 0.2)); backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur));}
 
-        /* 设置与弹窗 (原样) */
         .control-panel, .modal-box { background: rgba(var(--glass-rgb), 0.95) !important; backdrop-filter: blur(20px) !important; border: 2px solid var(--glass-border); }
         .control-panel { position: fixed; bottom: 90px; right: 20px; width: 300px; padding: 20px; display: none; flex-direction: column; gap: 15px; z-index: 99; max-height: 75vh; overflow-y: auto; border-radius: var(--radius-main); }
         .control-panel.show { display: flex; animation: fadeInDown 0.3s ease; }
@@ -175,7 +162,6 @@
         .theme-item { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
         .theme-name { font-size: 11px; color: var(--text-desc-color);}
         .color-swatch { width: 36px; height: 36px; border-radius: 50%; border: 2px solid transparent; transition: transform 0.2s; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        .color-swatch:hover { transform: scale(1.1); }
         .color-swatch.active { border-color: var(--text-color); transform: scale(1.1); }
         
         .swatch-jingzhe { background: linear-gradient(135deg, #e9f0e6 50%, #dce8d5 50%); }
@@ -186,7 +172,6 @@
         .swatch-yese { background: linear-gradient(45deg, #0f0f15 50%, #1a1a2e 50%); }
         .swatch-yunhai { background: url('img/mmexport1793733959765.jpg') center/cover; }
         .swatch-custom { background: linear-gradient(45deg, #ff9a9e, #fecfef); position: relative; overflow: hidden;}
-        .swatch-custom::after { content: '🖼️'; position: absolute; font-size: 14px; left: 50%; top: 50%; transform: translate(-50%, -50%); }
 
         .shape-grid { display: flex; gap: 10px; margin-top: 5px; justify-content: space-between;}
         .shape-btn { flex: 1; padding: 8px; text-align: center; font-size: 13px; border-radius: 8px; cursor: pointer; border: 1px solid var(--glass-border); background: rgba(150,150,150,0.1); transition: 0.2s; color: var(--text-color);}
@@ -208,14 +193,13 @@
         .modal-box h3 { font-size: 18px; margin-bottom: 5px; color: var(--text-color);}
         .input-group { display: flex; flex-direction: column; gap: 6px; }
         .input-group label { font-size: 13px; font-weight: 600; color: var(--text-color);}
-        .input-group input, .input-group select, .input-group textarea {
-            width: 100%; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--glass-border);
-            background: rgba(150,150,150,0.1); color: var(--text-color); font-size: 14px; outline: none;
-        }
-        .input-group textarea { resize: vertical; min-height: 60px; }
-
+        .input-group input, .input-group select, .input-group textarea { width: 100%; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--glass-border); background: rgba(150,150,150,0.1); color: var(--text-color); font-size: 14px; outline: none;}
+        
         .sort-controls { display: flex; gap: 8px; margin-top: 10px; justify-content: flex-end;}
         .sort-btn { padding: 6px 12px; background: rgba(150,150,150,0.2); border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: bold; color: var(--text-color);}
+
+        #toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.8); color: #fff; padding: 10px 20px; border-radius: 20px; font-size: 14px; z-index: 300; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+        #toast.show { opacity: 1; }
 
         @keyframes fadeInDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -228,45 +212,41 @@
 <canvas id="fx-canvas"></canvas>
 
 <div class="chat-container">
-    <div class="chat-header glass-panel">
-        <div class="avatar" id="avatar">
+    <!-- 头部：点击触发折叠 -->
+    <div class="chat-header glass-panel" onclick="toggleNotice()">
+        <div class="avatar">
             <img src="img/mmexport1793734398403.jpg" alt="头像">
         </div>
-        <div class="header-info">
+        <div class="header-info" style="flex-grow: 1;">
             <h1>api合集</h1>
-            <p id="typewriter">正在连接服务器...</p>
+            <p>点击展开 / 收起公告板 <span class="arrow-icon" id="noticeArrow">▼</span></p>
         </div>
     </div>
 
+    <!-- 折叠的内容区 -->
+    <div class="notice-section" id="noticeSection">
+        <div class="board-panel glass-panel">
+            <div class="board-title">📢 留言板</div>
+            <div class="board-list" id="boardList"></div>
+        </div>
+        
+        <div class="guide-panel glass-panel">
+            <div class="guide-title">💡 使用指南</div>
+            <div class="guide-list" id="guideList"></div>
+        </div>
+
+        <div class="chat-updates" id="updateList"></div>
+    </div>
+
+    <!-- 吸顶的搜索框 -->
     <div class="search-wrapper">
         <input type="text" id="searchInput" class="search-input glass-panel" placeholder="🔍 搜索站点名称或简介...">
     </div>
 
-    <!-- 改造后的公告区域 -->
-    <div class="notice-section">
-        <!-- 留言板区 -->
-        <div class="board-panel glass-panel">
-            <div class="board-title">📢 站长留言板</div>
-            <div class="board-list" id="boardList">
-                <!-- JS 动态渲染 -->
-            </div>
-        </div>
-        
-        <!-- 指引区 -->
-        <div class="guide-panel glass-panel">
-            <div class="guide-title">💡 使用指南</div>
-            <div class="guide-list" id="guideList">
-                <!-- JS 动态渲染 -->
-            </div>
-        </div>
-
-        <!-- 更新气泡区 -->
-        <div class="chat-updates" id="updateList">
-            <!-- JS 动态渲染 -->
-        </div>
-    </div>
-
+    <!-- 吸顶的分类标签 -->
     <div class="category-scroll" id="categoryScroll"></div>
+    
+    <!-- 站点列表 -->
     <div class="link-list" id="linkList"></div>
 </div>
 
@@ -365,6 +345,28 @@
     const bgLayer = document.getElementById('bg-layer');
     const editModal = document.getElementById('editModal');
 
+    // 5张随机聊天的头像
+    const chatAvatars = [
+        "img/IMG_20261130_154208.png",
+        "img/IMG_20261130_154202.png",
+        "img/IMG_20261130_154153.png",
+        "img/IMG_20261130_154146.png",
+        "img/IMG_20261130_154221.png"
+    ];
+
+    // 控制折叠
+    window.toggleNotice = function() {
+        const section = document.getElementById('noticeSection');
+        const arrow = document.getElementById('noticeArrow');
+        if(section.classList.contains('show')) {
+            section.classList.remove('show');
+            arrow.style.transform = 'rotate(0deg)';
+        } else {
+            section.classList.add('show');
+            arrow.style.transform = 'rotate(180deg)';
+        }
+    };
+
     window.selectTheme = function(themeClass) { localStorage.setItem('site_theme', themeClass); initTheme(); };
     function initTheme() {
         const savedTheme = localStorage.getItem('site_theme') || 'theme-jingzhe';
@@ -413,7 +415,7 @@
     document.getElementById('btnGlassMode').onclick = function() { isDarkMode = !isDarkMode; applyGlass(); localStorage.setItem('is_dark_mode', isDarkMode); };
     document.getElementById('openSettings').onclick = () => document.getElementById('settingsPanel').classList.toggle('show');
 
-    // ======== 渲染新公告区域 ========
+    // ======== 渲染聊天式公告 ========
     fetch('notice.json?t=' + new Date().getTime())
         .then(res => res.ok ? res.json() : null)
         .then(noticeData => {
@@ -421,24 +423,9 @@
             const guideList = document.getElementById('guideList');
             const updateList = document.getElementById('updateList');
 
-            if (!noticeData) {
-                boardList.innerHTML = '<div>暂无留言</div>';
-                return;
-            }
+            if (!noticeData) return;
 
-            // 兼容老格式（如果返回的是数组）
-            if (Array.isArray(noticeData)) {
-                noticeData.forEach(msg => {
-                    const div = document.createElement('div');
-                    div.className = 'sys-message glass-panel';
-                    div.innerHTML = msg;
-                    updateList.appendChild(div);
-                });
-                return;
-            }
-
-            // 1. 渲染留言板
-            if(noticeData.board && noticeData.board.length > 0) {
+            if(noticeData.board) {
                 noticeData.board.forEach(item => {
                     const div = document.createElement('div');
                     div.innerHTML = item;
@@ -446,8 +433,7 @@
                 });
             }
 
-            // 2. 渲染指引
-            if(noticeData.guide && noticeData.guide.length > 0) {
+            if(noticeData.guide) {
                 noticeData.guide.forEach(item => {
                     const div = document.createElement('div');
                     div.innerHTML = item;
@@ -455,29 +441,38 @@
                 });
             }
 
-            // 3. 渲染更新气泡
-            if(noticeData.updates && noticeData.updates.length > 0) {
+            // 聊天室更新公告
+            if(noticeData.updates) {
                 noticeData.updates.forEach((item, index) => {
+                    const avatarSrc = chatAvatars[index % chatAvatars.length];
                     const wrap = document.createElement('div');
-                    wrap.className = 'update-bubble-wrap';
+                    wrap.className = 'chat-msg-wrap';
                     wrap.style.animationDelay = `${index * 0.15}s`;
                     wrap.innerHTML = `
-                        <div class="update-date">${item.date} 更新</div>
-                        <div class="sys-message glass-panel">${item.text}</div>
+                        <div class="chat-msg-avatar"><img src="${avatarSrc}" alt="avatar"></div>
+                        <div class="chat-msg-content">
+                            <div class="chat-msg-name">系统通知 • ${item.date}</div>
+                            <div class="chat-bubble">${item.text}</div>
+                        </div>
                     `;
                     updateList.appendChild(wrap);
                 });
             }
-        }).catch(() => {});
+        }).catch(err => console.log("公告解析失败", err));
 
     // ======== 渲染站点数据 ========
-    fetch('links.json?t=' + new Date().getTime()).then(res => res.json()).then(linksData => {
+    fetch('links.json?t=' + new Date().getTime()).then(res => {
+        if(!res.ok) throw new Error("加载失败");
+        return res.json();
+    }).then(linksData => {
         originalData = linksData;
         buildMergedData();
         initTheme();
         updateCategories();
         initFX();
-    }).catch(err => showToast("数据加载失败"));
+    }).catch(err => {
+        document.getElementById('linkList').innerHTML = `<div style="text-align:center; padding:20px; color:#ff4757; font-weight:bold;">数据加载失败，请检查 links.json 格式！<br>（很可能是漏了逗号或括号）</div>`;
+    });
 
     function buildMergedData() {
         let base = originalData.filter(item => !localDeleted.includes(item.url));
@@ -606,7 +601,6 @@
         if (url) {
             document.getElementById('modalTitle').textContent = '编辑站点信息';
             document.getElementById('urlInputGroup').style.display = 'none';
-
             const site = mergedData.find(item => item.url === url);
             if (!site) return;
 
@@ -662,9 +656,7 @@
 
         const siteData = {
             category: cat, name, url: finalUrl, desc,
-            backup_urls: backupUrlsArr,
-            apis: apisObj,
-            fill_empty_url: fillUrl || null
+            backup_urls: backupUrlsArr, apis: apisObj, fill_empty_url: fillUrl || null
         };
 
         if (editingSiteUrl) {
