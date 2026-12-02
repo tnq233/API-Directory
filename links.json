@@ -1,6 +1,38 @@
 [
   {
     "category": "最新加入",
+    "name": "绯红酒窖",
+    "desc": "（试吃3，味道非常好，有每日签到0.2左右）\nQQ群：1132523217",
+    "url": "https://redwinexmjiang.xyz/sign-up?aff=w193",
+    "icon": "🍷",
+    "apis": { "国内": ["https://redwinexmjiang.xyz/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "折光",
+    "desc": "（试吃1每日签到固定1，充值1:1，注册后需要加入QQ群否则会被封号）\n群号315612165",
+    "url": "https://zheguang.top/register?aff=NYWER8JHH8ZB",
+    "icon": "🔮",
+    "apis": { "国内": ["https://zheguang.top/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "Nancode",
+    "desc": "（试吃2，进群再领6）\nQQ群：1109956901，站内好像没办法看到模型价格，只能自己拉取或者去QQ群里问问",
+    "url": "https://apinan.cn/sign-up?aff=X47F",
+    "icon": "💻",
+    "apis": { "国内": ["https://apinan.cn/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "波喵",
+    "desc": "（试吃20额度，充值比例1:25）\nQQ交流群143207639",
+    "url": "https://api.bomiaoant.cc/sign-up?aff=uldU",
+    "icon": "🐱",
+    "apis": { "国内": ["https://api.bomiaoant.cc/v1"] }
+  },
+  {
+    "category": "最新加入",
     "name": "4router",
     "desc": "（试吃3，模型全按量）\nQQ交流群：1094738104",
     "url": "https://4router.net/register?aff=j0jx",
@@ -355,15 +387,6 @@
     "url": "https://catcold.top/register?aff=YVAMHN6AUK22",
     "icon": "🧊",
     "apis": { "国内": ["https://catcold.top/v1"] }
-  },
-  {
-    "category": "最新加入",
-    "name": "zoo",
-    "desc": "（0.1-1左右）\n太子0.08/次，拉三人0.04/次",
-    "url": "https://zooapi.gfkfqtcx.com/sign-up?aff=M1Zp",
-    "icon": "🦁",
-    "warn": true,
-    "apis": { "国内": ["https://zooapi.gfkfqtcx.com/v1"] }
   },
   {
     "category": "最新加入",
