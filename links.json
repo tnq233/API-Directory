@@ -1,6 +1,71 @@
 [
   {
     "category": "最新加入",
+    "name": "小香风",
+    "desc": "（试吃0.5，需🔮打开，不支持无理由退款）\nQQ群号：1137324002",
+    "url": "https://littlechicai.cn/sign-up?aff=j5wp",
+    "icon": "👗",
+    "apis": { "国内": ["https://littlechicai.cn/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "酱香饼",
+    "desc": "（试吃2.5，非常小的小锅饭，哈基米4系列非常美味，模型上有很详细的风味区别可自行参考）\nQQ群1134618012",
+    "url": "https://jiangxiangbing.lol/sign-up?aff=hE7j",
+    "icon": "🥞",
+    "apis": { "国内": ["https://jiangxiangbing.lol/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "vivian1",
+    "desc": "（试吃0.2目前需要找站长领取，模型甲非常薄，充值3r起充）\n暂时没有QQ群，可以加站长微信：Little-miracle23",
+    "url": "https://vivian1.up.railway.app/sign-up?aff=ksjM",
+    "icon": "💃",
+    "apis": { "国内": ["https://vivian1.up.railway.app/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "EE",
+    "desc": "（试吃1.5，公告有指纹测试页测量模型纯度，消耗50r自动获得vip享1.15倍率，普通用户1.3倍率）\nQQ群：123201338",
+    "url": "https://cf.eeaihub.com/sign-up?aff=LPDI",
+    "icon": "🎯",
+    "apis": { "国内": ["https://cf.eeaihub.com/v1", "https://eeaihub.com/v1"] },
+    "backup_urls": ["https://eeaihub.com/sign-up?aff=LPDI"]
+  },
+  {
+    "category": "最新加入",
+    "name": "本初",
+    "desc": "（试吃1，每日签到0.02左右）\nQQ群：1009721317",
+    "url": "https://benchuapi.com/sign-up?aff=zq6a",
+    "icon": "🌱",
+    "apis": { "国内": ["https://benchuapi.com/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "回声",
+    "desc": "（试吃15额度，进群绑定后还可以领取5额度，有每日签到1额度以内，充值1:10，空回自动补，有免费的克opus和哈基米4系列）\nQQ群1138661745",
+    "url": "https://echoapi.net/sign-up?aff=oEEc",
+    "icon": "🔊",
+    "apis": { "国内": ["https://api.echoapi.net/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "梦境",
+    "desc": "（无试吃，id前100有1.2试吃，有免费神秘模型）\nQQ群：274781849",
+    "url": "https://yumetalk.cloud/sign-up?aff=0DcR",
+    "icon": "🌌",
+    "apis": { "国内": ["https://yumetalk.cloud/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "bazi",
+    "desc": "（试吃10.8，充值1:10）\nQQ群1135892335",
+    "url": "https://api.baziapi.xyz/?aff=HYv8",
+    "icon": "🎱",
+    "apis": { "国内": ["https://api.baziapi.xyz/v1"] }
+  },
+  {
+    "category": "最新加入",
     "name": "绯红酒窖",
     "desc": "（试吃3，味道非常好，有每日签到0.2左右）\nQQ群：1132523217",
     "url": "https://redwinexmjiang.xyz/sign-up?aff=w193",
@@ -132,7 +197,7 @@
   {
     "category": "最新加入",
     "name": "双子星",
-    "desc": "（试吃10，1:10，签到5次数）\n试吃10额度，充值1:10，只有Gemini模型，4a-4n按次按量都很便宜，QQ群1：805391234，QQ群2：1137053040",
+    "desc": "（试吃10，1:10，签到5次数）\n试吃10额度，充值1:10，只有Gemini模型，4a-4n按次按量都很便宜，QQ群1：805391234，QQ群2：1137053040\n签到取消，改为每周六在群里签到",
     "url": "https://www.onemodel8.com/register?invite=71005695",
     "icon": "🌟",
     "apis": { "国内": ["https://www.onemodel8.com/v1"] }
@@ -1442,4 +1507,4 @@
     "icon": "🎁",
     "apis": { "国内": ["https://jixiangai.xyz/v1"] }
   }
-]
+      ]
