@@ -1,6 +1,102 @@
 [
   {
     "category": "最新加入",
+    "name": "生图小站",
+    "desc": "（仅有gpt生图！！！试吃10额度，充值1:1，可生图五万次）\nQQ交流群：1128392648",
+    "url": "https://llm.lyzm.xyz/sign-up?aff=B3cn",
+    "icon": "🎨",
+    "apis": { "国内": ["https://llm.lyzm.xyz/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "砂糖",
+    "desc": "（试吃2，有签到0.2左右，充值3r即可获得vip，有免费的神秘模型）\nQQ群：1103659691",
+    "url": "https://api.landamao.com/register?aff=n5vA",
+    "icon": "🍬",
+    "apis": { "国内": ["https://api.landamao.com/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "雍和",
+    "desc": "（无试吃，有每日签到1:10，充值比1:1。只有国模ds和gpt等等，没有克和哈基米，有单独的已经破甲的ds分组）\nQQ群746665061",
+    "url": "https://a.12300.top/register?aff=A2E9Z3C83TC4",
+    "icon": "🏯",
+    "apis": { "国内": ["https://a.12300.top/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "智汇",
+    "desc": "（无试吃，有满血小克和已破甲ds和gpt）\nQQ群746665061",
+    "url": "https://www.12300.top/register?aff=4MVMZ699UDAD",
+    "icon": "💡",
+    "apis": { "国内": ["https://www.12300.top/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "冷咖啡",
+    "desc": "（无试吃，有每日签到0.1以内）\nQQ群389266746",
+    "url": "https://coldcoffee.top/sign-up?aff=mMc1",
+    "icon": "☕",
+    "apis": { "国内": ["https://coldcoffee.top/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "蛋糕生图",
+    "desc": "（试吃5点数，每日签到10点数，连签有额外加赠。有nsi生图，gpt生图，暂无交流群）",
+    "url": "https://dangao.iisbo.com/auth?invite=KD85USZF",
+    "icon": "🍰",
+    "apis": { "国内": ["https://dangao.iisbo.com/v1", "https://tang.iisbo.com/cake-api/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "叮咚鸡",
+    "desc": "（试吃5，充值1:1）\nQQ群324818949",
+    "url": "https://api.nionio2026.xyz/sign-up?aff=EtSA",
+    "icon": "🐔",
+    "apis": { "国内": ["https://api.nionio2026.xyz/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "伴伴",
+    "desc": "（试吃0.2，有生图模型）\nQQ群1136296251",
+    "url": "https://api.banban.help/sign-up?aff=iNiD",
+    "icon": "🧸",
+    "apis": { "国内": ["https://api.banban.help/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "lunafin",
+    "desc": "（走邀请试吃2，不走1，站长比较活跃，有报错可以直接问）\nQQ群1136370475",
+    "url": "https://api.lunafin.one/sign-up?aff=LGop",
+    "icon": "🌙",
+    "apis": { "国内": ["https://api.lunafin.one/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "伍六七",
+    "desc": "（试吃1.1，只有国模和gpt,glm）\nQQ群1138934053",
+    "url": "https://api.fivesixseven.xyz/sign-up?aff=Rtgl",
+    "icon": "🗡️",
+    "apis": { "国内": ["https://api.fivesixseven.xyz/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "云彩",
+    "desc": "（试吃10，充值比例1:10，有抗截断模型，甲不厚）\nQQ群1005183670",
+    "url": "https://yuncai.chat/sign-up?aff=BdIg",
+    "icon": "☁️",
+    "apis": { "国内": ["https://yuncai.chat/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "悦",
+    "desc": "（试吃0.1，模型特别便宜，甲比较厚）\nQQ群816565854",
+    "url": "https://ybird.top/sign-up?aff=B7KD",
+    "icon": "🕊️",
+    "apis": { "国内": ["https://ybird.top/v1"] }
+  },
+  {
+    "category": "最新加入",
     "name": "小香风",
     "desc": "（试吃0.5，需🔮打开，不支持无理由退款）\nQQ群号：1137324002",
     "url": "https://littlechicai.cn/sign-up?aff=j5wp",
@@ -1067,14 +1163,6 @@
   },
   {
     "category": "无门槛签到",
-    "name": "年华",
-    "desc": "（1左右）",
-    "url": "https://us-3.nianhuaapi.com/sign-up?aff=cpYs",
-    "icon": "🕰️",
-    "apis": { "国内": ["https://us-3.nianhuaapi.com/v1"] }
-  },
-  {
-    "category": "无门槛签到",
     "name": "modelgate",
     "desc": "（抽奖随机0.05-5）",
     "url": "https://modelgate.app/register?aff=coo2",
@@ -1507,4 +1595,4 @@
     "icon": "🎁",
     "apis": { "国内": ["https://jixiangai.xyz/v1"] }
   }
-      ]
+]
