@@ -1,6 +1,64 @@
 [
   {
     "category": "最新加入",
+    "name": "幻灵",
+    "desc": "（进群可领取试吃，充值比例1:50！！！）\nQQ群778068565",
+    "url": "https://gg.aivvip.cc/sign-up?aff=LmXJ",
+    "icon": "👻",
+    "apis": { "国内": ["https://gg.aivvip.cc/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "whitelily",
+    "desc": "（试吃1）\nQQ群：1131904174",
+    "url": "https://enderroses.zhake.win/register?aff=HM63DF7V5HA4",
+    "icon": "🌷",
+    "apis": { "国内": ["https://enderroses.zhake.win/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "枫叶",
+    "desc": "（试吃3，太子甲挺薄的，挺好破开。）\nQQ群1029966232",
+    "url": "https://ai.katioai.com/sign-up?aff=EaT3",
+    "icon": "🍁",
+    "apis": { "国内": ["https://ai.katioai.com/v1", "https://svip.katioai.com/v1"] },
+    "backup_urls": ["https://svip.katioai.com/sign-up?aff=EaT3"]
+  },
+  {
+    "category": "最新加入",
+    "name": "hh",
+    "desc": "（试吃0.5，进群还可以领2.5，他家貌似空回报错都会正常扣费，他家有免费的王者灵宝模型）\nQQ群753555146",
+    "url": "https://hhapi.xyz/sign-up?aff=68Vw",
+    "icon": "🐹",
+    "apis": { "国内": ["https://hhapi.xyz/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "不拿拿",
+    "desc": "（试吃1.5，每日签到0.01-0.5之间）\nQQ群241896007",
+    "url": "https://bananacode.online/sign-up?aff=6RIk",
+    "icon": "🍌",
+    "apis": { "国内": ["https://bananacode.online/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "悦阁",
+    "desc": "（试吃1，每日签到几毛钱）\nQQ群1135097370",
+    "url": "https://cn.yuego.top/sign-up?aff=BxUL",
+    "icon": "🏯",
+    "apis": { "国内": ["https://cn.yuego.top/v1", "https://api2.yuego.top/v1"] },
+    "backup_urls": ["https://api2.yuego.top/sign-up?aff=BxUL"]
+  },
+  {
+    "category": "最新加入",
+    "name": "路明非",
+    "desc": "（试吃10，自助领取/进群领取。充值比1:10，签到一天5额度，后面会调整，目前只有按量gpt，后续会上太子和克）\n自助领取：https://lumingfei.cc/shichi/\nQQ群615894348\n⚠️暂关闭注册",
+    "url": "https://lumingfei.cc/sign-up?aff=ZFXA",
+    "icon": "🐉",
+    "apis": { "国内": ["https://lumingfei.cc/v1"] }
+  },
+  {
+    "category": "最新加入",
     "name": "生图小站",
     "desc": "（仅有gpt生图！！！试吃10额度，充值1:1，可生图五万次）\nQQ交流群：1128392648",
     "url": "https://llm.lyzm.xyz/sign-up?aff=B3cn",
@@ -62,14 +120,6 @@
     "url": "https://api.banban.help/sign-up?aff=iNiD",
     "icon": "🧸",
     "apis": { "国内": ["https://api.banban.help/v1"] }
-  },
-  {
-    "category": "最新加入",
-    "name": "lunafin",
-    "desc": "（走邀请试吃2，不走1，站长比较活跃，有报错可以直接问）\nQQ群1136370475",
-    "url": "https://api.lunafin.one/sign-up?aff=LGop",
-    "icon": "🌙",
-    "apis": { "国内": ["https://api.lunafin.one/v1"] }
   },
   {
     "category": "最新加入",
@@ -147,7 +197,7 @@
   {
     "category": "最新加入",
     "name": "梦境",
-    "desc": "（无试吃，id前100有1.2试吃，有免费神秘模型）\nQQ群：274781849",
+    "desc": "（无试吃，id前100有1.2试吃，有免费神秘模型）\nQQ群：274781849\n新增签到，每日0.1，空回可以自动补",
     "url": "https://yumetalk.cloud/sign-up?aff=0DcR",
     "icon": "🌌",
     "apis": { "国内": ["https://yumetalk.cloud/v1"] }
@@ -171,7 +221,7 @@
   {
     "category": "最新加入",
     "name": "折光",
-    "desc": "（试吃1每日签到固定1，充值1:1，注册后需要加入QQ群否则会被封号）\n群号315612165",
+    "desc": "（试吃1，充值1:1，注册后需要加入QQ群否则会被封号）\n群号315612165\n暂时取消签到",
     "url": "https://zheguang.top/register?aff=NYWER8JHH8ZB",
     "icon": "🔮",
     "apis": { "国内": ["https://zheguang.top/v1"] }
@@ -269,7 +319,7 @@
   {
     "category": "最新加入",
     "name": "ccccc",
-    "desc": "（试吃1）\nQQ售后群：613833653，Claude分组本身甲薄，再破甲会被封号",
+    "desc": "（试吃1）\nQQ售后群：613833653，Claude分组本身甲薄，再破甲会被封号\n新增签到，每日0.2左右",
     "url": "https://dzhsmartai.com/register?aff=G7E3VE2FQW6U",
     "icon": "🇨",
     "apis": { "国内": ["https://dzhsmartai.com/v1"] }
@@ -1160,6 +1210,14 @@
     "url": "https://llm-gateway.linkmnt.com/sign-up?aff=LckA",
     "icon": "⌨️",
     "apis": { "国内": ["https://llm-gateway.linkmnt.com/v1"] }
+  },
+  {
+    "category": "无门槛签到",
+    "name": "年华",
+    "desc": "（1左右）",
+    "url": "https://us-3.nianhuaapi.com/sign-up?aff=cpYs",
+    "icon": "🕰️",
+    "apis": { "国内": ["https://us-3.nianhuaapi.com/v1"] }
   },
   {
     "category": "无门槛签到",
