@@ -1,6 +1,63 @@
 [
   {
     "category": "最新加入",
+    "name": "伍六七",
+    "desc": "（试吃1，要进群找站长领，有按量的哈基米和克，近期会上按次的克和哈基米，听话分组的模型可以破甲，充值10r可在群内签到）\n群号1138934053",
+    "url": "https://api.fivesixseven.xyz/sign-up?aff=Rtgl",
+    "icon": "🗡️",
+    "apis": { "国内": ["https://api.fivesixseven.xyz/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "渡舟",
+    "desc": "（试吃5，吃完可以进群再领3额度，拉2人可以解锁签到，无哈基米和小克）\nQQ群1129340094",
+    "url": "https://duzhouai.ccwu.cc/register?aff=YFUBZGA85Q7L",
+    "icon": "🚢",
+    "apis": { "国内": ["https://duzhouai.ccwu.cc/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "艾莉丝",
+    "desc": "（试吃20，需进群领取，绑定后可签到，充值比1:10）\n群号1043654459",
+    "url": "https://api.ailisi.uk/sign-up?aff=kwTV",
+    "icon": "🌸",
+    "apis": { "国内": ["https://api.ailisi.uk/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "溯星",
+    "desc": "（试吃1.5，在群内绑定后可以签到）\nQQ群521243702",
+    "url": "https://sxhh.online/sign-up?aff=hR33",
+    "icon": "⭐",
+    "apis": { "国内": ["https://sxhh.online/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "十二月",
+    "desc": "（试吃0.5，充值1r可签到）\nQQ群1137923202",
+    "url": "https://shieryue.org/sign-up?aff=dx1w",
+    "icon": "❄️",
+    "apis": { "国内": ["https://shieryue.org/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "语渡",
+    "desc": "（试吃5额度，进群再领10额度，充值比1:10，每日签到随机额度0-5之间，充vip签到还会送额度）\nQQ群1136712253",
+    "url": "https://yuduapi.com/sign-up?aff=GGRG",
+    "icon": "🌊",
+    "apis": { "国内": ["https://yuduapi.com/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "长河落日",
+    "desc": "（试吃0.3，注册48小时后可签到，每日签到额度当日过期）\nQQ群1126577842，2群1124581176",
+    "url": "https://direct.changheluori.cloud/sign-up?aff=UA97",
+    "icon": "🌅",
+    "apis": { "国内": ["https://direct.changheluori.cloud/v1", "https://hk.changheluori.cloud/v1", "https://newapi.changheluori.cloud/v1", "https://newapi.changheluori.xin/v1"] },
+    "backup_urls": ["https://hk.changheluori.cloud/sign-up?aff=UA97", "https://newapi.changheluori.cloud/sign-up?aff=UA97", "https://newapi.changheluori.xin/sign-up?aff=UA97"]
+  },
+  {
+    "category": "最新加入",
     "name": "幻灵",
     "desc": "（进群可领取试吃，充值比例1:50！！！）\nQQ群778068565",
     "url": "https://gg.aivvip.cc/sign-up?aff=LmXJ",
@@ -123,14 +180,6 @@
   },
   {
     "category": "最新加入",
-    "name": "伍六七",
-    "desc": "（试吃1.1，只有国模和gpt,glm）\nQQ群1138934053",
-    "url": "https://api.fivesixseven.xyz/sign-up?aff=Rtgl",
-    "icon": "🗡️",
-    "apis": { "国内": ["https://api.fivesixseven.xyz/v1"] }
-  },
-  {
-    "category": "最新加入",
     "name": "云彩",
     "desc": "（试吃10，充值比例1:10，有抗截断模型，甲不厚）\nQQ群1005183670",
     "url": "https://yuncai.chat/sign-up?aff=BdIg",
@@ -205,7 +254,7 @@
   {
     "category": "最新加入",
     "name": "bazi",
-    "desc": "（试吃10.8，充值1:10）\nQQ群1135892335",
+    "desc": "（试吃10.8，充值1:10，充值10r可签到，签到0.01-5额度）\nQQ群1135892335",
     "url": "https://api.baziapi.xyz/?aff=HYv8",
     "icon": "🎱",
     "apis": { "国内": ["https://api.baziapi.xyz/v1"] }
@@ -385,7 +434,7 @@
   {
     "category": "最新加入",
     "name": "初雪",
-    "desc": "（试吃2.5，签到0.5左右）\nQQ群1134979274有不定时福利，充50r有vip95折",
+    "desc": "（试吃2.5，签到0.5左右，充值任意金额可签到）\nQQ群1134979274有不定时福利，充50r有vip95折",
     "url": "https://thefirstsnow.top/sign-up?aff=wQZr",
     "icon": "❄️",
     "apis": { "国内": ["https://thefirstsnow.top/v1", "https://thefirstsnow.net/v1", "https://www.thefirstsnow.net/v1"] },
