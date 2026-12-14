@@ -1,6 +1,39 @@
 [
   {
     "category": "最新加入",
+    "name": "nian",
+    "desc": "（试吃1，充值需要联系站长）\nQQ群1136980030",
+    "url": "https://panel.37450372.xyz/sign-up?aff=DFdF",
+    "icon": "🌙",
+    "apis": { "国内": ["https://panel.37450372.xyz/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "1gg",
+    "desc": "（试吃6，有低价按次模型，但量很小经常不够吃，站长态度有点不太好。有签到可领积分，积分七天递增，100积分换1元）\nQQ群1055771781",
+    "url": "https://1ggai.top/register?aff=QCP9HGXRKB3T",
+    "icon": "🎯",
+    "apis": { "国内": ["https://1ggai.top/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "fri",
+    "desc": "（加Q可领取试吃额度，有每日签到0.1左右）\nQQ号3165713649，QQ群497286243",
+    "url": "https://e5x88u96.cn-hk1.rainapp.top/sign-up?aff=g1nB",
+    "icon": "🍀",
+    "apis": { "国内": ["https://e5x88u96.cn-hk1.rainapp.top/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "似的小饭锅",
+    "desc": "（试吃1.2）\nQQ群1103376859",
+    "url": "https://relay.qianyuan.online/sign-up?aff=j1Wd",
+    "icon": "🍲",
+    "apis": { "国内": ["https://relay.qianyuan.online/v1", "https://cn.qianyuan.online/v1"] },
+    "backup_urls": ["https://cn.qianyuan.online/sign-up?aff=j1Wd"]
+  },
+  {
+    "category": "最新加入",
     "name": "拥抱盒",
     "desc": "（试吃5，签到0.2-0.4，进群可领10，充值比1:10）\nQQ群1125521431",
     "url": "https://hugbox.top/sign-up?aff=eyK4",
@@ -166,14 +199,6 @@
   },
   {
     "category": "小r优选",
-    "name": "晚晚舟",
-    "desc": "（邀10人/20r解锁签到）\n❤️0.05反重力",
-    "url": "https://wanwanzhou.top/register?aff=BZ4KH8ANL3S6",
-    "icon": "⛵",
-    "apis": { "国内": ["https://wanwanzhou.top/v1"] }
-  },
-  {
-    "category": "小r优选",
     "name": "NodeX",
     "desc": "（0.1左右）",
     "url": "https://nodexapi.it.com/sign-up?aff=WEYC",
@@ -292,22 +317,6 @@
   },
   {
     "category": "有门槛签到",
-    "name": "狐狐",
-    "desc": "（0.03r+5次调用可签到）",
-    "url": "https://api3.neonfox.top/sign-up?aff=GQpD",
-    "icon": "🦊",
-    "apis": { "国内": ["https://api3.neonfox.top/v1"] }
-  },
-  {
-    "category": "有门槛签到",
-    "name": "livelove",
-    "desc": "（10r/邀5人解锁签到）",
-    "url": "https://livelove.dev/register?aff=Y4MTT9SLTEES",
-    "icon": "💖",
-    "apis": { "国内": ["https://livelove.dev/v1"] }
-  },
-  {
-    "category": "有门槛签到",
     "name": "小雨",
     "desc": "（前日调用可签到）",
     "url": "https://mixed.strai.life/sign-up?aff=ae6E",
@@ -420,14 +429,6 @@
     "url": "https://api.wasdv.top/sign-up?aff=DNgO",
     "icon": "🌤️",
     "apis": { "国内": ["https://api.wasdv.top/v1"] }
-  },
-  {
-    "category": "有门槛签到",
-    "name": "慧慧云",
-    "desc": "（5r/邀5人解锁签到）",
-    "url": "https://api.huihuiyun.top/register?aff=YTDVQ4YYNHRS",
-    "icon": "☁️",
-    "apis": { "国内": ["https://api.huihuiyun.top/v1"] }
   },
   {
     "category": "有门槛签到",
