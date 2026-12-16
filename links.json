@@ -1,6 +1,38 @@
 [
   {
     "category": "最新加入",
+    "name": "kuyao",
+    "desc": "（试吃1，可用于专用分组吃3.8f，4c,4h,4n）\nQQ群647107283",
+    "url": "https://kuyaoapi.com/sign-up?aff=vgmf",
+    "icon": "🌙",
+    "apis": { "国内": ["https://kuyaoapi.com/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "白音",
+    "desc": "（试吃7.3，需进群找管理领试吃，充值7.3起充，基本都是按量）\nQQ群1107247654",
+    "url": "https://shirone.cn/sign-up?aff=2uJT",
+    "icon": "🎵",
+    "apis": { "国内": ["https://shirone.cn/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "starrychoice",
+    "desc": "（试吃100，充值1:10，暂时没有QQ群，但站内可以直接在客服那里加站长好友）",
+    "url": "https://api.starrychoice.com/",
+    "icon": "⭐",
+    "apis": { "国内": ["https://api.starrychoice.com/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "12",
+    "desc": "（试吃2.5，需🔮）\nQQ群933829980",
+    "url": "https://cdn.12ai.org/sign-up?aff=Im5F",
+    "icon": "🔢",
+    "apis": { "国内": ["https://cdn.12ai.org/v1"] }
+  },
+  {
+    "category": "最新加入",
     "name": "nian",
     "desc": "（试吃1，充值需要联系站长）\nQQ群1136980030",
     "url": "https://panel.37450372.xyz/sign-up?aff=DFdF",
