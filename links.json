@@ -1,6 +1,54 @@
 [
   {
     "category": "最新加入",
+    "name": "boongle",
+    "desc": "（试吃3，每日签到0.6-2，没有QQ群，暂时没发现充值渠道，没有克和4a，有dc社区）\n注册：https://boongle-ai.bond/register?aff=EPJSJX6ZJDXR",
+    "url": "https://boongle-ai.bond/register?aff=EPJSJX6ZJDXR",
+    "icon": "🫧",
+    "apis": { "国内": ["https://boongle-ai.bond/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "柠檬",
+    "desc": "（试吃0.1，签到0-1，给的挺多，充值1:1，不能开🔮，没有QQ群，只有Telegram交流群）\n交流群：https://t.me/lemonainotify",
+    "url": "https://new.lemonapi.site/sign-up?aff=Oa5h",
+    "icon": "🍋",
+    "apis": { "国内": ["https://new.lemonapi.site/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "一条鱼",
+    "desc": "（试吃1，暂时没有QQ群）",
+    "url": "https://yitiaoyu.online/register?aff=jpGQ",
+    "icon": "🐟",
+    "apis": { "国内": ["https://yitiaoyu.online/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "糖果铺",
+    "desc": "（试吃0.5，进群再领1额度，有每日签到，需要调用3次才能签到）\nQQ群号2152077508",
+    "url": "https://supercandy.love/sign-up?aff=9G5D",
+    "icon": "🍭",
+    "apis": { "国内": ["https://supercandy.love/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "橙子",
+    "desc": "（试吃20免费额度，能吃ds和3.8f，有每日签到，签到只可以领免费额度）\nQQ群654986911",
+    "url": "https://chengzichat.com/sign-up?aff=aWGx",
+    "icon": "🍊",
+    "apis": { "国内": ["https://chengzichat.com/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "咱喵",
+    "desc": "（试吃2.5，有每日签到，有按次哈基米，暂时没有QQ群）",
+    "url": "https://ai.zmeowo.com/sign-up?aff=Qyto",
+    "icon": "🐱",
+    "apis": { "国内": ["https://ai.zmeowo.com/v1"] }
+  },
+  {
+    "category": "最新加入",
     "name": "kuyao",
     "desc": "（试吃1，可用于专用分组吃3.8f，4c,4h,4n）\nQQ群647107283",
     "url": "https://kuyaoapi.com/sign-up?aff=vgmf",
@@ -487,6 +535,31 @@
     "apis": { "国内": ["https://xing.cat/v1"] }
   },
   {
+    "category": "有门槛签到",
+    "name": "云中猫",
+    "desc": "（无试吃，签到0.2左右，充值1:10，充0.1r可签到）\nQQ售后群：1127198788，QQ通知群：1126854827",
+    "url": "https://api.yzmao.cn/sign-up?aff=oa1m",
+    "icon": "☁️",
+    "apis": { "国内": ["https://api.yzmao.cn/v1"] },
+    "fill_empty_url": "https://yx.yzmao.cn"
+  },
+  {
+    "category": "有门槛签到",
+    "name": "华尔兹",
+    "desc": "（充1r可签到，0.1以内）",
+    "url": "https://www.huaerzi.online/register?aff=Vy29",
+    "icon": "💃",
+    "apis": { "国内": ["https://www.huaerzi.online/v1"] }
+  },
+  {
+    "category": "有门槛签到",
+    "name": "冻梨",
+    "desc": "（充5r可签到，0.1以内）",
+    "url": "https://api.dongli.work/sign-up?aff=axTy",
+    "icon": "🍐",
+    "apis": { "国内": ["https://api.dongli.work/v1"] }
+  },
+  {
     "category": "无门槛签到",
     "name": "不拿拿",
     "desc": "（试吃1.5，每日签到0.01-0.5之间）\nQQ群241896007",
@@ -582,15 +655,6 @@
     "url": "https://nanke.pro/sign-up?aff=nHKf",
     "icon": "🍂",
     "apis": { "国内": ["https://nanke.pro/v1"] }
-  },
-  {
-    "category": "无门槛签到",
-    "name": "云中猫",
-    "desc": "（无试吃，签到0.2左右，充值1:10）\nQQ售后群：1127198788，QQ通知群：1126854827",
-    "url": "https://api.yzmao.cn/sign-up?aff=oa1m",
-    "icon": "☁️",
-    "apis": { "国内": ["https://api.yzmao.cn/v1"] },
-    "fill_empty_url": "https://yx.yzmao.cn"
   },
   {
     "category": "无门槛签到",
@@ -1112,14 +1176,6 @@
     "url": "https://xingya.site/sign-up?aff=7M3D",
     "icon": "🌱",
     "apis": { "国内": ["https://xingya.site/v1"] }
-  },
-  {
-    "category": "无门槛签到",
-    "name": "华尔兹",
-    "desc": "（0.1以内）",
-    "url": "https://www.huaerzi.online/register?aff=Vy29",
-    "icon": "💃",
-    "apis": { "国内": ["https://www.huaerzi.online/v1"] }
   },
   {
     "category": "无门槛签到",
@@ -1677,14 +1733,6 @@
     "url": "https://mollytavern.com/register?aff=6E6E9JY3MXRH",
     "icon": "🍸",
     "apis": { "国内": ["https://mollytavern.com/v1"] }
-  },
-  {
-    "category": "无签到",
-    "name": "冻梨",
-    "desc": "（0.1以内）",
-    "url": "https://api.dongli.work/sign-up?aff=axTy",
-    "icon": "🍐",
-    "apis": { "国内": ["https://api.dongli.work/v1"] }
   },
   {
     "category": "无签到",
