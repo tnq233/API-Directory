@@ -1,8 +1,48 @@
 [
   {
     "category": "最新加入",
+    "name": "dva",
+    "desc": "（试吃50（0.5r），充值比1:10）\nQQ聊天群1051515692，QQ禁言群1136382852",
+    "url": "https://dva.mo.cn/sign-up?aff=uo1W",
+    "icon": "🦾",
+    "apis": { "国内": ["https://dva.mo.cn/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "一口甜",
+    "desc": "（试吃1，每日签到0.1，有克和哈基米，除了生图模型都是按量的）\nQQ群993448656",
+    "url": "https://yikoutianai.com/sign-up?aff=zlNB",
+    "icon": "🍬",
+    "apis": { "国内": ["https://yikoutianai.com/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "stone",
+    "desc": "（试吃0.5，充值5r可签到）\nQQ群1124493504，禁言群556037181",
+    "url": "https://stoneapi.cn/sign-up?aff=VqEQ",
+    "icon": "🪨",
+    "apis": { "国内": ["https://api.stoneapi.cn/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "小小客栈",
+    "desc": "（试吃1.2，无签到，没有4a4c，有6分3.8f，4分克和4分的pg渠道速刷4h）\nQ群588597983",
+    "url": "https://api.xxkztc.xyz/sign-up?aff=kIlU",
+    "icon": "🏠",
+    "apis": { "国内": ["https://api.xxkztc.xyz/v1"] }
+  },
+  {
+    "category": "最新加入",
+    "name": "小黑小白汪",
+    "desc": "（试吃2，无签到）\nQQ群435358710",
+    "url": "https://www.heibaiwoof.com/sign-up?aff=ptSK",
+    "icon": "🐕",
+    "apis": { "国内": ["https://www.heibaiwoof.com/v1"] }
+  },
+  {
+    "category": "最新加入",
     "name": "boongle",
-    "desc": "（试吃3，每日签到0.6-2，没有QQ群，暂时没发现充值渠道，没有克和4a，有dc社区）\n注册：https://boongle-ai.bond/register?aff=EPJSJX6ZJDXR",
+    "desc": "（试吃3，每日签到0.6-2，没有QQ群，暂时没发现充值渠道，没有克和4a，有dc社区）",
     "url": "https://boongle-ai.bond/register?aff=EPJSJX6ZJDXR",
     "icon": "🫧",
     "apis": { "国内": ["https://boongle-ai.bond/v1"] }
@@ -18,7 +58,7 @@
   {
     "category": "最新加入",
     "name": "一条鱼",
-    "desc": "（试吃1，暂时没有QQ群）",
+    "desc": "（试吃1）\nQQ群1137501967",
     "url": "https://yitiaoyu.online/register?aff=jpGQ",
     "icon": "🐟",
     "apis": { "国内": ["https://yitiaoyu.online/v1"] }
@@ -42,7 +82,7 @@
   {
     "category": "最新加入",
     "name": "咱喵",
-    "desc": "（试吃2.5，有每日签到，有按次哈基米，暂时没有QQ群）",
+    "desc": "（试吃2.5，有每日签到，有按次哈基米）\nQQ群1102522066",
     "url": "https://ai.zmeowo.com/sign-up?aff=Qyto",
     "icon": "🐱",
     "apis": { "国内": ["https://ai.zmeowo.com/v1"] }
@@ -90,10 +130,11 @@
   {
     "category": "最新加入",
     "name": "1gg",
-    "desc": "（试吃6，有低价按次模型，但量很小经常不够吃，站长态度有点不太好。有签到可领积分，积分七天递增，100积分换1元）\nQQ群1055771781",
+    "desc": "（试吃6，有低价按次模型，但量很小经常不够吃，站长态度有点不太好。有签到可领积分，积分七天递增，100积分换1元）\nQQ群1055771781\n⚠️二传瓜，1gg二传未遂",
     "url": "https://1ggai.top/register?aff=QCP9HGXRKB3T",
     "icon": "🎯",
-    "apis": { "国内": ["https://1ggai.top/v1"] }
+    "apis": { "国内": ["https://1ggai.top/v1"] },
+    "warn": true
   },
   {
     "category": "最新加入",
@@ -147,11 +188,12 @@
   {
     "category": "最新加入",
     "name": "砂糖酒馆",
-    "desc": "（试吃3）\nQQ群832051799",
+    "desc": "（试吃3）\nQQ群832051799\n⚠️二传瓜，1gg二传未遂",
     "url": "https://ai.ota1245.top/sign-up?aff=JIe2",
     "icon": "🍬",
     "apis": { "国内": ["https://ai.ota1245.top/v1"] },
-    "fill_empty_url": "https://key.ota1245.top/refund-api/"
+    "fill_empty_url": "https://key.ota1245.top/refund-api/",
+    "warn": true
   },
   {
     "category": "最新加入",
@@ -560,6 +602,30 @@
     "apis": { "国内": ["https://api.dongli.work/v1"] }
   },
   {
+    "category": "有门槛签到",
+    "name": "南北绿豆",
+    "desc": "（试吃0.5，前日调用1次可签到，签到0.2-0.5）\nQQ交流群：1131935290，备注用户名解锁账号",
+    "url": "https://98ntl.com/sign-up?aff=N0MP",
+    "icon": "🫘",
+    "apis": { "国内": ["https://98ntl.com/v1"] }
+  },
+  {
+    "category": "有门槛签到",
+    "name": "伴伴",
+    "desc": "（试吃0.2，有生图模型，3r可签到）\nQQ群1136296251",
+    "url": "https://api.banban.help/sign-up?aff=iNiD",
+    "icon": "🧸",
+    "apis": { "国内": ["https://api.banban.help/v1"] }
+  },
+  {
+    "category": "有门槛签到",
+    "name": "悦",
+    "desc": "（试吃0.1，模型特别便宜，甲比较厚，5r可签到）\nQQ群816565854",
+    "url": "https://ybird.top/sign-up?aff=B7KD",
+    "icon": "🕊️",
+    "apis": { "国内": ["https://ybird.top/v1"] }
+  },
+  {
     "category": "无门槛签到",
     "name": "不拿拿",
     "desc": "（试吃1.5，每日签到0.01-0.5之间）\nQQ群241896007",
@@ -575,14 +641,6 @@
     "icon": "🏯",
     "apis": { "国内": ["https://cn.yuego.top/v1", "https://api2.yuego.top/v1"] },
     "backup_urls": ["https://api2.yuego.top/sign-up?aff=BxUL"]
-  },
-  {
-    "category": "无门槛签到",
-    "name": "路明非",
-    "desc": "（试吃10，自助领取/进群领取。充值比1:10，签到一天5额度，后面会调整，目前只有按量gpt，后续会上太子和克）\n自助领取：https://lumingfei.cc/shichi/\nQQ群615894348\n⚠️暂关闭注册",
-    "url": "https://lumingfei.cc/sign-up?aff=ZFXA",
-    "icon": "🐉",
-    "apis": { "国内": ["https://lumingfei.cc/v1"] }
   },
   {
     "category": "无门槛签到",
@@ -643,7 +701,7 @@
   {
     "category": "无门槛签到",
     "name": "绯红酒窖",
-    "desc": "（试吃3，味道非常好，有每日签到0.2左右）\nQQ群：1132523217",
+    "desc": "（试吃3，味道非常好，有每日签到，每月充值满8r签到每次0.2，未满0.1）\nQQ群：1132523217",
     "url": "https://redwinexmjiang.xyz/sign-up?aff=w193",
     "icon": "🍷",
     "apis": { "国内": ["https://redwinexmjiang.xyz/v1"] }
@@ -682,14 +740,6 @@
   },
   {
     "category": "无门槛签到",
-    "name": "双子星",
-    "desc": "（试吃10，1:10，签到5次数）\n试吃10额度，充值1:10，只有Gemini模型，4a-4n按次按量都很便宜，QQ群1：805391234，QQ群2：1137053040\n签到取消，改为每周六在群里签到",
-    "url": "https://www.onemodel8.com/register?invite=71005695",
-    "icon": "🌟",
-    "apis": { "国内": ["https://www.onemodel8.com/v1"] }
-  },
-  {
-    "category": "无门槛签到",
     "name": "萨摩耶耶",
     "desc": "（试吃1，签到0.02递增）\nQQ禁言通知群：1135262412\nQQ聊天群：1067258988 ，聊天2群：1044276692",
     "url": "https://samoyeye.com/sign-up?aff=vZwj",
@@ -716,7 +766,7 @@
   },
   {
     "category": "无门槛签到",
-    "name": "稳稳",
+    "name": "乌托邦",
     "desc": "（试吃2，签到0.1以内）\n暂无售后群，售后邮箱dsdelay@tutamail.com",
     "url": "https://wenwenapi.top/sign-up?aff=gTYt",
     "icon": "🧘",
@@ -730,14 +780,6 @@
     "icon": "💑",
     "apis": { "国内": ["https://api.hicode.me/v1"] },
     "fill_empty_url": "https://api.hicode.me/refund/"
-  },
-  {
-    "category": "无门槛签到",
-    "name": "南北绿豆",
-    "desc": "（试吃0.5，签到0.2-1）\nQQ交流群：1131935290。备注用户名解锁账号，签到连续5天小于0.5保底第六天已经0.5起",
-    "url": "https://98ntl.com/sign-up?aff=N0MP",
-    "icon": "🫘",
-    "apis": { "国内": ["https://98ntl.com/v1"] }
   },
   {
     "category": "无门槛签到",
@@ -870,14 +912,6 @@
     "icon": "🐾",
     "warn": true,
     "apis": { "国内": ["https://api2.gemai.cc/v1"] }
-  },
-  {
-    "category": "无门槛签到",
-    "name": "nova",
-    "desc": "（0.2左右）",
-    "url": "https://once-cf.novai.su/sign-up?aff=XJFo",
-    "icon": "💥",
-    "apis": { "国内": ["https://once-cf.novai.su/v1"] }
   },
   {
     "category": "无门槛签到",
@@ -1364,6 +1398,22 @@
   },
   {
     "category": "无签到",
+    "name": "双子星",
+    "desc": "（试吃10，1:10）\n试吃10额度，充值1:10，只有Gemini模型，4a-4n按次按量都很便宜，QQ群1：805391234，QQ群2：1137053040",
+    "url": "https://www.onemodel8.com/register?invite=71005695",
+    "icon": "🌟",
+    "apis": { "国内": ["https://www.onemodel8.com/v1"] }
+  },
+  {
+    "category": "无签到",
+    "name": "nova",
+    "desc": "（0.2左右）",
+    "url": "https://once-cf.novai.su/sign-up?aff=XJFo",
+    "icon": "💥",
+    "apis": { "国内": ["https://once-cf.novai.su/v1"] }
+  },
+  {
+    "category": "无签到",
     "name": "hh",
     "desc": "（试吃0.5，进群还可以领2.5，他家貌似空回报错都会正常扣费，他家有免费的王者灵宝模型）\nQQ群753555146",
     "url": "https://hhapi.xyz/sign-up?aff=68Vw",
@@ -1396,27 +1446,11 @@
   },
   {
     "category": "无签到",
-    "name": "伴伴",
-    "desc": "（试吃0.2，有生图模型）\nQQ群1136296251",
-    "url": "https://api.banban.help/sign-up?aff=iNiD",
-    "icon": "🧸",
-    "apis": { "国内": ["https://api.banban.help/v1"] }
-  },
-  {
-    "category": "无签到",
     "name": "云彩",
     "desc": "（试吃10，充值比例1:10，有抗截断模型，甲不厚）\nQQ群1005183670",
     "url": "https://yuncai.chat/sign-up?aff=BdIg",
     "icon": "☁️",
     "apis": { "国内": ["https://yuncai.chat/v1"] }
-  },
-  {
-    "category": "无签到",
-    "name": "悦",
-    "desc": "（试吃0.1，模型特别便宜，甲比较厚）\nQQ群816565854",
-    "url": "https://ybird.top/sign-up?aff=B7KD",
-    "icon": "🕊️",
-    "apis": { "国内": ["https://ybird.top/v1"] }
   },
   {
     "category": "无签到",
@@ -1738,9 +1772,9 @@
     "category": "无签到",
     "name": "长春叙",
     "desc": "（0.3左右）",
-    "url": "https://changchunxu.xyz/sign-up?aff=rprs",
+    "url": "https://changchunxu.si/sign-up?aff=rprs",
     "icon": "🌸",
-    "apis": { "国内": ["https://changchunxu.xyz/v1"] },
+    "apis": { "国内": ["https://changchunxu.si/v1"] },
     "fill_empty_url": "https://changchunxu.xyz:9443/"
   },
   {
